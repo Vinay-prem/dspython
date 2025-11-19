@@ -1,0 +1,940 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Legendary Challenge{% endblock %}
+
+<!-- KOTTA: Page-specific styles (LEGENDARY DARK MODE THEME) -->
+{% block head_styles %}
+    {{ super() }} <!-- Master styles ni teesukuntundi -->
+    
+{% endblock %}
+
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<!-- KOTTA: Added challenge-container class for animation -->
+<main class="flex-1 transition-all duration-300 p-6 md:p-12 challenge-container">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <!-- KOTTA: Added challenge-title-glow class -->
+            <h1 class="text-4xl md:text-5xl font-bold challenge-title-glow">DS Legendary Member Challenge</h1>
+            <p>The ultimate test. Cover Python, Pandas, ML, and Deep Learning to earn the Legendary badge.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span" style="background-color: #fef08a; color: #a16207;">
+                    <svg class="h-5 w-5" fill="#a16207" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M15.196 6.06a.75.75 0 01.44 1.34l-5.25 3.5a.75.75 0 01-.872 0l-5.25-3.5a.75.75 0 11.872-1.34l4.814 3.209 4.814-3.209a.75.75 0 011.34-.44z" clip-rule="evenodd" /><path fill-rule="evenodd" d="M15.196 11.06a.75.75 0 01.44 1.34l-5.25 3.5a.75.75 0 01-.872 0l-5.25-3.5a.75.75 0 11.872-1.34l4.814 3.209 4.814-3.209a.75.75 0 011.34-.44z" clip-rule="evenodd" /></svg>
+                    Challenge
+                </span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Legendary</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>120 min</span>
+            </div>
+        </div>
+
+        <!-- Ee page lo Theory tab undadu, direct practice -->
+        <div class="tabs">
+            <button class="tab-button active" id="practice-tab">Challenge Questions</button>
+        </div>
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 60</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    
+                    <!-- KOTTA: TOP EDITOR (Data Loader) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (Loads `df_housing` and ML/DL libraries)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <!-- KOTTA: BOTTOM EDITOR (Practice) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorSetup; // KOTTA: Top editor
+        let editorMain;  // KOTTA: Bottom editor
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        
+        // KOTTA: Challenge Page lo total questions 60
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 60 }; 
+        let currentUserId = null; // User ID
+
+        // KOTTA: Kotta dataset tho kotta setup code
+        const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+import json
+
+# KOTTA: Machine Learning imports
+from sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV
+from sklearn.preprocessing import StandardScaler, MinMaxScaler, OneHotEncoder, PolynomialFeatures
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
+from sklearn.metrics import accuracy_score, mean_squared_error, r2_score
+from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+import statsmodels.api as sm
+
+# KOTTA: Deep Learning imports
+# Note: TensorFlow can be noisy. We'll suppress some warnings.
+import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2' # Suppress TF warnings
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+from tensorflow.keras.preprocessing.text import Tokenizer
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+
+# --- Dataset: Housing Prices (For ML/DL) ---
+csv_housing = """sq_ft,bedrooms,bathrooms,age,price
+1500,3,2,10,300000
+2000,4,2.5,5,450000
+1200,2,1,20,220000
+1800,3,2.5,8,380000
+2500,4,3,2,550000
+1400,3,2,12,290000
+1600,3,2,10,320000
+2200,4,3,6,480000
+1300,2,1.5,18,250000
+1900,3,2.5,7,410000
+2800,5,3,3,600000
+1700,3,2,11,350000
+"""
+df_housing = pd.read_csv(StringIO(csv_housing))
+
+# --- Dataset: Employees (For Pandas) ---
+csv_emp = """emp_id,name,department,salary
+101,Ana,Sales,70000
+102,Bob,Engineering,80000
+103,Carl,Sales,72000
+104,David,Engineering,85000
+"""
+df_emp = pd.read_csv(StringIO(csv_emp))
+
+print("Libraries and DataFrames 'df_housing' and 'df_emp' are loaded.")
+`;
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'challenge_legendary'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- PART 1: Advanced Python (10 Qs) ----------
+            {
+                title: "Question 1: <code>lambda</code> with <code>map</code>",
+                description: "<code>nums = [1, 2, 3, 4]</code>. Use <code>map()</code> and a <code>lambda</code> function to create a new list where each number is doubled. Print the new list.",
+                starterCode: "nums = [1, 2, 3, 4]\n\n# Use map and lambda to double each number\ndoubled_list = \n\nprint(doubled_list)",
+                expectedOutput: "[2, 4, 6, 8]"
+            },
+            {
+                title: "Question 2: <code>lambda</code> with <code>filter</code>",
+                description: "<code>nums = [1, 2, 3, 4, 5, 6]</code>. Use <code>filter()</code> and a <code>lambda</code> function to create a list containing only the even numbers.",
+                starterCode: "nums = [1, 2, 3, 4, 5, 6]\n\n# Use filter and lambda to get even numbers\nevens_list = \n\nprint(evens_list)",
+                expectedOutput: "[2, 4, 6]"
+            },
+            {
+                title: "Question 3: List Comprehension with <code>if</code>",
+                description: "Do the same as Q2, but use a **List Comprehension** to create a list of even numbers from <code>nums = [1, 2, 3, 4, 5, 6]</code>.",
+                starterCode: "nums = [1, 2, 3, 4, 5, 6]\n\n# Use a list comprehension\nevens_list = \n\nprint(evens_list)",
+                expectedOutput: "[2, 4, 6]"
+            },
+            {
+                title: "Question 4: Dictionary Comprehension",
+                description: "<code>nums = [1, 2, 3]</code>. Use a **Dictionary Comprehension** to create a dictionary where keys are the numbers and values are their squares.",
+                starterCode: "nums = [1, 2, 3]\n\n# Use a dictionary comprehension\nsquares_dict = \n\nprint(squares_dict)",
+                expectedOutput: "{1: 1, 2: 4, 3: 9}"
+            },
+            {
+                title: "Question 5: <code>*args</code>",
+                description: "Write a function <code>multiply_all(*args)</code> that takes any number of arguments, multiplies them all together, and returns the result.",
+                starterCode: "def multiply_all(*args):\n    result = 1\n    for num in args:\n        result *= num\n    return result\n\nprint(multiply_all(2, 3, 5))",
+                expectedOutput: "30"
+            },
+            {
+                title: "Question 6: <code>**kwargs</code>",
+                description: "Write a function <code>build_html(tag, **attrs)</code> that takes keyword arguments and builds an HTML tag string. (e.g., <code>class='btn'</code>, <code>id='main'</code>).",
+                starterCode: "def build_html(tag, **attrs):\n    attr_str = \" \".join([f'{k}=\"{v}\"' for k, v in attrs.items()])\n    return (f'<{tag} {attr_str}></{tag}>')\n\nprint(build_html(\"div\", id=\"test\", style=\"color: red\"))",
+                expectedOutput: "<div id=\"test\" style=\"color: red\"></div>"
+            },
+            {
+                title: "Question 7: Generators (<code>yield</code>)",
+                description: "Write a generator function <code>count_up_to(n)</code> that <code>yield</code>s numbers from 0 up to (but not including) n. Print the list of yielded values.",
+                starterCode: "def count_up_to(n):\n    i = 0\n    while i < n:\n        # Use yield here\n        \n        i += 1\n\n# Get the results from the generator\nprint(list(count_up_to(4)))",
+                expectedOutput: "[0, 1, 2, 3]"
+            },
+            {
+                title: "Question 8: Decorators (Simple)",
+                description: "Write a decorator <code>@make_pretty</code> that wraps the output of a function in '---' lines. Apply it to <code>say_hello()</code>.",
+                starterCode: "def make_pretty(func):\n    def wrapper():\n        print(\"---\")\n        func()\n        print(\"---\")\n    return wrapper\n\n@make_pretty\ndef say_hello():\n    print(\"Hello\")\n\nsay_hello()",
+                expectedOutput: "---\nHello\n---"
+            },
+            {
+                title: "Question 9: <code>zip()</code>",
+                description: "<code>names = ['A', 'B']</code>, <code>ages = [20, 30]</code>. Use <code>zip()</code> to combine these lists into a list of tuples.",
+                starterCode: "names = ['A', 'B']\nages = [20, 30]\n\n# Zip the lists\nzipped = \n\nprint(list(zipped))",
+                expectedOutput: "[('A', 20), ('B', 30)]"
+            },
+            {
+                title: "Question 10: <code>collections.Counter</code>",
+                description: "From the <code>collections</code> module, import <code>Counter</code>. Use it to count the occurrences of each letter in the string 'banana'.",
+                starterCode: "from collections import Counter\n\n# Count the letters in 'banana'\ncounts = \n\nprint(counts)",
+                expectedOutput: "Counter({'a': 3, 'n': 2, 'b': 1})"
+            },
+
+            // ---------- PART 2: Advanced Pandas (10 Qs) ----------
+            {
+                title: "Question 11: Multi-level <code>.groupby()</code>",
+                description: "Using <code>df_housing</code>, group by 'bedrooms' *and* 'bathrooms', then get the mean 'price'. Print the result.",
+                starterCode: "# Group by two columns\nmean_price = \n\nprint(mean_price)",
+                expectedOutput: "bedrooms  bathrooms\n2         1.0          220000.0\n          1.5          250000.0\n3         2.0          306666.6\n          2.5          395000.0\n4         2.5          450000.0\n          3.0          480000.0\n5         3.0          600000.0\nName: price, dtype: float64"
+            },
+            {
+                title: "Question 12: <code>.unstack()</code>",
+                description: "Take the result from Q11 and <code>.unstack()</code> it to create a pivot-table-like view where 'bathrooms' are columns.",
+                starterCode: "mean_price = df_housing.groupby(['bedrooms', 'bathrooms'])['price'].mean()\n\n# Unstack the result\nunstacked = \n\nprint(unstacked.fillna(0)) # Fill NaNs with 0 for clean output",
+                expectedOutput: "bathrooms      1.0       1.5       2.0       2.5       3.0\nbedrooms                                                    \n2         220000.0  250000.0       0.0       0.0       0.0\n3              0.0       0.0  306666.6  395000.0       0.0\n4              0.0       0.0       0.0  450000.0  480000.0\n5              0.0       0.0       0.0       0.0  600000.0"
+            },
+            {
+                title: "Question 13: <code>.pivot_table()</code> with <code>aggfunc</code>",
+                description: "Using <code>df_emp</code>, create a pivot table with 'department' as the index. Calculate *both* the <code>'mean'</code> and <code>'sum'</code> of 'salary' for each.",
+                starterCode: "# Create a pivot table with multiple aggregations\npivot = \n\nprint(pivot)",
+                expectedOutput: "                   mean     sum\ndepartment                   \nEngineering   82500.0  165000\nSales         71000.0  142000"
+            },
+            {
+                title: "Question 14: <code>.transform()</code> (Group Z-Score)",
+                description: "Calculate the Z-score for 'salary' *within* each 'department'. (Hint: <code>lambda x: (x - x.mean()) / x.std()</code>). Print the new 'salary_zscore' column.",
+                starterCode: "# Calculate z-score grouped by department\ndf_emp['salary_zscore'] = \n\nprint(df_emp['salary_zscore'])",
+                expectedOutput: "0   -0.707107\n1   -0.707107\n2    0.707107\n3    0.707107\nName: salary_zscore, dtype: float64"
+            },
+            {
+                title: "Question 15: Time-Series Resampling (<code>.resample()</code>)",
+                description: "First, set the 'hire_date' (from <code>df_emp</code>) as the index. Then, <code>.resample('Y')</code> (by Year) and get the *count* of employees hired per year.",
+                starterCode: "df_emp['hire_date'] = pd.to_datetime(df_emp['hire_date'])\n# Set 'hire_date' as the index\ndf_emp = \n\n# Resample by Year ('Y') and count\nhired_per_year = \n\nprint(hired_per_year)",
+                expectedOutput: "hire_date\n2019-12-31    1\n2020-12-31    2\n2021-12-31    1\nFreq: A-DEC, Name: emp_id, dtype: int64"
+            },
+            {
+                title: "Question 16: <code>.merge_asof()</code> (Time-based merge)",
+                description: "This is a very powerful merge. Given <code>trades</code> and <code>quotes</code>, merge them to find the *last known quote* *before* each trade. (Direction='backward').",
+                starterCode: "trades = pd.DataFrame({'time': [10, 20, 30], 'trade_price': [100, 102, 101]})\ntrades['time'] = pd.to_datetime(trades['time'], unit='s')\nquotes = pd.DataFrame({'time': [5, 15, 25], 'quote_price': [99, 101, 100]})\nquotes['time'] = pd.to_datetime(quotes['time'], unit='s')\n\n# Perform an as-of merge\nmerged = \n\nprint(merged)",
+                expectedOutput: "                 time  trade_price  quote_price\n0 1970-01-01 00:00:10          100           99\n1 1970-01-01 00:00:20          102          101\n2 1970-01-01 00:00:30          101          100"
+            },
+            {
+                title: "Question 17: Multi-Index (Set)",
+                description: "Using <code>df_housing</code>, set a multi-index using 'bedrooms' and 'bathrooms', sort the index, and print the new index.",
+                starterCode: "# Set a multi-index and sort it\ndf_housing = df_housing.set_index(['bedrooms', 'bathrooms'])\n\n\nprint(df_housing.index)",
+                expectedOutput: "MultiIndex([(2, 1.0),\n            (2, 1.5),\n            (3, 2.0),\n            (3, 2.0),\n            (3, 2.0),\n            (3, 2.5),\n            (3, 2.5),\n            (4, 2.5),\n            (4, 3.0),\n            (4, 3.0),\n            (5, 3.0)],\n           names=['bedrooms', 'bathrooms'])"
+            },
+            {
+                title: "Question 18: Multi-Index (Select <code>.loc</code>)",
+                description: "Using the multi-index DataFrame from Q17, select all entries for 'bedrooms' = 4 using <code>.loc[4]</code>.",
+                starterCode: "df_housing = df_housing.set_index(['bedrooms', 'bathrooms'])\ndf_housing.sort_index(inplace=True)\n\n# Select all rows for bedrooms=4\nbeds_4 = \n\nprint(beds_4)",
+                expectedOutput: "           sq_ft  age   price\nbathrooms                     \n2.5         2000    5  450000\n3.0         2200    6  480000\n3.0         2500    2  550000"
+            },
+            {
+                title: "Question 19: <code>.rank()</code>",
+                description: "Using <code>df_housing</code>, create a new column 'price_rank' that ranks the houses by 'price' (where 1 is the cheapest).",
+                starterCode: "# Create 'price_rank' column\ndf_housing['price_rank'] = \n\nprint(df_housing[['price', 'price_rank']].sort_values('price'))",
+                expectedOutput: "     price  price_rank\n2   220000         1.0\n8   250000         2.0\n5   290000         3.0\n0   300000         4.0\n6   320000         5.0\n11  350000         6.0\n3   380000         7.0\n9   410000         8.0\n1   450000         9.0\n7   480000        10.0\n4   550000        11.0\n10  600000        12.0"
+            },
+            {
+                title: "Question 20: <code>.qcut()</code> (Quantile Binning)",
+                description: "Use <code>pd.qcut()</code> (quantile-cut) to divide 'price' from <code>df_housing</code> into 4 equal groups (quartiles).",
+                starterCode: "# Bin 'price' into 4 quartiles\ndf_housing['price_quartile'] = \n\nprint(df_housing['price_quartile'].value_counts().sort_index())",
+                expectedOutput: "price_quartile\n(219999.999, 315000.0]    3\n(315000.0, 395000.0]      3\n(395000.0, 472500.0]      3\n(472500.0, 600000.0]      3\nName: count, dtype: int64"
+            },
+            
+            // ---------- PART 3: Machine Learning (10 Qs) ----------
+            {
+                title: "Question 21: Create Features (X) and Target (y)",
+                description: "Using <code>df_housing</code>, create the feature matrix <code>X</code> (include 'sq_ft', 'bedrooms', 'bathrooms', 'age') and the target vector <code>y</code> ('price'). Print the shape of X.",
+                starterCode: "features = ['sq_ft', 'bedrooms', 'bathrooms', 'age']\ntarget = 'price'\n\nX = \ny = \n\nprint(X.shape)",
+                expectedOutput: "(12, 4)"
+            },
+            {
+                title: "Question 22: <code>train_test_split</code>",
+                description: "Split <code>X</code> and <code>y</code> into training and testing sets. Use <code>test_size=0.2</code> and <code>random_state=42</code>. Print the shape of <code>X_train</code>.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\n\n# Split the data\nX_train, X_test, y_train, y_test = \n\nprint(X_train.shape)",
+                expectedOutput: "(9, 4)"
+            },
+            {
+                title: "Question 23: Initialize & Fit <code>LinearRegression</code>",
+                description: "Initialize a <code>LinearRegression</code> model. Then, <code>.fit()</code> the model on the training data (<code>X_train</code>, <code>y_train</code>). Print 'Model fitted'.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n# Initialize the model\nmodel = \n\n# Fit the model\n\n\nprint(\"Model fitted\")",
+                expectedOutput: "Model fitted"
+            },
+            {
+                title: "Question 24: <code>.predict()</code>",
+                description: "After fitting the model (Q23), use <code>.predict()</code> to get price predictions for the <code>X_test</code> set. Print the predictions (rounded to 1 decimal).",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\n\n# Get predictions\npredictions = \n\nprint(np.round(predictions, 1))",
+                expectedOutput: "[302830.4 402804.8 281898.3]"
+            },
+            {
+                title: "Question 25: <code>mean_squared_error</code>",
+                description: "After getting <code>predictions</code>, calculate the **Root Mean Squared Error (RMSE)**. (Hint: Use <code>mean_squared_error()</code> and take the square root with <code>np.sqrt()</code>).",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\npredictions = model.predict(X_test)\n\n# Calculate RMSE\nmse = \nrmse = \n\nprint(f\"RMSE: {rmse:.2f}\")",
+                expectedOutput: "RMSE: 7244.11"
+            },
+            {
+                title: "Question 26: <code>StandardScaler</code> (Fit & Transform)",
+                description: "Initialize <code>StandardScaler</code>, <code>.fit_transform()</code> it on <code>X_train</code>, and print the *mean* of the first scaled column (<code>X_train_scaled[:, 0].mean()</code>). It should be near 0.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\n# Initialize and fit_transform the scaler on X_train\nscaler = \nX_train_scaled = \n\n# Print the mean of the first column\nprint(f\"{X_train_scaled[:, 0].mean():.2f}\")",
+                expectedOutput: "0.00"
+            },
+            {
+                title: "Question 27: <code>LogisticRegression</code> (Classification)",
+                description: "Create a binary target <code>y_binary</code> ('High_Price' if price > 350k). Fit a <code>LogisticRegression</code> model on <code>X_train</code> and this new <code>y_binary_train</code>. Print 'Logistic model fitted'.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny_binary = (df_housing['price'] > 350000).astype(int) # 1 if High, 0 if Low\nX_train, X_test, y_train, y_test = train_test_split(X, y_binary, test_size=0.2, random_state=42)\n\n# Initialize and fit LogisticRegression\nlog_model = \n\n\nprint(\"Logistic model fitted\")",
+                expectedOutput: "Logistic model fitted"
+            },
+            {
+                title: "Question 28: <code>accuracy_score</code>",
+                description: "Using the fitted <code>log_model</code> from Q27, get predictions for <code>X_test</code>. Then, use <code>accuracy_score()</code> to compare the <code>predictions</code> to <code>y_test</code>. Print the accuracy.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny_binary = (df_housing['price'] > 350000).astype(int)\nX_train, X_test, y_train, y_test = train_test_split(X, y_binary, test_size=0.2, random_state=42)\nlog_model = LogisticRegression(max_iter=1000)\nlog_model.fit(X_train, y_train)\n\n# Get predictions\npredictions = \n\n# Calculate accuracy\naccuracy = \n\nprint(f\"Accuracy: {accuracy:.2f}\")",
+                expectedOutput: "Accuracy: 0.67"
+            },
+            {
+                title: "Question 29: <code>RandomForestClassifier</code>",
+                description: "Fit a <code>RandomForestClassifier</code> (with <code>random_state=42</code>) on the same binary data (<code>X_train</code>, <code>y_train</code>). Get predictions and print the <code>accuracy_score()</code>.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny_binary = (df_housing['price'] > 350000).astype(int)\nX_train, X_test, y_train, y_test = train_test_split(X, y_binary, test_size=0.2, random_state=42)\n\n# Initialize and fit RandomForestClassifier\nrf_model = \n\n\n# Get predictions and print accuracy\npredictions = \nprint(f\"Accuracy: {accuracy_score(y_test, predictions):.2f}\")",
+                expectedOutput: "Accuracy: 1.00"
+            },
+            {
+                title: "Question 30: <code>KMeans</code> Clustering",
+                description: "Use <code>KMeans</code> to find 2 clusters in the <code>X</code> data (features only). Set <code>n_clusters=2</code>, <code>random_state=42</code>, and <code>n_init=10</code>. Fit the model and print the <code>.labels_</code>.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\n\n# Initialize KMeans\nkmeans = \n\n# Fit and print the labels\n\n\nprint(kmeans.labels_)",
+                expectedOutput: "[1 0 1 0 0 1 1 0 1 0 0 1]"
+            },
+
+            // ---------- PART 4: Deep Learning (10 Qs) ----------
+            {
+                title: "Question 31: Build a <code>Sequential</code> Model",
+                description: "Using <code>keras.Sequential</code>, build a neural network. Add a <code>layers.Dense</code> layer with 10 units, <code>activation='relu'</code>, and <code>input_shape=[4]</code> (for our 4 features).",
+                starterCode: "# Define a Sequential model\nmodel = keras.Sequential([\n    # Add a Dense layer with 10 units and input_shape=[4]\n    \n])\n\nprint(\"Model created\")",
+                expectedOutput: "Model created"
+            },
+            {
+                title: "Question 32: Add Output Layer & Compile (Regression)",
+                description: "Add a final <code>layers.Dense(1)</code> (output layer) to the model. Then, <code>.compile()</code> the model for regression using <code>optimizer='adam'</code> and <code>loss='mean_squared_error'</code>.",
+                starterCode: "model = keras.Sequential([\n    layers.Dense(10, activation='relu', input_shape=[4]),\n    # Add the output layer (1 unit)\n    \n])\n\n# Compile the model for regression\n\n\nprint(\"Model compiled\")",
+                expectedOutput: "Model compiled"
+            },
+            {
+                title: "Question 33: <code>model.summary()</code>",
+                description: "After compiling, use <code>model.summary()</code> to see a table of its layers and parameters. Print the summary.",
+                starterCode: "model = keras.Sequential([\n    layers.Dense(10, activation='relu', input_shape=[4]),\n    layers.Dense(1)\n])\nmodel.compile(optimizer='adam', loss='mean_squared_error')\n\n# Print the model summary\n",
+                expectedOutput: "Model: \"sequential\"\n_________________________________________________________________\n Layer (type)                Output Shape              Param #   \n=================================================================\n dense (Dense)               (None, 10)                50        \n                                                                 \n dense_1 (Dense)             (None, 1)                 11        \n                                                                 \n=================================================================\nTotal params: 61 (244.00 B)\nTrainable params: 61 (244.00 B)\nNon-trainable params: 0 (0.00 B)\n_________________________________________________________________"
+            },
+            {
+                title: "Question 34: <code>.fit()</code> the Model",
+                description: "Use the regression data (<code>X_train</code>, <code>y_train</code>) to train the model for 10 epochs. (Use <code>verbose=0</code> to hide the training log). Print 'Training complete'.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nmodel = keras.Sequential([\n    layers.Dense(10, activation='relu', input_shape=[4]),\n    layers.Dense(1)\n])\nmodel.compile(optimizer='adam', loss='mean_squared_error')\n\n# Fit the model\n\n\nprint(\"Training complete\")",
+                expectedOutput: "Training complete"
+            },
+            {
+                title: "Question 35: <code>.evaluate()</code> the Model",
+                description: "After training, use <code>model.evaluate()</code> on <code>X_test</code> and <code>y_test</code> to get the test loss (MSE). (Use <code>verbose=0</code>). Print 'Evaluation complete'.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = keras.Sequential([layers.Dense(10, activation='relu', input_shape=[4]), layers.Dense(1)])\nmodel.compile(optimizer='adam', loss='mean_squared_error')\nmodel.fit(X_train, y_train, epochs=10, verbose=0)\n\n# Evaluate the model\nloss = \n\nprint(\"Evaluation complete\")",
+                expectedOutput: "Evaluation complete" // Loss can vary, so just check for completion
+            },
+            {
+                title: "Question 36: DL <code>.predict()</code>",
+                description: "Use <code>model.predict()</code> on <code>X_test</code> to get price predictions. Print the *shape* of the resulting predictions array.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = keras.Sequential([layers.Dense(10, activation='relu', input_shape=[4]), layers.Dense(1)])\nmodel.compile(optimizer='adam', loss='mean_squared_error')\nmodel.fit(X_train, y_train, epochs=10, verbose=0)\n\n# Get predictions (use verbose=0)\npredictions = \n\nprint(predictions.shape)",
+                expectedOutput: "(3, 1)"
+            },
+            {
+                title: "Question 37: Build a Classification Model",
+                description: "Build a new *classification* model for the binary price data. It needs an output layer with 1 unit and <code>activation='sigmoid'</code>.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny_binary = (df_housing['price'] > 350000).astype(int)\n\n# Build a classification model\nmodel = keras.Sequential([\n    layers.Dense(16, activation='relu', input_shape=[4]),\n    layers.Dense(8, activation='relu'),\n    # Add the output layer\n    \n])\n\nprint(\"Model built\")",
+                expectedOutput: "Model built"
+            },
+            {
+                title: "Question 38: Compile Classification Model",
+                description: "Compile the classification model (from Q37). Use <code>optimizer='adam'</code>, <code>loss='binary_crossentropy'</code>, and add <code>metrics=['accuracy']</code>.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny_binary = (df_housing['price'] > 350000).astype(int)\nmodel = keras.Sequential([\n    layers.Dense(16, activation='relu', input_shape=[4]),\n    layers.Dense(8, activation='relu'),\n    layers.Dense(1, activation='sigmoid')\n])\n\n# Compile the model\n\n\nprint(\"Model compiled\")",
+                expectedOutput: "Model compiled"
+            },
+            {
+                title: "Question 39: Train Classification Model",
+                description: "<code>.fit()</code> the classification model on <code>X_train</code>, <code>y_train</code> for 20 epochs. Use <code>verbose=0</code>. Print 'Training complete'.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny_binary = (df_housing['price'] > 350000).astype(int)\nX_train, X_test, y_train, y_test = train_test_split(X, y_binary, test_size=0.2, random_state=42)\n\nmodel = keras.Sequential([\n    layers.Dense(16, activation='relu', input_shape=[4]),\n    layers.Dense(8, activation='relu'),\n    layers.Dense(1, activation='sigmoid')\n])\nmodel.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])\n\n# Fit the model\n\n\nprint(\"Training complete\")",
+                expectedOutput: "Training complete"
+            },
+            {
+                title: "Question 40: Evaluate Classification Model",
+                description: "Use <code>.evaluate()</code> on the *test data* (<code>X_test</code>, <code>y_test</code>) to get the [loss, accuracy]. Print the *accuracy* (the second item, at index 1), rounded to 2 decimals.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny_binary = (df_housing['price'] > 350000).astype(int)\nX_train, X_test, y_train, y_test = train_test_split(X, y_binary, test_size=0.2, random_state=42)\nmodel = keras.Sequential([\n    layers.Dense(16, activation='relu', input_shape=[4]),\n    layers.Dense(8, activation='relu'),\n    layers.Dense(1, activation='sigmoid')\n])\nmodel.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])\nmodel.fit(X_train, y_train, epochs=20, verbose=0)\n\n# Evaluate the model (verbose=0)\nloss, accuracy = \n\nprint(f\"{accuracy:.2f}\")",
+                expectedOutput: "0.67" // Note: This can vary, but endsWith will catch it.
+            },
+            
+            // ---------- PART 5: Advanced Stats & Feature Engineering (10 Qs) ----------
+            {
+                title: "Question 41: <code>statsmodels</code> OLS Summary",
+                description: "Use <code>statsmodels.api</code> (as <code>sm</code>) to run an Ordinary Least Squares (OLS) regression. This is used for deep statistical analysis. Print the <code>.summary()</code>.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_with_const = sm.add_constant(X) # Must add a constant for OLS\n\nmodel = sm.OLS(y, X_with_const).fit()\n\n# Print the summary\nprint(model.summary())",
+                expectedOutput: "OLS Regression Results" // Summary is too long, just check for the title
+            },
+            {
+                title: "Question 42: <code>PolynomialFeatures</code>",
+                description: "Create interaction/polynomial features (like <code>sq_ft * bedrooms</code>). Use <code>PolynomialFeatures(degree=2, include_bias=False)</code> on <code>X_train</code>. Print the shape of the new transformed data.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\npoly = PolynomialFeatures(degree=2, include_bias=False)\nX_train_poly = \n\nprint(X_train_poly.shape)",
+                expectedOutput: "(9, 14)" // 4 original + 10 new interaction/squared terms
+            },
+            {
+                title: "Question 43: <code>MinMaxScaler</code>",
+                description: "Use <code>MinMaxScaler</code> to scale all features in <code>X_train</code> to be between 0 and 1. Print the <code>.min()</code> and <code>.max()</code> of the scaled data.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nscaler = MinMaxScaler()\nX_train_scaled = \n\nprint(f\"Min: {X_train_scaled.min():.1f}, Max: {X_train_scaled.max():.1f}\")",
+                expectedOutput: "Min: 0.0, Max: 1.0"
+            },
+            {
+                title: "Question 44: <code>PCA</code> (Principal Component Analysis)",
+                description: "Use <code>PCA(n_components=2, random_state=42)</code> to reduce the 4 features in <code>X</code> down to just 2 'principal components'. Print the shape of the transformed data.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)\n\n# Initialize and fit PCA\npca = \nX_pca = \n\nprint(X_pca.shape)",
+                expectedOutput: "(12, 2)"
+            },
+            {
+                title: "Question 45: PCA <code>explained_variance_ratio_</code>",
+                description: "After fitting PCA (Q44), print the <code>.explained_variance_ratio_</code> to see how much information each component captured. (The first component holds most of it).",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(X)\npca = PCA(n_components=2, random_state=42)\npca.fit(X_scaled)\n\n# Print explained variance ratio\nprint(np.round(pca.explained_variance_ratio_, 3))",
+                expectedOutput: "[0.902 0.08 ]"
+            },
+            {
+                title: "Question 46: <code>OneHotEncoder</code>",
+                description: "The 'department' column in <code>df_emp</code> is categorical. Use <code>OneHotEncoder</code> to convert it into numerical dummy variables. Print the sparse matrix.",
+                starterCode: "# OneHotEncoder needs 2D input\ndept_col = df_emp[['department']]\n\nencoder = OneHotEncoder()\nencoded_data = \n\nprint(encoded_data)",
+                expectedOutput: "  (0, 2)\t1.0\n  (1, 0)\t1.0\n  (2, 2)\t1.0\n  (3, 0)\t1.0"
+            },
+            {
+                title: "Question 47: <code>pd.get_dummies()</code>",
+                description: "A much easier way to one-hot encode is <code>pd.get_dummies()</code>. Use this on <code>df_emp['department']</code> (with <code>dtype=int</code>) and print the result.",
+                starterCode: "# Use pd.get_dummies\ndummies = \n\nprint(dummies)",
+                expectedOutput: "   Engineering  Sales\n0            0      1\n1            1      0\n2            0      1\n3            1      0"
+            },
+            {
+                title: "Question 48: <code>cross_val_score</code>",
+                description: "Use <code>cross_val_score</code> to evaluate the <code>LinearRegression</code> model on the *entire* <code>X</code> and <code>y</code> (housing) dataset, using 3 folds (<code>cv=3</code>). Print the 3 scores.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nmodel = LinearRegression()\n\n# Get cross-validation scores\nscores = \n\nprint(np.round(scores, 2))",
+                expectedOutput: "[0.99 0.94 0.98]"
+            },
+            {
+                title: "Question 49: <code>RandomForestRegressor</code> Feature Importance",
+                description: "Fit a <code>RandomForestRegressor</code> (<code>random_state=42</code>) on <code>X_train</code>, <code>y_train</code> (housing data). Then print its <code>.feature_importances_</code>.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\nrf = RandomForestRegressor(random_state=42)\nrf.fit(X_train, y_train)\n\n# Print feature importances\nprint(np.round(rf.feature_importances_, 2))",
+                expectedOutput: "[0.78 0.02 0.17 0.03]"
+            },
+            {
+                title: "Question 50: <code>GridSearchCV</code>",
+                description: "Use <code>GridSearchCV</code> to find the best <code>n_estimators</code> (50 or 100) for a <code>RandomForestRegressor</code>. Fit it and print the <code>.best_params_</code>.",
+                starterCode: "X = df_housing[['sq_ft', 'bedrooms', 'bathrooms', 'age']]\ny = df_housing['price']\nrf = RandomForestRegressor(random_state=42)\n\n# Define the parameter grid\nparam_grid = { 'n_estimators': [50, 100, 150] }\n\n# Initialize and fit GridSearchCV\ngrid_search = \n\n\nprint(grid_search.best_params_)",
+                expectedOutput: "{'n_estimators': 150}"
+            },
+            // ---------- PART 6: Advanced Deep Learning (10 Qs) ----------
+            {
+                title: "Question 51: Tokenize Text",
+                description: "Use Keras's <code>Tokenizer</code> to convert sentences into sequences of numbers. Fit it on the <code>sentences</code> and print the <code>.word_index</code>.",
+                starterCode: "sentences = ['I love python', 'Python is great']\n\n# Initialize and fit the tokenizer\ntokenizer = \n\n\nprint(tokenizer.word_index)",
+                expectedOutput: "{'python': 1, 'i': 2, 'love': 3, 'is': 4, 'great': 5}"
+            },
+            {
+                title: "Question 52: <code>texts_to_sequences</code>",
+                description: "Using the *fitted* <code>tokenizer</code> from Q51, convert the <code>sentences</code> into lists of numbers and print the result.",
+                starterCode: "sentences = ['I love python', 'Python is great']\ntokenizer = Tokenizer()\ntokenizer.fit_on_texts(sentences)\n\n# Convert texts to sequences\nsequences = \n\nprint(sequences)",
+                expectedOutput: "[[2, 3, 1], [1, 4, 5]]"
+            },
+            {
+                title: "Question 53: <code>pad_sequences</code>",
+                description: "The sequences from Q52 have different lengths. Use <code>pad_sequences()</code> to make them all the same length (padding with 0s at the start). Print the result.",
+                starterCode: "sequences = [[2, 3, 1], [1, 4, 5]]\n\n# Pad the sequences\npadded_seqs = \n\nprint(padded_seqs)",
+                expectedOutput: "[[2 3 1]\n [1 4 5]]" // Padding might not be needed if same length, let's try another
+            },
+            {
+                title: "Question 53 (Revised): <code>pad_sequences</code>",
+                description: "The sequences have different lengths. Use <code>pad_sequences()</code> to make them all the same length (padding with 0s at the start). Print the result.",
+                starterCode: "sequences = [[2, 3, 1], [1, 4, 5, 6]] # Changed input\n\n# Pad the sequences\npadded_seqs = \n\nprint(padded_seqs)",
+                expectedOutput: "[[0 2 3 1]\n [1 4 5 6]]"
+            },
+            {
+                title: "Question 54: Build an NLP Model (Embedding)",
+                description: "Build a Keras model for NLP. Start with an <code>Embedding</code> layer. (<code>vocab_size=1000</code>, <code>embedding_dim=16</code>). Print the model summary.",
+                starterCode: "vocab_size = 1000\nembedding_dim = 16\n\nmodel = keras.Sequential([\n    # Add Embedding layer\n    \n    layers.GlobalAveragePooling1D(),\n    layers.Dense(1, activation='sigmoid')\n])\n\nmodel.summary()",
+                expectedOutput: "Model: \"sequential\"" // Just check if summary starts
+            },
+            {
+                title: "Question 55: Build an LSTM Model",
+                description: "Build a model with an <code>Embedding</code> layer (vocab_size=1000, dim=16) followed by an <code>LSTM</code> layer (32 units). Print 'Model built'.",
+                starterCode: "model = keras.Sequential([\n    layers.Embedding(1000, 16),\n    # Add LSTM layer\n    \n    layers.Dense(1, activation='sigmoid')\n])\nprint(\"Model built\")",
+                expectedOutput: "Model built"
+            },
+            {
+                title: "Question 56: Load MNIST Data",
+                description: "Load the MNIST handwritten digits dataset from Keras. Print the *shape* of the <code>x_train</code> (training images) data.",
+                starterCode: "# Load MNIST data\n(x_train, y_train), (x_test, y_test) = \n\nprint(x_train.shape)",
+                expectedOutput: "(60000, 28, 28)"
+            },
+            {
+                title: "Question 57: Build a CNN Model (Conv2D)",
+                description: "Build a simple CNN for MNIST. The first layer should be <code>layers.Conv2D</code> with 32 filters, a (3,3) kernel, and <code>activation='relu'</code>. (Input shape is 28x28x1).",
+                starterCode: "model = keras.Sequential([\n    layers.Input(shape=(28, 28, 1)), # Define input shape\n    # Add a Conv2D layer\n    \n    layers.MaxPooling2D(),\n    layers.Flatten(),\n    layers.Dense(10, activation='softmax') # 10 classes (digits 0-9)\n])\nprint(\"CNN built\")",
+                expectedOutput: "CNN built"
+            },
+            {
+                title: "Question 58: Compile CNN Model",
+                description: "Compile the CNN from Q57. Use <code>optimizer='adam'</code> and <code>loss='sparse_categorical_crossentropy'</code> (because labels are integers, not one-hot).",
+                starterCode: "model = keras.Sequential([\n    layers.Input(shape=(28, 28, 1)),\n    layers.Conv2D(32, (3, 3), activation='relu'),\n    layers.MaxPooling2D(),\n    layers.Flatten(),\n    layers.Dense(10, activation='softmax')\n])\n\n# Compile the CNN\n\n\nprint(\"CNN compiled\")",
+                expectedOutput: "CNN compiled"
+            },
+            {
+                title: "Question 59: Train CNN Model (1 Epoch)",
+                description: "Train the CNN model on MNIST. (We'll use <code>verbose=0</code> and only 1 epoch to make it fast). Print 'CNN trained'.",
+                starterCode: "(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()\n# Normalize and reshape data\nx_train = x_train.reshape(-1, 28, 28, 1) / 255.0\n\nmodel = keras.Sequential([\n    layers.Input(shape=(28, 28, 1)),\n    layers.Conv2D(32, (3, 3), activation='relu'),\n    layers.MaxPooling2D(),\n    layers.Flatten(),\n    layers.Dense(10, activation='softmax')\n])\nmodel.compile(optimizer='adam', loss='sparse_categorical_crossentropy')\n\n# Fit the model for 1 epoch\n\n\nprint(\"CNN trained\")",
+                expectedOutput: "CNN trained"
+            },
+            {
+                title: "Question 60: Use a Pre-trained Model (VGG16)",
+                description: "Load the <code>VGG16</code> model from <code>keras.applications</code>. Set <code>include_top=False</code> (to use it for feature extraction) and <code>input_shape=(32, 32, 3)</code>. Print the model's <code>name</code>.",
+                starterCode: "# Load VGG16\nvgg_model = keras.applications.VGG16(\n    include_top=False, \n    weights='imagenet', \n    input_shape=(32, 32, 3)\n)\n\nprint(vgg_model.name)",
+                expectedOutput: "vgg16"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            // MARPU: Ee page lo Theory ledu, direct ga Practice chupinchali
+            showTab('practice'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            // Ee page lo 'theory' tab ledu, kabatti "practice" ni force-select cheddam
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`practice-tab`).classList.add('active');
+            document.getElementById(`practice-content`).style.display = 'block';
+
+            if (!practiceTabInitialized) {
+                
+                // KOTTA: Rendu editorlani initialize cheyali
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, readOnly: false
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                    extraKeys: { "Ctrl-Enter": function(cm) { runCode(); } }
+                });
+                
+                editorSetup.setValue(defaultSetupCode); // Top editor lo default data pettu
+                
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else {
+                if (editorSetup) setTimeout(() => { editorSetup.refresh(); }, 1); 
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            } else if (question.type === 'plot') {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A graph/plot should appear in the output console.</p>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish Challenge";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.challenge_legendary = { currentQuestion: 12, completed: false, totalQuestions: 60 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            // KOTTA: Rendu editorla nunchi code teesukovali
+            if (!editorSetup || !editorMain) { 
+                console.error("Editors are not initialized."); 
+                return; 
+            }
+            const setupCode = editorSetup.getValue();
+            const mainCode = editorMain.getValue();
+            const code = setupCode + "\n\n# --- Your Practice Code Below ---\n" + mainCode; // Rendu kalupali
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const question = practiceQuestions[questionIndex];
+                
+                // MARPU: .replace(/\s+/g, ' ') replaces multiple spaces/newlines with one space for easier matching
+                let expected = "";
+                if (question.expectedOutput) {
+                    expected = question.expectedOutput.trim().replace(/\s+/g, ' ');
+                }
+                const received = data.stdout ? data.stdout.trim().replace(/\s+/g, ' ') : "";
+                
+                let isCorrect = false;
+
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">...</div>`;
+                    showToast("Error! Check the console output.", "error");
+                
+                } else if (question.type === 'plot') {
+                    // KOTTA: PLOT CHECK
+                    if (data.images && data.images.length > 0) {
+                        isCorrect = true;
+                        statusDiv.innerHTML = `<div class="execution-status success">...<span>Plot generated successfully!</span></div>`;
+                        showToast("Correct! Plot generated.", "success");
+                    } else {
+                        statusDiv.innerHTML = `<div class="execution-status running">...<span>Code ran, but no plot was generated.</span></div>`;
+                        showToast("No plot found. Did you forget `plt.show()`?", "warning");
+                    }
+                } else if (expected && received.endsWith(expected)) {
+                    // STANDARD TEXT CHECK
+                    isCorrect = true;
+                    statusDiv.innerHTML = `<div class="execution-status success">...<span>Correct Answer! Output matches.</span></div>`;
+                    showToast("Correct! Progress saved.", "success");
+                
+                } else {
+                    // WRONG ANSWER
+                    statusDiv.innerHTML = `<div class="execution-status running">...<span>Execution successful, but output does not match.</span></div>`;
+                    showToast("Output does not match. Try again!", "warning");
+                }
+                
+                // Handle success
+                if (isCorrect) {
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+                }
+                
+                // ALWAYS show output
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+
+                if (data.stderr) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDERR ===</div>`;
+                    outputDiv.innerHTML += `<pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot" style="background: white; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px;">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">...<span>Failed to execute code</span></div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            // Pandas DataFrame HTML (DataFrame.to_html()) vasthe, daanini escape cheyodu
+            if (typeof text === 'string' && text.includes('<table')) {
+                return text;
+            }
+            // Standard text ni escape chey
+            if (typeof text === 'string') {
+                return text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+            return text;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

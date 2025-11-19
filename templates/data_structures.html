@@ -1,0 +1,937 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Data Structures{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-10">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Data Structures</h1>
+            <p>Learn about Lists, Tuples, Dictionaries, and Sets.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10.5 11.25h3M12 15h.008" /></svg>Advanced Python</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Beginner</span>
+                <span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>45 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+     <div id="theory-content" class="tab-content" style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 0px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    
+    <!-- Topic 1: Lists -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #4CAF50; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #2E7D32; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E8F5E8; padding-bottom: 10px;">📋 Topic 1: Lists</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">A List is a collection which is <strong>ordered</strong> and <strong>changeable (mutable)</strong>. It allows duplicate members. In Python, lists are written with square brackets <code class="highlight-word" style="background: #E8F5E8; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #2E7D32;">[]</code>.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E8F5E8, #C8E6C9); padding: 20px; border-radius: 10px; border: 2px dashed #4CAF50; margin: 20px 0;">
+            <h4 style="color: #2E7D32; margin-bottom: 15px; font-size: 18px;">🎯 List Characteristics:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><strong>Ordered:</strong> Items have a defined order</li>
+                <li><strong>Mutable:</strong> Can be changed after creation</li>
+                <li><strong>Allows duplicates:</strong> Same items can appear multiple times</li>
+                <li><strong>Indexed:</strong> Access items using index positions</li>
+            </ul>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 List Operations & Methods</h4>
+            <div style="color: #6a9955;"># Creating a list</div>
+            <div>
+                <span style="color: #9cdcfe;">fruits</span> = [<span style="color: #ce9178;">"apple"</span>, <span style="color: #ce9178;">"banana"</span>, <span style="color: #ce9178;">"cherry"</span>]
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">fruits</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Accessing items (indexing starts at 0)</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">fruits</span>[<span style="color: #b5cea8;">0</span>])  <span style="color: #6a9955;"># Output: apple</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Changing an item</div>
+            <div>
+                <span style="color: #9cdcfe;">fruits</span>[<span style="color: #b5cea8;">1</span>] = <span style="color: #ce9178;">"orange"</span>
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">fruits</span>)     <span style="color: #6a9955;"># Output: ['apple', 'orange', 'cherry']</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Adding an item</div>
+            <div>
+                <span style="color: #9cdcfe;">fruits</span>.<span style="color: #dcdcaa;">append</span>(<span style="color: #ce9178;">"mango"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">fruits</span>)     <span style="color: #6a9955;"># Output: ['apple', 'orange', 'cherry', 'mango']</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Removing an item</div>
+            <div>
+                <span style="color: #9cdcfe;">fruits</span>.<span style="color: #dcdcaa;">remove</span>(<span style="color: #ce9178;">"cherry"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">fruits</span>)     <span style="color: #6a9955;"># Output: ['apple', 'orange', 'mango']</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Length of a list</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #569cd6;">len</span>(<span style="color: #9cdcfe;">fruits</span>)) <span style="color: #6a9955;"># Output: 3</span>
+            </div>
+        </div>
+        
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">💡 Common List Methods:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><code>append()</code> - Add item to end</li>
+                <li><code>insert()</code> - Insert item at position</li>
+                <li><code>remove()</code> - Remove first occurrence</li>
+                <li><code>pop()</code> - Remove item at index</li>
+                <li><code>sort()</code> - Sort the list</li>
+                <li><code>reverse()</code> - Reverse the list</li>
+            </ul>
+        </div>
+
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a list of numbers and practice operations:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">numbers</span> = [<span style="color: #b5cea8;">5</span>, <span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">8</span>, <span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">9</span>]<br>
+                <span style="color: #9cdcfe;">numbers</span>.<span style="color: #dcdcaa;">append</span>(<span style="color: #b5cea8;">4</span>)<br>
+                <span style="color: #9cdcfe;">numbers</span>.<span style="color: #dcdcaa;">sort</span>()<br>
+                <span style="color: #9cdcfe;">numbers</span>.<span style="color: #dcdcaa;">insert</span>(<span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">7</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">numbers</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Length:"</span>, <span style="color: #569cd6;">len</span>(<span style="color: #9cdcfe;">numbers</span>))
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 2: Tuples -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #2196F3; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #1976D2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E3F2FD; padding-bottom: 10px;">🔒 Topic 2: Tuples</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">A Tuple is a collection which is <strong>ordered</strong> and <strong>unchangeable (immutable)</strong>. It allows duplicate members. In Python, tuples are written with round brackets <code class="highlight-word" style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #1976D2;">()</code>.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E3F2FD, #BBDEFB); padding: 20px; border-radius: 10px; border: 2px dashed #2196F3; margin: 20px 0;">
+            <h4 style="color: #1565C0; margin-bottom: 15px; font-size: 18px;">⚡ Key Difference:</h4>
+            <p style="color: #555; margin: 0;">Lists <code style="background: #E8F5E8; padding: 2px 6px; border-radius: 3px; color: #2E7D32;">[]</code> can be changed. Tuples <code style="background: #E3F2FD; padding: 2px 6px; border-radius: 3px; color: #1976D2;">()</code> cannot be changed after creation.</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Tuple Operations</h4>
+            <div style="color: #6a9955;"># Creating a tuple</div>
+            <div>
+                <span style="color: #9cdcfe;">colors</span> = (<span style="color: #ce9178;">"red"</span>, <span style="color: #ce9178;">"green"</span>, <span style="color: #ce9178;">"blue"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">colors</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Accessing items</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">colors</span>[<span style="color: #b5cea8;">1</span>])  <span style="color: #6a9955;"># Output: green</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Slicing tuples</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">colors</span>[<span style="color: #b5cea8;">0</span>:<span style="color: #b5cea8;">2</span>])  <span style="color: #6a9955;"># Output: ('red', 'green')</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Trying to change an item (This will cause an ERROR!)</div>
+            <div style="color: #6a9955;"># colors[0] = "yellow"  # <-- TypeError: 'tuple' object does not support item assignment</div>
+            <br>
+            <div style="color: #6a9955;"># Tuple with one element (notice the comma)</div>
+            <div>
+                <span style="color: #9cdcfe;">single_item</span> = (<span style="color: #ce9178;">"hello"</span>,)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #569cd6;">type</span>(<span style="color: #9cdcfe;">single_item</span>))  <span style="color: #6a9955;"># Output: &lt;class 'tuple'&gt;</span>
+            </div>
+        </div>
+        
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">💡 When to Use Tuples:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li>When you want <strong>immutable</strong> data</li>
+                <li>For <strong>fixed collections</strong> that shouldn't change</li>
+                <li>As <strong>dictionary keys</strong> (lists can't be keys)</li>
+                <li>For <strong>data integrity</strong> - prevents accidental changes</li>
+                <li><strong>Faster</strong> than lists for iteration</li>
+            </ul>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create coordinates as tuples and access them:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">point1</span> = (<span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">5</span>)<br>
+                <span style="color: #9cdcfe;">point2</span> = (<span style="color: #b5cea8;">7</span>, <span style="color: #b5cea8;">2</span>)<br>
+                <br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Point 1:"</span>, <span style="color: #9cdcfe;">point1</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"X coordinate:"</span>, <span style="color: #9cdcfe;">point1</span>[<span style="color: #b5cea8;">0</span>])<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Y coordinate:"</span>, <span style="color: #9cdcfe;">point1</span>[<span style="color: #b5cea8;">1</span>])<br>
+                <span style="color: #6a9955;"># point1[0] = 10  # This would cause an error!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 3: Dictionaries -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #FF9800; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #F57C00; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #FFF3E0; padding-bottom: 10px;">🗂️ Topic 3: Dictionaries</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">A Dictionary is a collection which is <strong>unordered</strong> (in older Python versions), <strong>changeable (mutable)</strong> and <strong>indexed</strong>. They store data in <code class="highlight-word" style="background: #FFF3E0; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #F57C00;">key: value</code> pairs.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #FFF3E0, #FFCC80); padding: 20px; border-radius: 10px; border: 2px dashed #FF9800; margin: 20px 0;">
+            <h4 style="color: #E65100; margin-bottom: 15px; font-size: 18px;">🎯 Dictionary Characteristics:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><strong>Key-Value Pairs:</strong> Store data as key:value</li>
+                <li><strong>Unordered:</strong> No guaranteed order (Python 3.7+ maintains insertion order)</li>
+                <li><strong>Mutable:</strong> Can be changed after creation</li>
+                <li><strong>No Duplicate Keys:</strong> Keys must be unique</li>
+            </ul>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Dictionary Operations</h4>
+            <div style="color: #6a9955;"># Creating a dictionary</div>
+            <div>
+                <span style="color: #9cdcfe;">person</span> = {
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #ce9178;">"name"</span>: <span style="color: #ce9178;">"Vinay"</span>,
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #ce9178;">"age"</span>: <span style="color: #b5cea8;">28</span>,
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #ce9178;">"city"</span>: <span style="color: #ce9178;">"Hyderabad"</span>
+            </div>
+            <div>}</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">person</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Accessing a value using its key</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">person</span>[<span style="color: #ce9178;">"name"</span>])  <span style="color: #6a9955;"># Output: Vinay</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Changing a value</div>
+            <div>
+                <span style="color: #9cdcfe;">person</span>[<span style="color: #ce9178;">"age"</span>] = <span style="color: #b5cea8;">30</span>
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">person</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Adding a new key:value pair</div>
+            <div>
+                <span style="color: #9cdcfe;">person</span>[<span style="color: #ce9178;">"job"</span>] = <span style="color: #ce9178;">"Developer"</span>
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">person</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Removing a key:value pair</div>
+            <div>
+                <span style="color: #9cdcfe;">person</span>.<span style="color: #dcdcaa;">pop</span>(<span style="color: #ce9178;">"city"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">person</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Getting all keys and values</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">person</span>.<span style="color: #dcdcaa;">keys</span>())    <span style="color: #6a9955;"># Output: dict_keys(['name', 'age', 'job'])</span>
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">person</span>.<span style="color: #dcdcaa;">values</span>())  <span style="color: #6a9955;"># Output: dict_values(['Vinay', 30, 'Developer'])</span>
+            </div>
+        </div>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">💡 Common Dictionary Methods:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><code>get()</code> - Safe way to access values</li>
+                <li><code>keys()</code> - Get all keys</li>
+                <li><code>values()</code> - Get all values</li>
+                <li><code>items()</code> - Get key-value pairs</li>
+                <li><code>update()</code> - Merge dictionaries</li>
+                <li><code>pop()</code> - Remove specific key</li>
+            </ul>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a student dictionary and practice operations:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">student</span> = {<br>
+                <span style="margin-left: 20px; color: #ce9178;">"name"</span>: <span style="color: #ce9178;">"Priya"</span>,<br>
+                <span style="margin-left: 20px; color: #ce9178;">"grade"</span>: <span style="color: #ce9178;">"A"</span>,<br>
+                <span style="margin-left: 20px; color: #ce9178;">"subjects"</span>: [<span style="color: #ce9178;">"Math"</span>, <span style="color: #ce9178;">"Science"</span>]<br>
+                }<br>
+                <span style="color: #9cdcfe;">student</span>[<span style="color: #ce9178;">"age"</span>] = <span style="color: #b5cea8;">20</span><br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Name:"</span>, <span style="color: #9cdcfe;">student</span>.<span style="color: #dcdcaa;">get</span>(<span style="color: #ce9178;">"name"</span>))<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"All keys:"</span>, <span style="color: #9cdcfe;">student</span>.<span style="color: #dcdcaa;">keys</span>())
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 4: Sets -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #9C27B0; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #7B1FA2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #F3E5F5; padding-bottom: 10px;">🔍 Topic 4: Sets</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">A Set is a collection which is <strong>unordered</strong> and <strong>unindexed</strong>. Most importantly, <strong>sets do not allow duplicate members</strong>. Sets are written with curly brackets <code class="highlight-word" style="background: #F3E5F5; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #7B1FA2;">{}</code>.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #F3E5F5, #E1BEE7); padding: 20px; border-radius: 10px; border: 2px dashed #9C27B0; margin: 20px 0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 15px; font-size: 18px;">🎯 Set Characteristics:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><strong>Unordered:</strong> No defined order</li>
+                <li><strong>No Duplicates:</strong> Automatically removes duplicates</li>
+                <li><strong>Unindexed:</strong> Cannot access by index position</li>
+                <li><strong>Mutable:</strong> Can add/remove items</li>
+                <li><strong>Mathematical Operations:</strong> Union, intersection, difference</li>
+            </ul>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Set Operations</h4>
+            <div style="color: #6a9955;"># Creating a set (notice the duplicates are removed)</div>
+            <div>
+                <span style="color: #9cdcfe;">my_set</span> = {<span style="color: #ce9178;">"apple"</span>, <span style="color: #ce9178;">"banana"</span>, <span style="color: #ce9178;">"cherry"</span>, <span style="color: #ce9178;">"apple"</span>}
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">my_set</span>)  <span style="color: #6a9955;"># Output: {'banana', 'cherry', 'apple'}</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Adding an item</div>
+            <div>
+                <span style="color: #9cdcfe;">my_set</span>.<span style="color: #dcdcaa;">add</span>(<span style="color: #ce9178;">"orange"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">my_set</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Removing an item</div>
+            <div>
+                <span style="color: #9cdcfe;">my_set</span>.<span style="color: #dcdcaa;">remove</span>(<span style="color: #ce9178;">"banana"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">my_set</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Checking if an item is in the set</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"apple"</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">my_set</span>)  <span style="color: #6a9955;"># Output: True</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Set operations</div>
+            <div>
+                <span style="color: #9cdcfe;">set1</span> = {<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">3</span>}
+            </div>
+            <div>
+                <span style="color: #9cdcfe;">set2</span> = {<span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">4</span>}
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">set1</span> | <span style="color: #9cdcfe;">set2</span>)  <span style="color: #6a9955;"># Union: {1, 2, 3, 4}</span>
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">set1</span> & <span style="color: #9cdcfe;">set2</span>)  <span style="color: #6a9955;"># Intersection: {2, 3}</span>
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">set1</span> - <span style="color: #9cdcfe;">set2</span>)  <span style="color: #6a9955;"># Difference: {1}</span>
+            </div>
+        </div>
+        
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">💡 Common Set Methods:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><code>add()</code> - Add element to set</li>
+                <li><code>remove()</code> - Remove element (error if not found)</li>
+                <li><code>discard()</code> - Remove element (no error if not found)</li>
+                <li><code>union()</code> - Combine sets</li>
+                <li><code>intersection()</code> - Find common elements</li>
+                <li><code>difference()</code> - Find elements in one set but not other</li>
+            </ul>
+        </div>
+
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Remove duplicates from a list using sets:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">numbers</span> = [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">4</span>, <span style="color: #b5cea8;">4</span>, <span style="color: #b5cea8;">5</span>]<br>
+                <span style="color: #9cdcfe;">unique_numbers</span> = <span style="color: #569cd6;">set</span>(<span style="color: #9cdcfe;">numbers</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Original:"</span>, <span style="color: #9cdcfe;">numbers</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Unique:"</span>, <span style="color: #9cdcfe;">unique_numbers</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Is 3 in set?"</span>, <span style="color: #b5cea8;">3</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">unique_numbers</span>)
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <!-- MARPU: Okka editor matrame -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">Practice Editor</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorMain;
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'data_structures'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS ----------
+            {
+                title: "Question 1: Create a List",
+                description: "Create a list named <code>planets</code> that contains the strings 'Mercury', 'Venus', and 'Earth'. Print the list.",
+                starterCode: "# Create a list named 'planets'\nplanets = \n\nprint(planets)",
+                expectedOutput: "['Mercury', 'Venus', 'Earth']"
+            },
+            {
+                title: "Question 2: Access List Item",
+                description: "A list <code>numbers</code> is given. Access and print the **second** item (value <code>20</code>) from the list.",
+                starterCode: "numbers = [10, 20, 30, 40]\n\n# Print the second item (Hint: index starts at 0)\n",
+                expectedOutput: "20"
+            },
+            {
+                title: "Question 3: Add to a List",
+                description: "A list <code>colors</code> is given. Use the <code>.append()</code> method to add the string 'blue' to the end of the list. Print the modified list.",
+                starterCode: "colors = ['red', 'green']\n\n# Append 'blue' to the list\n\n\nprint(colors)",
+                expectedOutput: "['red', 'green', 'blue']"
+            },
+            {
+                title: "Question 4: Create a Dictionary",
+                description: "Create a dictionary named <code>car</code>. Add a key <code>'model'</code> with the value <code>'Tesla'</code> and a key <code>'year'</code> with the value <code>2024</code>. Print the dictionary.",
+                starterCode: "# Create the 'car' dictionary\ncar = {\n    \n}\n\nprint(car)",
+                expectedOutput: "{'model': 'Tesla', 'year': 2024}"
+            },
+            {
+                title: "Question 5: Access Dictionary Value",
+                description: "A dictionary <code>student</code> is given. Access and print the value associated with the key <code>'name'</code>.",
+                starterCode: "student = {\"name\": \"Ravi\", \"score\": 95}\n\n# Print the value of the 'name' key\n",
+                expectedOutput: "Ravi"
+            },
+            {
+                title: "Question 6: Add to a Dictionary",
+                description: "A dictionary <code>person</code> is given. Add a new key-value pair <code>'city': 'Mumbai'</code> to it. Print the modified dictionary.",
+                starterCode: "person = {\"name\": \"Priya\"}\n\n# Add the new 'city' key-value pair\n\n\nprint(person)",
+                expectedOutput: "{'name': 'Priya', 'city': 'Mumbai'}"
+            },
+            {
+                title: "Question 7: Create a Tuple",
+                description: "Create a tuple named <code>coordinates</code> that contains the numbers 10.0 and 20.5. Print the tuple.",
+                starterCode: "# Create the 'coordinates' tuple\ncoordinates = \n\nprint(coordinates)",
+                expectedOutput: "(10.0, 20.5)"
+            },
+            {
+                title: "Question 8: Create a Set",
+                description: "Create a set named <code>unique_numbers</code> from the given list. Notice how the duplicates are automatically removed. Print the set.",
+                starterCode: "numbers_list = [1, 2, 2, 3, 1, 4, 5, 5]\n\n# Create a set from the list\nunique_numbers = \n\nprint(unique_numbers)",
+                expectedOutput: "{1, 2, 3, 4, 5}"
+            },
+            {
+                title: "Question 9: Add to a Set",
+                description: "A set <code>letters</code> is given. Use the <code>.add()</code> method to add the letter 'd' to the set. Print the modified set.",
+                starterCode: "letters = {'a', 'b', 'c'}\n\n# Add 'd' to the set\n\n\nprint(letters)",
+                expectedOutput: "{'a', 'b', 'c', 'd'}" // Note: Set order is not guaranteed, but this output will be accepted.
+            },
+            {
+                title: "Question 10: List of Dictionaries",
+                description: "This is a very common structure. Create a list named <code>users</code> that contains two dictionaries. Each dictionary should have 'name' and 'age' keys. Print the list.",
+                starterCode: "# Create the list of dictionaries\nuser1 = {\"name\": \"User One\", \"age\": 20}\nuser2 = {\"name\": \"User Two\", \"age\": 25}\n\nusers = \n\nprint(users)",
+                expectedOutput: "[{'name': 'User One', 'age': 20}, {'name': 'User Two', 'age': 25}]"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: List Slicing (Middle)",
+                description: "Given <code>letters = ['A', 'B', 'C', 'D', 'E']</code>. Slice the list to get a new list containing only ['B', 'C', 'D'] and print it.",
+                starterCode: "letters = ['A', 'B', 'C', 'D', 'E']\n\n# Slice from index 1 up to (but not including) index 4\nmiddle = \n\nprint(middle)",
+                expectedOutput: "['B', 'C', 'D']"
+            },
+            {
+                title: "Question 12: List <code>.pop()</code> by Index",
+                description: "Given <code>colors = ['red', 'green', 'blue']</code>. Use the <code>.pop()</code> method to remove the item at index 1 ('green'). Print the *modified* list.",
+                starterCode: "colors = ['red', 'green', 'blue']\n\n# Pop the item at index 1\n\n\nprint(colors)",
+                expectedOutput: "['red', 'blue']"
+            },
+            {
+                title: "Question 13: List <code>.insert()</code>",
+                description: "Given <code>pets = ['dog', 'cat']</code>. Use the <code>.insert()</code> method to add 'hamster' at index 1 (between 'dog' and 'cat'). Print the list.",
+                starterCode: "pets = ['dog', 'cat']\n\n# Insert 'hamster' at index 1\n\n\nprint(pets)",
+                expectedOutput: "['dog', 'hamster', 'cat']"
+            },
+            {
+                title: "Question 14: Dictionary <code>.pop()</code>",
+                description: "Given <code>user = {'id': 1, 'name': 'Sam', 'email': 'sam@e.com'}</code>. Remove the 'email' key using <code>.pop()</code> and print the modified dictionary.",
+                starterCode: "user = {'id': 1, 'name': 'Sam', 'email': 'sam@e.com'}\n\n# Pop the 'email' key\n\n\nprint(user)",
+                expectedOutput: "{'id': 1, 'name': 'Sam'}"
+            },
+            {
+                title: "Question 15: Set Union",
+                description: "Given two sets, <code>set1 = {1, 2, 3}</code> and <code>set2 = {3, 4, 5}</code>. Find the union (all unique items from both) and print the result. (Hint: use <code>|</code> or <code>.union()</code>).",
+                starterCode: "set1 = {1, 2, 3}\nset2 = {3, 4, 5}\n\n# Find the union of the two sets\nunion_set = \n\nprint(union_set)",
+                expectedOutput: "{1, 2, 3, 4, 5}"
+            },
+            {
+                title: "Question 16: Set Intersection",
+                description: "Given the same two sets, <code>set1 = {1, 2, 3}</code> and <code>set2 = {3, 4, 5}</code>. Find the intersection (items present in *both* sets) and print it. (Hint: use <code>&</code> or <code>.intersection()</code>).",
+                starterCode: "set1 = {1, 2, 3}\nset2 = {3, 4, 5}\n\n# Find the intersection\nintersection_set = \n\nprint(intersection_set)",
+                expectedOutput: "{3}"
+            },
+            {
+                title: "Question 17: Get Dictionary Keys as List",
+                description: "Given <code>person = {\"name\": \"Vinay\", \"age\": 28}</code>. Get all the keys ('name', 'age') and print them *as a list*.",
+                starterCode: "person = {\"name\": \"Vinay\", \"age\": 28}\n\n# Get keys and convert to a list\nkeys_list = \n\nprint(keys_list)",
+                expectedOutput: "['name', 'age']"
+            },
+            {
+                title: "Question 18: Get Dictionary Values as List",
+                description: "Given <code>person = {\"name\": \"Vinay\", \"age\": 28}</code>. Get all the values ('Vinay', 28) and print them *as a list*.",
+                starterCode: "person = {\"name\": \"Vinay\", \"age\": 28}\n\n# Get values and convert to a list\nvalues_list = \n\nprint(values_list)",
+                expectedOutput: "['Vinay', 28]"
+            },
+            {
+                title: "Question 19: List Slicing (Reverse)",
+                description: "Given <code>my_list = [1, 2, 3]</code>. Use slicing syntax to print a *reversed* copy of the list.",
+                starterCode: "my_list = [1, 2, 3]\n\n# Print the reversed list using slicing\nreversed_list = \n\nprint(reversed_list)",
+                expectedOutput: "[3, 2, 1]"
+            },
+            {
+                title: "Question 20: Accessing Nested Dictionary",
+                description: "Given a nested dictionary <code>user</code>. Access and print the 'street' ('123 Main St').",
+                starterCode: "user = {\n    'name': 'Priya',\n    'address': {\n        'street': '123 Main St',\n        'city': 'Mumbai'\n    }\n}\n\n# Access the 'street'\nstreet = \n\nprint(street)",
+                expectedOutput: "123 Main St"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    matchBrackets: true,
+                    autoCloseBrackets: true,
+                    keyMap: "sublime",
+                    extraKeys: {
+                        "Ctrl-Enter": function(cm) { runCode(); }
+                    }
+                });
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                // Ee call ippudu loadUserProgress nunchi vastundi.
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            // User progress lo unna highest question kanna ee question number takkuva ayithe,
+            // "Next" button ni enable chey (ante, ee question already solve chesaru)
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.data_structures = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            if (!editorMain) { return; }
+            
+            const code = editorMain.getValue(); 
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const expected = practiceQuestions[questionIndex].expectedOutput.trim();
+                const received = data.stdout ? data.stdout.trim() : "";
+                
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                        <span>Execution completed with errors</span>
+                    </div>`;
+                    showToast("Error! Check the console output.", "error"); // KOTTA: Toast
+                
+                } else if (expected && received === expected) {
+                    // KOTTA: Correct Answer
+                    statusDiv.innerHTML = `<div class="execution-status success">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>Correct Answer! Output matches.</span>
+                    </div>`;
+                    
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    showToast("Correct! Progress saved.", "success"); // KOTTA: Toast
+                    
+                    // KOTTA: Progress ni save chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+
+                } else {
+                    // KOTTA: Output doesn't match
+                    statusDiv.innerHTML = `<div class="execution-status running"> <!-- Yellow color -->
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15h.506a1.75 1.75 0 001.74-1.13l-.46-2.065a.25.25 0 01.244-.304H13a.75.75 0 000-1.5H9z" clip-rule="evenodd" /></svg>
+                        <span>Execution successful, but output does not match expected answer.</span>
+                    </div>`;
+                    showToast("Output does not match. Try again!", "warning"); // KOTTA: Toast
+                }
+                
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                    <span>Failed to execute code</span>
+                </div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (typeof text === 'string' && (text.startsWith('<table') || text.includes('...'))) {
+                return text;
+            }
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

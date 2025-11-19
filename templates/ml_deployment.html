@@ -1,0 +1,805 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Model Deployment{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Model Deployment: From Notebook to Product</h1>
+            <p>Learn how to save, load, and serve your trained machine learning models.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Machine Learning
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Advanced
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    60 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            
+            <div class="content-section">
+                <h2>Topic 1: What is Model Deployment?</h2>
+                <p>Model Deployment is the process of taking your trained machine learning model and making it available to users or other systems in a live environment.</p>
+                <p>A model that only exists in your Jupyter Notebook is not useful to anyone. Deployment is what turns your data science project into a real-world product.</p>
+                
+                <div class="definition-box">
+                         <center>  <img src="{{ url_for('static', filename='deployment.png') }}" width="70%" height="50%"></center>
+<br>
+                    <p><strong>Analogy: The Restaurant</strong></p>
+                    <ul>
+                        <li><strong>Training a Model:</strong> This is like being a chef in a test kitchen, creating and perfecting a new recipe (the `.fit()` process).</li>
+                        <li><strong>Deployment:</strong> This is opening a restaurant. You take your finished recipe (the trained model artifact) and build a system (the kitchen, waiters, and cash register) so that customers can send in orders (new data) and receive a finished dish (a prediction).</li>
+                    </ul>
+                    <p>The most common way to deploy a model is as an **API** (Application Programming Interface). Your app sends new data (e.g., `[[5.1, 3.5, 1.4, 0.2]]`) to a URL, and the API sends back the prediction (e.g., `{"species": 0}`).</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 2: Saving & Loading Scikit-Learn Models (Joblib)</h2>
+                <p>When you train a scikit-learn model, all its "learning" (the coefficients, the tree structure, etc.) is stored in the model object in your computer's RAM. If you close the program, it's gone.</p>
+                <p>To use it in a product, you must first **serialize** it—save it to a file. The best library for this is `joblib`.</p>
+                
+                <div class="definition-box">
+                    <p><strong>Why `joblib` and not `pickle`?</strong></p>
+                    <p>You might see `pickle` used in other Python tutorials. `joblib` is a part of the SciPy ecosystem and is **much more efficient** at saving large NumPy arrays, which are the core of scikit-learn models. It's the recommended standard.</p>
+                </div>
+
+                <h3>Saving (Dumping) a Model</h3>
+                <p>After you've trained your model, you use `joblib.dump()`.</p>
+                <pre><code class="language-python">from sklearn.linear_model import LogisticRegression
+import joblib
+
+# 1. Train your model as usual
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# 2. Save the trained model to a file
+joblib.dump(model, 'my_model.joblib')
+</code></pre>
+
+                <h3>Loading (Loading) a Model</h3>
+                <p>In your deployment script (e.g., your Flask API), you load the model *once* when the app starts using `joblib.load()`.</p>
+                <pre><code class="language-python">import joblib
+
+# 1. Load the model from the file
+loaded_model = joblib.load('my_model.joblib')
+
+# 2. Use it to make new predictions
+new_data = [[...]]
+prediction = loaded_model.predict(new_data)
+</code></pre>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 3: Saving the Scaler (The Critical Forgottep Step)</h2>
+                <p>This is the most common mistake in deployment. Your model was trained on *scaled* data. This means your live API **must** scale new, incoming data in the *exact same way*. </p>
+                <p>You must save your `StandardScaler` object right after you `.fit()` it to your training data.</p>
+                
+                <pre><code class="language-python">from sklearn.preprocessing import StandardScaler
+import joblib
+
+# 1. Create and FIT the scaler on TRAINING data
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+# X_test_scaled = scaler.transform(X_test) # Note: .transform() on test data
+
+# 2. Save the FITTED scaler
+joblib.dump(scaler, 'my_scaler.joblib')
+
+# --- In your API ---
+# 1. Load BOTH the model and the scaler
+loaded_model = joblib.load('my_model.joblib')
+loaded_scaler = joblib.load('my_scaler.joblib')
+
+# 2. Scale the new, raw data using the loaded scaler
+new_raw_data = [[5.1, 3.5, 1.4, 0.2]]
+new_scaled_data = loaded_scaler.transform(new_raw_data)
+
+# 3. Predict on the scaled data
+prediction = loaded_model.predict(new_scaled_data)
+</code></pre>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: Saving & Loading Keras (TensorFlow) Models</h2>
+                <p>Keras models are more complex. They have two parts: the **architecture** (the layers) and the **weights** (the learned parameters). Keras provides a simple, built-in way to save *everything*.</p>
+                <p>The modern, recommended way is to save to a directory. The older, single-file method is `.h5` (HDF5 format).</p>
+
+                <h3>Saving a Keras Model</h3>
+                <p>After training, use `model.save()`. It saves the architecture, the trained weights, and even the optimizer's state.</p>
+                <pre><code class="language-python"># 1. Build, compile, and fit your Keras model
+model.fit(X_train_scaled, y_train, epochs=10)
+
+# 2. Save everything into a single file
+model.save('my_keras_model.h5')
+</code></pre>
+                
+                <h3>Loading a Keras Model</h3>
+                <p>In your API, you use `keras.models.load_model()`.</p>
+                <pre><code class="language-python">from tensorflow import keras
+
+# 1. Load the entire model
+loaded_model = keras.models.load_model('my_keras_model.h5')
+
+# 2. The model is fully compiled and ready to use
+new_scaled_data = [[...]]
+prediction_probs = loaded_model.predict(new_scaled_data)
+</code></pre>
+            </div>
+
+        </div>
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">This lesson is optimized for the pre-loaded Iris models. Uploading is not required.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3" disabled>
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This trains and saves `iris_model.joblib` and `iris_model.h5`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+
+<style>
+    #theory-content h2 {
+        font-size: 1.75rem; /* 2xl */
+        font-weight: 600; /* semibold */
+        color: #1f2937; /* gray-800 */
+        margin-bottom: 1rem; /* mb-4 */
+        padding-bottom: 0.5rem; /* pb-2 */
+        border-bottom: 2px solid #e5e7eb; /* border-gray-200 */
+    }
+
+    #theory-content h3 {
+        font-size: 1.25rem; /* xl */
+        font-weight: 600; /* semibold */
+        color: #1f2937; /* gray-800 */
+        margin-top: 1.5rem; /* mt-6 */
+        margin-bottom: 0.75rem; /* mb-3 */
+    }
+
+    #theory-content p {
+        font-size: 1rem; /* base */
+        color: #374151; /* gray-700 */
+        line-height: 1.7; /* relaxed */
+        margin-bottom: 1.25rem; /* mb-5 */
+    }
+
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem; /* ml-6 */
+        margin-bottom: 1.25rem; /* mb-5 */
+        color: #374151; /* gray-700 */
+        list-style-position: outside;
+    }
+    
+    #theory-content li {
+        padding-left: 0.5rem; /* pl-2 */
+        margin-bottom: 0.5rem; /* mb-2 */
+    }
+    
+    #theory-content ul li {
+        list-style-type: disc;
+    }
+    #theory-content ol li {
+        list-style-type: decimal;
+    }
+
+    #theory-content .definition-box {
+        background-color: #f9fafb; /* gray-50 */
+        border-left: 5px solid #6366f1; /* indigo-500 */
+        padding: 1.5rem; /* p-6 */
+        border-radius: 8px; /* rounded-lg */
+        margin: 1.5rem 0; /* my-6 */
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    
+    #theory-content .definition-box p {
+        color: #111827; /* gray-900 */
+        margin-bottom: 0.75rem; /* mb-3 */
+    }
+    
+    /* Remove margin from the last item in a definition box */
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb; /* border-gray-200 */
+        margin-top: 2.5rem; /* my-10 */
+        margin-bottom: 2.5rem; /* my-10 */
+    }
+    
+    /* Style for Prism code blocks */
+    #theory-content pre[class*="language-"] {
+        border-radius: 8px; /* rounded-lg */
+        margin: 1.5rem 0; /* my-6 */
+        padding: 1.25rem; /* p-5 */
+        overflow-x: auto;
+    }
+</style>
+{{ super() }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <script>
+        let editorSetup, editorMain;
+        let currentQuestion = 1;
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false;
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+        let currentUserId = null;
+
+        const defaultSetupCode = `import pandas as pd
+import numpy as np
+import joblib
+import os
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.models import Sequential, load_model
+from tensorflow.keras.layers import Dense
+from sklearn.preprocessing import StandardScaler
+
+# --- Set all random seeds for reproducibility ---
+np.random.seed(42)
+tf.random.set_seed(42)
+
+# --- 1. Create and Save a Scikit-learn Model ---
+iris = load_iris()
+X = iris.data
+y = iris.target
+# We provide X_test and y_test for you to check your loaded models
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# Train a simple scikit-learn model
+sklearn_model = LogisticRegression(max_iter=200, random_state=42)
+sklearn_model.fit(X_train, y_train)
+
+# Save it to a "file"
+model_filename = 'iris_model.joblib'
+joblib.dump(sklearn_model, model_filename)
+
+# --- 2. Create and Save a Keras Model & Scaler ---
+# Scale data for Keras
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+# We provide X_test_scaled for you to check your loaded Keras model
+X_test_scaled = scaler.transform(X_test)
+
+# Save the scaler! This is a critical deployment step
+scaler_filename = 'iris_scaler.joblib'
+joblib.dump(scaler, scaler_filename)
+
+# Train a simple Keras model
+keras_model = Sequential([
+    Dense(16, activation='relu', input_shape=[4]),
+    Dense(8, activation='relu'),
+    Dense(3, activation='softmax') # 3 classes
+])
+keras_model.compile(loss='sparse_categorical_crossentropy', optimizer='adam', metrics=['accuracy'])
+# verbose=0 hides the epoch logs from the setup editor
+keras_model.fit(X_train_scaled, y_train, epochs=10, verbose=0) 
+
+# Save it to a file
+keras_model_filename = 'iris_model.h5'
+keras_model.save(keras_model_filename)
+`;
+
+        const TOPIC_ID = 'ml_deployment';
+        const practiceQuestions = [
+            // ----- Part 1: Using the scikit-learn (joblib) model -----
+            {
+                title: "Q1: Check sklearn Model Filename",
+                description: "The filename for the saved scikit-learn model is stored in `model_filename`. Print this variable.",
+                starterCode: "# Print the variable model_filename",
+                expectedOutput: "iris_model.joblib"
+            },
+            {
+                title: "Q2: Load the sklearn Model",
+                description: "Use `joblib.load()` to load the model from the file specified in `model_filename`.",
+                starterCode: "# 1. Use joblib.load() to load the model\n# 2. Store it in a variable, e.g., 'loaded_sklearn_model'\n# 3. Print the loaded model",
+                expectedOutput: "LogisticRegression(max_iter=200, random_state=42)"
+            },
+            {
+                title: "Q3: Check Loaded Model Type",
+                description: "What is the Python `type()` of the `loaded_sklearn_model` you just loaded?",
+                starterCode: "# 1. Load the model (like in Q2).\n# 2. Print the type() of the loaded model.",
+                expectedOutput: "<class 'sklearn.linear_model._logistic.LogisticRegression'>"
+            },
+            {
+                title: "Q4: Predict with Loaded Model",
+                description: "Use the `loaded_sklearn_model` to make predictions on the `X_test` data. Show the first 5 predictions.",
+                starterCode: "# 1. Load the model.\n# 2. Use the model's .predict() method on X_test.\n# 3. Print the first 5 predictions (e.g., preds[:5])",
+                expectedOutput: "[1 0 2 1 1]"
+            },
+            {
+                title: "Q5: Check True Labels",
+                description: "Let's check our work. Print the first 5 true labels from `y_test`.",
+                starterCode: "# Print the first 5 items from y_test",
+                expectedOutput: "[1 0 2 1 1]"
+            },
+            {
+                title: "Q6: Check Loaded Model Accuracy",
+                description: "Use the `loaded_sklearn_model` to get predictions for all of `X_test` and calculate its accuracy against `y_test`.",
+                starterCode: "# 1. Load the model.\n# 2. Get predictions for all of X_test.\n# 3. Use accuracy_score() to compare predictions to y_test.",
+                expectedOutput: "1.0"
+            },
+            
+            // ----- Part 2: The Scaler (The Critical Step) -----
+            {
+                title: "Q7: Check Scaler Filename",
+                description: "The filename for the saved scaler is stored in `scaler_filename`. Print it.",
+                starterCode: "# Print the variable scaler_filename",
+                expectedOutput: "iris_scaler.joblib"
+            },
+            {
+                title: "Q8: Load the Scaler",
+                description: "Use `joblib.load()` to load the scaler from `scaler_filename`.",
+                starterCode: "# 1. Load the scaler: loaded_scaler = joblib.load(...)\n# 2. Print the loaded_scaler object",
+                expectedOutput: "StandardScaler()"
+            },
+            {
+                title: "Q9: Define New Raw Data",
+                description: "A customer sends new data. Define a new variable `new_flower` with the raw, unscaled values `[[5.1, 3.5, 1.4, 0.2]]` (a Setosa).",
+                starterCode: "# 1. Define the list-of-lists: new_flower = [[...]]\n# 2. Print it.",
+                expectedOutput: "[[5.1, 3.5, 1.4, 0.2]]"
+            },
+            {
+                title: "Q10: Scale the New Data",
+                description: "Use the `.transform()` method of your `loaded_scaler` to scale the `new_flower` data.",
+                starterCode: "# 1. Load the scaler (like in Q8).\n# 2. Define the new_flower data (like in Q9).\n# 3. Use loaded_scaler.transform(new_flower).",
+                expectedOutput: "[[-0.88 -0.06 -1.33 -1.33]]"
+            },
+
+            // ----- Part 3: Using the Keras Model -----
+            {
+                title: "Q11: Check Keras Model Filename",
+                description: "The filename for the saved Keras model is in `keras_model_filename`. Print it.",
+                starterCode: "# Print the variable keras_model_filename",
+                expectedOutput: "iris_model.h5"
+            },
+            {
+                title: "Q12: Load the Keras Model",
+                description: "Use `keras.models.load_model()` to load the model from `keras_model_filename`.",
+                starterCode: "# 1. Load the model: loaded_keras_model = load_model(...)\n# 2. Print 'Keras model loaded.'",
+                expectedOutput: "Keras model loaded."
+            },
+            {
+                title: "Q13: View Keras Model Summary",
+                description: "Display the `.summary()` of the `loaded_keras_model` to verify its architecture.",
+                starterCode: "# 1. Load the Keras model.\n# 2. Call .summary() on the loaded model.",
+                expectedOutput: "Total params: 1003"
+            },
+            {
+                title: "Q14: Evaluate Loaded Keras Model",
+                description: "Evaluate the `loaded_keras_model` on the *scaled* test data (`X_test_scaled`, `y_test`). This returns a [loss, accuracy] list.",
+                starterCode: "# 1. Load the Keras model.\n# 2. Use model.evaluate(X_test_scaled, y_test, verbose=0)",
+                expectedOutput: "[0.10 0.97]"
+            },
+            {
+                title: "Q15: Predict with Keras Model",
+                description: "Use the `loaded_keras_model` to predict on the scaled new flower data you created in Q10.",
+                starterCode: "# 1. Load the scaler and Keras model.\n# 2. Define new_flower raw data.\n# 3. Scale the new_flower data.\n# 4. Use the loaded Keras model to .predict() the scaled data.",
+                expectedOutput: "[[0.96 0.03 0.00]]"
+            },
+            {
+                title: "Q16: Get Keras Prediction Class",
+                description: "The output from Q15 is a list of probabilities. Use `np.argmax()` to find the *index* of the highest probability (which is the predicted class).",
+                starterCode: "# 1. Get the probabilities (like in Q15).\n# 2. Use np.argmax(probabilities, axis=1)",
+                expectedOutput: "[0]"
+            },
+            
+            // ----- Part 4: Saving Your Own Model -----
+            {
+                title: "Q17: Train a New Model",
+                description: "It's your turn. Create and train a new `DecisionTreeClassifier` on `X_train` and `y_train`. Use `max_depth=3` and `random_state=42`.",
+                starterCode: "# 1. Create model: my_tree = DecisionTreeClassifier(...)\n# 2. Fit the model on X_train, y_train.\n# 3. Print 'New tree trained.'",
+                expectedOutput: "New tree trained."
+            },
+            {
+                title: "Q18: Save Your New Model",
+                description: "Save your `my_tree` model to a new file named `'my_tree_model.joblib'` using `joblib.dump()`.",
+                starterCode: "# 1. Train your tree model (like in Q17).\n# 2. Use joblib.dump(my_tree, 'my_tree_model.joblib')\n# 3. Print 'Tree model saved.'",
+                expectedOutput: "Tree model saved."
+            },
+            {
+                title: "Q19: Load Your New Model",
+                description: "Load your `'my_tree_model.joblib'` file back into a new variable, `loaded_tree`.",
+                starterCode: "# 1. (We assume the model is saved from Q18)\n# 2. Load it: loaded_tree = joblib.load('my_tree_model.joblib')\n# 3. Print the loaded_tree object.",
+                expectedOutput: "DecisionTreeClassifier(max_depth=3, random_state=42)"
+            },
+            {
+                title: "Q20: Final Check",
+                description: "Use your `loaded_tree` to make predictions on `X_test` and check its accuracy score against `y_test`.",
+                starterCode: "# 1. Load your 'loaded_tree' (like in Q19).\n# 2. Get predictions for X_test.\n# 3. Calculate and print the accuracy_score(y_test, predictions).",
+                expectedOutput: "1.0"
+            }
+        ];
+        
+        // --- All the JS functions (loadUserProgress, runCode, etc.) ---
+        // --- (They are unchanged from the master template) ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    initializePage();
+                }
+            });
+
+            // Disable file upload for this lesson
+            const fileInput = document.getElementById('csv-upload');
+            if (fileInput) {
+                fileInput.disabled = true;
+                fileInput.parentElement.style.opacity = 0.6;
+                fileInput.parentElement.style.cursor = 'not-allowed';
+            }
+        });
+
+        function loadUserProgress(uid) {
+            db.collection('users').doc(uid).get().then(doc => {
+                if (doc.exists) {
+                    const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentUserProgress = prog;
+                    currentQuestion = prog.currentQuestion || 1;
+                    isTopicCompleted = prog.completed || false;
+                     // Ensure total questions is up-to-date
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+                }
+                initializePage();
+            }).catch(() => initializePage());
+        }
+
+        function initializePage() {
+            showTab('theory');
+            Prism.highlightAll();
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            document.getElementById(`${tab}-tab`).classList.add('active');
+            document.getElementById(`${tab}-content`).style.display = 'block';
+
+            if (tab === 'practice' && !practiceTabInitialized) {
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, readOnly: true // Make setup read-only
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                    extraKeys: { "Ctrl-Enter": () => runCode() }
+                });
+                editorSetup.setValue(defaultSetupCode);
+                
+                practiceTabInitialized = true;
+                updateQuestion(); 
+
+            } else if (tab === 'practice') {
+                setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+            }
+            
+            if (tab === 'theory') {
+                Prism.highlightAll();
+            }
+        }
+
+        function updateQuestion() {
+            if (!practiceTabInitialized) return; 
+            const q = practiceQuestions[currentQuestion - 1];
+            if (!q) {
+                console.error("Question not found for index:", currentQuestion - 1);
+                return;
+            }
+            
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            document.getElementById('question-title').innerHTML = q.title;
+            let desc = q.description;
+            
+            if (q.expectedOutput && q.expectedOutput === "Upload CSV and modify column name.") {
+                 desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+            } else if (q.expectedOutput) {
+                if (q.title === "Q13: View Keras Model Summary") {
+                     desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>A model summary will be printed. Check for the Total params.</code></pre>`;
+                } else {
+                     desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+                }
+            } else if (q.type === 'plot') {
+                desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+            }
+            
+            document.getElementById('question-description').innerHTML = desc;
+            editorMain?.setValue(q.starterCode);
+
+            const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+            document.getElementById('next-button').disabled = !solved;
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+            if (currentQuestion === practiceQuestions.length) {
+                document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+                document.getElementById('next-button').disabled = !isTopicCompleted; 
+            } else {
+                document.getElementById('next-button').textContent = "Next Question";
+            }
+
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (isTopicCompleted) {
+                window.location.href = "/dashboard";
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+
+       async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; 
+            }
+            
+            if (questionNumToSave <= currentUserProgress.currentQuestion && !isCompletingTopic) {
+                 return;
+            }
+            
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isTopicCompleted || isCompletingTopic, 
+                totalQuestions: practiceQuestions.length
+            };
+            
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            try {
+                const doc = await userRef.get();
+                let oldProgress = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg) {
+                        oldProgress = topicProg.completed ? topicProg.totalQuestions : (topicProg.currentQuestion - 1);
+                    }
+                }
+
+                let newCompletedQuestions = isCompletingTopic ? practiceQuestions.length : (questionNumToSave - 1);
+                let diff = newCompletedQuestions - oldProgress;
+                
+                let progressUpdate = {};
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                if (diff > 0) {
+                    progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                }
+
+                await userRef.set(progressUpdate, { merge: true });
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+            } catch (error) {
+                console.error("Error saving progress: ", error);
+            }
+        }
+
+
+        async function runCode() {
+            if (!editorSetup || !editorMain) return;
+            const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+            const output = document.getElementById('code-output');
+            const status = document.getElementById('execution-status');
+            const btn = document.getElementById('run-button');
+            const nextBtn = document.getElementById('next-button');
+            
+            btn.disabled = true;
+            status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+            output.innerHTML = '';
+
+            try {
+                const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+                if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+                const data = await res.json();
+                const q = practiceQuestions[currentQuestion - 1];
+
+                let isCorrect = false;
+                
+                const combinedOutput = (data.stdout || '') + (data.stderr || '');
+
+                const cleanStr = (s) => {
+                    if (typeof s !== 'string') return '';
+                    // Clean whitespace, remove .0 from floats, handle numpy arrays, handle scientific notation
+                    return s.trim().replace(/\.0/g, '')
+                            .replace(/\s+/g, ' ')
+                            .replace(/\[ /g, '[')
+                            .replace(/e-0/g, 'e-')
+                            .replace(/(\d\.\d{2})\d+/g, '$1'); // Truncate floats to 2dp for comparison
+                }
+                
+                const expected = cleanStr(q.expectedOutput || '');
+                const received = cleanStr(combinedOutput); // Check combined output
+
+                // We must check stderr for real errors, but ignore Keras/TF warnings
+                const isRealError = data.stderr && !data.stderr.includes("Total params") && !data.stderr.includes("WARNING:absl:");
+
+                if (isRealError) {
+                    status.innerHTML = `<div class="execution-status error">Error</div>`;
+                    showToast("Error in code. Check console.", "error");
+                } else if (q.type === 'plot') {
+                    if (data.images && data.images.length > 0) {
+                        isCorrect = true;
+                        status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                        showToast("Correct! Plot shown.", "success");
+                    } else {
+                        status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                        showToast("Did you call plt.show()?", "warning");
+                    }
+                } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                    isCorrect = true; 
+                    status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+                    showToast("Code ran successfully.", "success");
+                } else {
+                    if (expected && received.includes(expected)) {
+                        isCorrect = true;
+                        status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                        showToast("Correct!", "success");
+                    } else {
+                        status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                        showToast("Output doesn't match. Try again.", "warning");
+                    }
+                }
+
+                if (isCorrect) {
+                    nextBtn.disabled = false;
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete
+                        nextBtn.textContent = "Finish & Go to Dashboard";
+                        nextBtn.disabled = false;
+                    } else {
+                        if (currentQuestion >= currentUserProgress.currentQuestion) {
+                             await saveProgress(currentQuestion + 1, false);
+                        }
+                    }
+                }
+
+                // Display output
+                if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                
+                // Show Keras summaries in stdout box
+                if (data.stderr && data.stderr.includes("Total params")) {
+                     output.innerHTML += `<div class="output-section-title">STDOUT (from Keras)</div><pre class="stdout-text">${escapeHtml(data.stderr)}</pre>`;
+                } 
+                // Show other "safe" warnings
+                else if (data.stderr && data.stderr.includes("WARNING:absl:")) {
+                     // Don't show these, they are just noise
+                }
+                // Show real errors
+                else if (data.stderr) {
+                     output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                }
+                
+                if (data.images?.length) {
+                    output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                    data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+                }
+                if (!data.stdout && !data.stderr && !data.images?.length) {
+                    output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+
+            } catch (e) {
+                status.innerHTML = `<div class="execution-status error">Failed</div>`;
+                output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+                showToast("Failed to run code. Check connection.", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function escapeHtml(t) {
+            if (typeof t !== 'string') return t;
+            // Allow <table> and its components
+            if (t.includes('<table')) {
+                 return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+            }
+            return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+{% endblock %}

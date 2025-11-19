@@ -1,0 +1,767 @@
+<!-- PART-1/4 : sql_intro.html (HEAD + Theory Sections 1–3 + Initial Tables) -->
+{% extends "base_layout.html" %}
+
+{% block title %}SQL Introduction - Data Science with Python{% endblock %}
+
+{% block head_styles %}
+    {{ super() }}
+    <style>
+        /* ===== Page-specific visuals ===== */
+        .intro-hero {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 60%, #9333ea 100%);
+            border-radius: 1.25rem;
+            color: #fff;
+        }
+        .lead {
+            font-size: 1.075rem;
+            line-height: 1.75rem;
+            color: #e9e9ff;
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #4c1d95;
+            margin-bottom: .5rem;
+        }
+        .sub-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 1.5rem 0 .5rem;
+        }
+        .blurb {
+            background: #f8f8ff;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-purple);
+            border-radius: .75rem;
+            padding: 1rem 1.25rem;
+            color: #374151;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap:.5rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            padding: .35rem .8rem;
+            background: #ede9fe;
+            color: #4c1d95;
+        }
+        .kbd {
+            padding: .15rem .45rem;
+            border: 1px solid #c7c7d2;
+            border-bottom-width: 3px;
+            border-radius: .4rem;
+            background: #fafafc;
+            font-weight: 700;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: .85rem;
+        }
+
+        /* ===== Theory code blocks (Prism) ===== */
+        pre[class*="language-"] {
+            background: #0b1020 !important;
+            color: #cfe6ff !important;
+            border-radius: .75rem !important;
+            border: 1px solid #1f2a44 !important;
+        }
+        code {
+            background-color: #eef2ff;
+            color: #1f2937;
+            padding: 0 .35rem;
+            border-radius: .35rem;
+            font-weight: 600;
+        }
+
+        /* ===== Table preview styles ===== */
+        .sql-table-container {
+            max-height: 420px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-top: 1rem;
+            background-color: #ffffff;
+        }
+        .sql-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .95rem;
+        }
+        .sql-table th, .sql-table td {
+            padding: .75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #f1f1f6;
+            vertical-align: top;
+        }
+        .sql-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #f4f3ff; /* light purple */
+            color: #4c1d95;
+            font-weight: 800;
+            border-bottom: 2px solid #e6e0ff;
+        }
+        .table-caption {
+            font-size: .9rem;
+            color: #6b7280;
+            margin-top: .35rem;
+        }
+        main, p, li, code, pre {
+        max-width: 100%;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+        }
+        pre, code {
+            white-space: pre-wrap !important;
+        }
+
+
+        /* Placeholder, interactive editor styles will arrive in PART-3 */
+        #sql-editor, #sql-output, #output-table-container { display: none; }
+    </style>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12 max-w-7xl mx-auto">
+
+    <!-- ========================== HERO ========================== -->
+    <section class="intro-hero p-8 md:p-12 mb-10 shadow-lg">
+        <div class="flex items-center gap-3 mb-4">
+            <span class="pill">SQL • Foundations</span>
+            <span class="pill" style="background:#dcfce7;color:#14532d;border:1px solid #bbf7d0;">Hands-on</span>
+            <span class="pill" style="background:#fee2e2;color:#7f1d1d;border:1px solid #fecaca;">Beginner-friendly</span>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">SQL Introduction: The Language of Databases</h1>
+        <p class="lead mt-3 max-w-4xl">
+            SQL (Structured Query Language) lets you <strong>define</strong> data structures, <strong>query</strong> data,
+            <strong>filter</strong> records, <strong>aggregate</strong> values, and <strong>combine</strong> tables. In data science,
+            SQL is your gateway to clean, accurate, and well-scoped datasets before you jump into Python, Pandas, or ML.
+        </p>
+    </section>
+
+    <!-- ========================== SECTION 1 ========================== -->
+    <section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+        <h2 class="section-title">1) What is SQL and why should a Data Scientist care?</h2>
+        <p class="mb-3">
+            <strong>SQL</strong> is a domain-specific language designed to work with relational databases
+            (PostgreSQL, MySQL, SQL Server, SQLite, etc.). It is standardized by ANSI/ISO, and most engines share
+            common syntax with small dialect differences.
+        </p>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="blurb">
+                <h3 class="sub-title">Key capabilities</h3>
+                <ul class="list-disc list-inside space-y-1">
+                    <li><strong>Data definition (DDL):</strong> create and alter tables, constraints, indexes.</li>
+                    <li><strong>Data manipulation (DML):</strong> select, insert, update, delete rows.</li>
+                    <li><strong>Data control:</strong> permissions & security (not covered in this page).</li>
+                    <li><strong>Transactions:</strong> grouped operations that commit or rollback together.</li>
+                </ul>
+            </div>
+            <div class="blurb">
+                <h3 class="sub-title">For data science</h3>
+                <ul class="list-disc list-inside space-y-1">
+                    <li>Pull only the columns and rows you need (reduce memory).</li>
+                    <li>Pre-aggregate at the source (faster analytics downstream).</li>
+                    <li>Join reference tables to enrich features cleanly.</li>
+                    <li>Keep lineage: reproducible, auditable data extracts.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="sub-title mt-6">Common SQL families</h3>
+        <p class="mb-2">
+            <strong>PostgreSQL</strong> (analytics-friendly, standards-first), <strong>MySQL/MariaDB</strong>
+            (web & OLTP), <strong>SQL Server</strong> (enterprise), <strong>SQLite</strong> (embedded/file-based).
+        </p>
+        <p class="mb-0">
+            In this course page we use <strong>SQLite</strong> for demos. You can reuse the same queries on other engines
+            with minimal tweaks.
+        </p>
+    </section>
+
+    <!-- ========================== SECTION 2 ========================== -->
+    <section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+        <h2 class="section-title">2) Big picture: DDL vs DML (and friends)</h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="blurb">
+                <h3 class="sub-title">DDL — Data Definition Language</h3>
+                <p class="mb-2">Defines schema (tables, columns, constraints, indexes).</p>
+                <ul class="list-disc list-inside">
+                    <li><code>CREATE TABLE</code> — make a table</li>
+                    <li><code>ALTER TABLE</code> — modify structure</li>
+                    <li><code>DROP TABLE</code> — delete table</li>
+                </ul>
+            </div>
+            <div class="blurb">
+                <h3 class="sub-title">DML — Data Manipulation Language</h3>
+                <p class="mb-2">Reads/writes data inside tables.</p>
+                <ul class="list-disc list-inside">
+                    <li><code>SELECT</code> — query rows</li>
+                    <li><code>INSERT</code> — add rows</li>
+                    <li><code>UPDATE</code> — change rows</li>
+                    <li><code>DELETE</code> — remove rows</li>
+                </ul>
+            </div>
+            <div class="blurb">
+                <h3 class="sub-title">Other categories</h3>
+                <ul class="list-disc list-inside">
+                    <li><strong>TCL</strong> (transactions): <code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code></li>
+                    <li><strong>DCL</strong> (security): <code>GRANT</code>, <code>REVOKE</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="sub-title mt-6">Minimal mental model</h3>
+        <pre><code class="language-sql">-- Define your structure first (DDL)
+CREATE TABLE Employees (
+  EmployeeID INTEGER PRIMARY KEY,
+  FirstName  TEXT NOT NULL,
+  LastName   TEXT NOT NULL,
+  Department TEXT,
+  Salary     REAL
+);
+
+-- Then put data (DML)
+INSERT INTO Employees VALUES (101, 'Ravi', 'Kumar', 'IT', 60000);
+
+-- Then query it (DML)
+SELECT FirstName, Department, Salary
+FROM Employees
+WHERE Salary &gt;= 60000
+ORDER BY Salary DESC;</code></pre>
+    </section>
+
+    <!-- ========================== SECTION 3 ========================== -->
+    <section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+        <h2 class="section-title">3) The demo database we’ll use on this page</h2>
+        <p class="mb-4">
+            To keep the practice smooth and persistent across requests, your Flask backend
+            is wired to a local SQLite database file (<code>dspython.db</code>). We pre-load two tables:
+            <strong>Employees</strong> and <strong>Projects</strong>. You’ll use them in later lessons
+            (basic queries, aggregates, joins, subqueries…).
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="blurb">
+                <h3 class="sub-title">Employees</h3>
+                <ul class="list-disc list-inside">
+                    <li><code>EmployeeID</code> — integer primary key</li>
+                    <li><code>FirstName</code>, <code>LastName</code> — text</li>
+                    <li><code>Department</code> — text (e.g., IT, HR, Finance)</li>
+                    <li><code>Salary</code> — real number</li>
+                </ul>
+            </div>
+            <div class="blurb">
+                <h3 class="sub-title">Projects</h3>
+                <ul class="list-disc list-inside">
+                    <li><code>ProjectID</code> — integer primary key</li>
+                    <li><code>ProjectName</code> — text</li>
+                    <li><code>Department</code> — text (owner)</li>
+                    <li><code>Budget</code> — real number</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ===== Render initial data passed from Flask (same pattern you use) ===== -->
+       
+
+        <div class="mt-4 blurb">
+            <strong>Tip:</strong> You can always re-inspect the base tables in later pages using:
+            <code>SELECT * FROM Employees;</code> or <code>SELECT * FROM Projects;</code>
+        </div>
+    </section>
+<!-- PART-2/4 : sql_intro.html (Deep Theory Sections 4–9) -->
+
+<!-- ========================== SECTION 4 ========================== -->
+<section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+    <h2 class="section-title">4) Keys & Constraints: building correct tables</h2>
+    <p class="mb-3">
+        Constraints are rules the database enforces to keep your data correct. Good constraints reduce bugs,
+        simplify analysis, and improve query performance by enabling better indexes.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-6">
+        <div class="blurb">
+            <h3 class="sub-title">Primary Key (PK)</h3>
+            <p class="mb-2">Uniquely identifies each row. Usually a single integer column or a stable business key.</p>
+            <pre><code class="language-sql">CREATE TABLE Departments (
+  DeptID     INTEGER PRIMARY KEY,  -- PK
+  DeptName   TEXT UNIQUE NOT NULL  -- also unique
+);</code></pre>
+            <p class="mt-2 text-sm text-gray-600">
+                In SQLite, <code>INTEGER PRIMARY KEY</code> auto-rows behave like an alias for the internal rowid.
+            </p>
+        </div>
+
+        <div class="blurb">
+            <h3 class="sub-title">Foreign Key (FK)</h3>
+            <p class="mb-2">Links child rows to a parent table PK. Enforces referential integrity.</p>
+            <pre><code class="language-sql">CREATE TABLE Employees (
+  EmployeeID  INTEGER PRIMARY KEY,
+  FirstName   TEXT NOT NULL,
+  LastName    TEXT NOT NULL,
+  DeptID      INTEGER,
+  Salary      REAL CHECK (Salary &gt;= 0),
+  FOREIGN KEY (DeptID) REFERENCES Departments(DeptID)
+    ON UPDATE CASCADE
+    ON DELETE SET NULL
+);</code></pre>
+            <p class="mt-2 text-sm text-gray-600">
+                <strong>ON UPDATE/DELETE</strong> actions (CASCADE, RESTRICT, SET NULL) are crucial for lifecycle rules.
+            </p>
+        </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mt-6">
+        <div class="blurb">
+            <h3 class="sub-title">UNIQUE</h3>
+            <p class="mb-2">Ensures no duplicate values across one or more columns.</p>
+            <pre><code class="language-sql">CREATE TABLE Users (
+  UserID    INTEGER PRIMARY KEY,
+  Email     TEXT NOT NULL UNIQUE,
+  Username  TEXT NOT NULL UNIQUE
+);</code></pre>
+        </div>
+
+        <div class="blurb">
+            <h3 class="sub-title">NOT NULL</h3>
+            <p class="mb-2">Column must always have a value; avoids “unknowns” where they don’t make sense.</p>
+            <pre><code class="language-sql">CREATE TABLE Products (
+  ProductID   INTEGER PRIMARY KEY,
+  Name        TEXT NOT NULL,
+  Price       REAL NOT NULL CHECK (Price &gt;= 0)
+);</code></pre>
+        </div>
+
+        <div class="blurb">
+            <h3 class="sub-title">CHECK</h3>
+            <p class="mb-2">Custom rule. Great for simple domain constraints.</p>
+            <pre><code class="language-sql">CREATE TABLE Ratings (
+  ReviewID  INTEGER PRIMARY KEY,
+  Stars     INTEGER CHECK (Stars BETWEEN 1 AND 5)
+);</code></pre>
+        </div>
+    </div>
+
+    <div class="mt-6 blurb">
+        <strong>Indexing tip:</strong> Primary keys and unique constraints create indexes automatically. For frequent
+        joins/filters on non-unique columns, add <code>CREATE INDEX</code> to speed reads (careful: indexes slow inserts).
+    </div>
+</section>
+
+<!-- ========================== SECTION 5 ========================== -->
+<section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+    <h2 class="section-title">5) Data types, NULLs, and three-valued logic</h2>
+    <p class="mb-4">
+        SQL engines have rich type systems. SQLite is more dynamic (type affinity), but the principles carry across
+        engines. Understanding <strong>NULL</strong> is essential: it means “unknown/absent,” and it propagates through expressions.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="blurb">
+            <h3 class="sub-title">Common types</h3>
+            <ul class="list-disc list-inside">
+                <li><strong>INTEGER/INT</strong> — whole numbers</li>
+                <li><strong>REAL/DECIMAL</strong> — floating or fixed-precision</li>
+                <li><strong>TEXT/VARCHAR</strong> — strings</li>
+                <li><strong>DATE/TIME/TIMESTAMP</strong> — temporal</li>
+                <li><strong>BLOB</strong> — binary</li>
+            </ul>
+        </div>
+
+        <div class="blurb">
+            <h3 class="sub-title">NULL behavior</h3>
+            <p class="mb-2">Comparisons with NULL are not true/false—they’re <em>unknown</em>.</p>
+            <pre><code class="language-sql">SELECT 1 = NULL;    -- NULL (unknown)
+SELECT 1 &lt; NULL;    -- NULL
+SELECT NULL IS NULL; -- TRUE
+SELECT NULL = NULL; -- NULL (not TRUE)</code></pre>
+        </div>
+
+        <div class="blurb">
+            <h3 class="sub-title">Guarding against NULL</h3>
+            <p class="mb-2">Use <code>COALESCE</code> to substitute defaults; use <code>IS NULL</code>/<code>IS NOT NULL</code> in predicates.</p>
+            <pre><code class="language-sql">SELECT FirstName, COALESCE(Department, 'Unknown') AS Dept
+FROM Employees
+WHERE Department IS NULL OR Salary IS NOT NULL;</code></pre>
+        </div>
+    </div>
+
+    <div class="mt-6 blurb">
+        <strong>Gotcha:</strong> Aggregations ignore NULLs (e.g., <code>AVG(NULL, 5) = 5</code>), but <code>COUNT(*)</code> counts all rows
+        whereas <code>COUNT(column)</code> counts only non-NULL values in that column.
+    </div>
+</section>
+
+<!-- ========================== SECTION 6 ========================== -->
+<section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+    <h2 class="section-title">6) Normalization: keep data tidy, avoid anomalies</h2>
+    <p class="mb-3">
+        Normal forms help you organize tables to reduce duplication and update anomalies. Don’t memorize every rule—
+        understand the spirit: “one fact in one place.”
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="blurb">
+            <h3 class="sub-title">1NF — Atomic columns</h3>
+            <p class="mb-2">No repeating groups or arrays; each cell holds a single value.</p>
+            <pre><code class="language-sql">-- Anti-pattern: comma-separated skills in one column
+-- Better: a separate Skills table linked by EmployeeID</code></pre>
+        </div>
+
+        <div class="blurb">
+            <h3 class="sub-title">2NF — No partial dependencies</h3>
+            <p class="mb-2">If the PK is composite, each non-key attribute depends on the whole key.</p>
+            <pre><code class="language-sql">-- Orders( OrderID, ProductID, ProductName )  -- ProductName depends only on ProductID
+-- Move ProductName to Products, keep Orders(OrderID, ProductID, ...)</code></pre>
+        </div>
+
+        <div class="blurb">
+            <h3 class="sub-title">3NF — No transitive dependencies</h3>
+            <p class="mb-2">Non-key attributes shouldn’t depend on other non-keys.</p>
+            <pre><code class="language-sql">-- Employees( EmpID, DeptID, DeptName )
+-- DeptName depends on DeptID, not EmpID → split to Departments table</code></pre>
+        </div>
+    </div>
+
+    <div class="mt-6 blurb">
+        <strong>Pragmatic note:</strong> It’s fine to denormalize selectively for performance or analytics (star schema),
+        but do it consciously and document your reasoning.
+    </div>
+</section>
+
+<!-- ========================== SECTION 7 ========================== -->
+<section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+    <h2 class="section-title">7) How SQL runs your query (logical order & planning)</h2>
+    <p class="mb-4">
+        SQL is declarative—you state <em>what</em> you want, the engine decides <em>how</em>. Knowing the logical order helps
+        you predict results and debug.
+    </p>
+
+    <div class="blurb mb-4">
+        <h3 class="sub-title">Logical evaluation order</h3>
+        <ol class="list-decimal list-inside space-y-1">
+            <li><code>FROM</code> (+ <code>JOIN</code>) — build row source</li>
+            <li><code>WHERE</code> — filter rows (no aggregates yet)</li>
+            <li><code>GROUP BY</code> — make groups</li>
+            <li><code>HAVING</code> — filter groups (after aggregates)</li>
+            <li><code>SELECT</code> — compute expressions/aliases</li>
+            <li><code>ORDER BY</code> — sort final rows</li>
+            <li><code>LIMIT/OFFSET</code> — trim results</li>
+        </ol>
+    </div>
+
+    <pre><code class="language-sql">SELECT Department, AVG(Salary) AS AvgPay
+FROM Employees
+WHERE Salary &gt; 0
+GROUP BY Department
+HAVING AVG(Salary) &gt;= 60000
+ORDER BY AvgPay DESC
+LIMIT 5;</code></pre>
+
+    <div class="mt-6 blurb">
+        <strong>Execution plans:</strong> Engines choose indexes, join orders, and algorithms (nested loop, hash join).
+        On Postgres, use <code>EXPLAIN (ANALYZE)</code>; in SQLite, <code>EXPLAIN QUERY PLAN ...</code> to reason about performance.
+    </div>
+</section>
+
+<!-- ========================== SECTION 8 ========================== -->
+<section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+    <h2 class="section-title">8) Writing readable SQL: style & maintainability</h2>
+
+    <div class="grid md:grid-cols-2 gap-6">
+        <div class="blurb">
+            <h3 class="sub-title">Style checklist</h3>
+            <ul class="list-disc list-inside space-y-1">
+                <li>Uppercase keywords (<code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>).</li>
+                <li>One clause per line; indent nested queries.</li>
+                <li>Use <code>AS</code> for clear aliases; avoid single-letter aliases unless short-lived.</li>
+                <li>Prefer <code>JOIN ... ON</code> over legacy comma joins.</li>
+                <li>Comment tricky logic (<code>-- why</code>, not just <code>-- what</code>).</li>
+            </ul>
+        </div>
+        <div class="blurb">
+            <h3 class="sub-title">Before vs After</h3>
+            <pre><code class="language-sql">-- ❌ Hard to read
+select e.firstname, e.lastname, p.projectname
+from employees e, projects p
+where e.department = p.department and e.salary &gt; 60000;
+
+-- ✅ Clear & maintainable
+SELECT
+  e.FirstName,
+  e.LastName,
+  p.ProjectName
+FROM Employees AS e
+JOIN Projects  AS p
+  ON e.Department = p.Department
+WHERE e.Salary &gt; 60000;</code></pre>
+        </div>
+    </div>
+</section>
+
+<!-- ========================== SECTION 9 ========================== -->
+<section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-8">
+    <h2 class="section-title">9) Transactions & safety: don’t lose data</h2>
+    <p class="mb-3">
+        Use transactions to group changes. If anything fails, <strong>ROLLBACK</strong> keeps your database consistent.
+    </p>
+
+    <pre><code class="language-sql">BEGIN;  -- or START TRANSACTION
+
+UPDATE Employees
+SET Salary = Salary * 1.05
+WHERE Department = 'IT';
+
+INSERT INTO Projects (ProjectID, ProjectName, Department, Budget)
+VALUES (10, 'Cost Optimization', 'IT', 15000);
+
+-- If everything looks good:
+COMMIT;
+
+-- If something went wrong:
+-- ROLLBACK;</code></pre>
+
+    <div class="mt-4 blurb">
+        <strong>Isolation levels:</strong> Engines offer READ COMMITTED, REPEATABLE READ, SERIALIZABLE, etc. For analytics,
+        default levels usually suffice; for OLTP, choose carefully to avoid race conditions or deadlocks.
+    </div>
+</section>
+
+<!-- ========================== SECTION 10 ========================== -->
+<section class="bg-white rounded-xl shadow-md p-6 md:p-8 mb-12">
+    <h2 class="section-title">10) Hands-on Practice: CREATE TABLE</h2>
+
+    <p class="mb-4">
+        Let’s practice <code>DDL</code>. Create a brand-new table named <strong>Customers</strong> with:
+    </p>
+
+    <ul class="list-disc list-inside space-y-1 mb-3">
+        <li><code>CustomerID</code> — INTEGER PRIMARY KEY</li>
+        <li><code>CustomerName</code> — TEXT, cannot be NULL</li>
+        <li>Optional: <code>Email</code> (TEXT UNIQUE)</li>
+    </ul>
+
+    <div class="blurb mb-4">
+        Once your SQL runs successfully, the system will allow you to
+        <strong>mark the lesson as complete</strong>.
+        <br>
+        After successful <code>CREATE</code>, try:
+        <pre><code class="language-sql">SELECT * FROM Customers;</code></pre>
+        to view the current records (initially empty).
+    </div>
+
+    <!-- ================== SQL EDITOR ================== -->
+    <label class="font-semibold">Write SQL command:</label>
+    <textarea id="sql-editor" rows="8" class="w-full text-sm"></textarea>
+
+    <div class="flex flex-wrap gap-4 items-center mt-4">
+        <button
+            id="run-sql-btn"
+            class="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded transition">
+            <span id="spinner-sql" class="hidden animate-spin mr-2">
+                🔄
+            </span>
+            Run SQL
+        </button>
+
+        <button
+            id="mark-complete-btn"
+            class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded transition hidden">
+            ✅ Mark Lesson Complete
+        </button>
+    </div>
+
+    <!-- ================== SQL OUTPUT ================== -->
+    <div id="sql-output" class="mt-4 p-4 rounded text-sm bg-gray-100 min-h-[90px]">
+        Output will appear here…
+    </div>
+
+    <!-- ================== RESULT TABLE AREA ================== -->
+    <div id="output-table-container" class="sql-table-container hidden mt-6">
+        <table id="output-table" class="sql-table">
+            <thead><tr></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Hidden metadata -->
+    <div id="lesson-data"
+         data-lesson-id="sql_intro"
+         data-language="sql">
+    </div>
+</section>
+
+    <!-- ========================== PART-2/3 placeholders ========================== -->
+    <!-- The rest of the deep theory (normal forms, keys, constraints, and quick joins overview)
+         arrives in PART-2. The interactive exercise/editor and JS come in PART-3 & PART-4. -->
+
+</main>
+<!-- {% endblock %} -->
+
+{% block body_scripts %}
+    {{ super() }}
+
+
+<script>
+/* =====================================================
+   ✅ CodeMirror Initialization
+===================================================== */
+function initSqlEditor() {
+    const editor = CodeMirror.fromTextArea(
+        document.getElementById("sql-editor"),
+        {
+            mode: "text/x-sqlite",
+            theme: "dracula",
+            lineNumbers: true,
+            tabSize: 4,
+            matchBrackets: true,
+            autoCloseBrackets: true,
+            keyMap: "sublime",
+            extraKeys: {
+                "Ctrl-Enter": () => {
+                    document.getElementById("run-sql-btn").click();
+                }
+            }
+        }
+    );
+
+    // Starter code
+    editor.setValue(
+`-- ✅ Create a table named Customers
+CREATE TABLE Customers (
+  CustomerID INTEGER PRIMARY KEY,
+  CustomerName TEXT NOT NULL,
+  Email TEXT UNIQUE
+);
+
+-- ✅ After creation, try:
+-- SELECT * FROM Customers;`
+    );
+
+    return editor;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const editor = initSqlEditor();
+
+    const runBtn = document.getElementById("run-sql-btn");
+    const outputDiv = document.getElementById("sql-output");
+    const spinner = document.getElementById("spinner-sql");
+    const lessonInfo = document.getElementById("lesson-data");
+    const markBtn = document.getElementById("mark-complete-btn");
+
+    const outputTableContainer = document.getElementById("output-table-container");
+    const tableHeadRow = document.querySelector("#output-table thead tr");
+    const tableBody = document.querySelector("#output-table tbody");
+
+    /* =====================================================
+       ✅ Render SQL Output Table
+    ===================================================== */
+    function renderTable(columns, rows) {
+        tableHeadRow.innerHTML = "";
+        tableBody.innerHTML = "";
+
+        columns.forEach(col => {
+            const th = document.createElement("th");
+            th.textContent = col;
+            tableHeadRow.appendChild(th);
+        });
+
+        rows.forEach(r => {
+            const tr = document.createElement("tr");
+            r.forEach(cell => {
+                const td = document.createElement("td");
+                td.textContent = cell === null ? "NULL" : cell;
+                tr.appendChild(td);
+            });
+            tableBody.appendChild(tr);
+        });
+
+        outputTableContainer.classList.remove("hidden");
+    }
+
+    /* =====================================================
+       ✅ Handle SQL Execution
+    ===================================================== */
+    runBtn.addEventListener("click", async () => {
+        const code = editor.getValue().trim();
+
+        runBtn.disabled = true;
+        spinner.classList.remove("hidden");
+        markBtn.classList.add("hidden");
+        outputTableContainer.classList.add("hidden");
+
+        outputDiv.textContent = "Executing…";
+        outputDiv.classList.remove("output-success", "output-error");
+
+        try {
+            const response = await fetch("/run", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    code: code,
+                    language: "sql"
+                })
+            });
+
+            const result = await response.json();
+
+            if (result.stderr) {
+                outputDiv.textContent = "ERROR: " + result.stderr;
+                outputDiv.classList.add("output-error");
+                runBtn.disabled = false;
+                spinner.classList.add("hidden");
+                return;
+            }
+
+            outputDiv.textContent = "Success ✅";
+            outputDiv.classList.add("output-success");
+
+            if (result.columns && result.rows) {
+                renderTable(result.columns, result.rows);
+            }
+
+            // ✅ Show completion button
+            markBtn.classList.remove("hidden");
+
+        } catch (e) {
+            outputDiv.textContent = "Client Error: " + e.message;
+            outputDiv.classList.add("output-error");
+        } finally {
+            runBtn.disabled = false;
+            spinner.classList.add("hidden");
+        }
+    });
+
+
+    /* =====================================================
+       ✅ Mark Lesson Complete
+       → (Stays here — no redirect unless you want later)
+    ===================================================== */
+    markBtn.addEventListener("click", async () => {
+        const lessonId = lessonInfo.dataset.lessonId;
+
+        markBtn.disabled = true;
+
+        try {
+            await fetch("/mark_lesson_complete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ lesson_id: lessonId })
+            });
+
+            showToast("✅ Lesson marked as complete!", "success");
+
+        } catch (e) {
+            showToast("❌ Failed to save progress", "error");
+            markBtn.disabled = false;
+        }
+    });
+});
+</script>
+
+    <!-- CodeMirror/Prism and interactive logic will be injected in PART-3/4 -->
+{% endblock %}

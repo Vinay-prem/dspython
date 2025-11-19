@@ -1,0 +1,881 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Conditionals{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Conditional Statements</h1>
+            <p>Make decisions in your code using if, elif, and else.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>Python Basics</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Beginner</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>30 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+     <div id="theory-content" class="tab-content" style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 0px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    
+    <!-- Topic 1: The if Statement -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #4CAF50; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #2E7D32; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E8F5E8; padding-bottom: 10px;">🎯 Topic 1: The <code style="background: #E8F5E8; padding: 2px 8px; border-radius: 4px; color: #2E7D32;">if</code> Statement</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">An <code>if</code> statement is used to test a specific condition. If the condition is <strong>True</strong>, a block of code (the <code>if</code>-block) is executed. This allows your program to make decisions and execute different code based on conditions.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E8F5E8, #C8E6C9); padding: 20px; border-radius: 10px; border: 2px dashed #4CAF50; margin: 20px 0;">
+            <h4 style="color: #2E7D32; margin-bottom: 15px; font-size: 18px;">📝 if Statement Syntax:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">condition</span>:<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code to run if condition is True</span>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Basic if Statement</h4>
+            <div style="color: #6a9955;"># Example:</div>
+            <div>
+                <span style="color: #9cdcfe;">age</span> = <span style="color: #b5cea8;">20</span>
+            </div>
+            <br>
+            <div>
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">age</span> >= <span style="color: #b5cea8;">18</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"You are an adult."</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># This condition is True, so it will print "You are an adult."</div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># You are an adult.</div>
+        </div>
+        
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">💡 Important Note:</h4>
+            <p style="color: #555;">Python uses <strong>indentation</strong> (spaces) to define blocks of code. The code inside the <code>if</code> must be indented (usually by 4 spaces). Without proper indentation, Python will throw an error.</p>
+        </div>
+
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create an if statement to check if a number is positive:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">number</span> = <span style="color: #b5cea8;">10</span><br>
+                <br>
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">number</span> > <span style="color: #b5cea8;">0</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"The number is positive"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 2: The else Statement -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #2196F3; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #1976D2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E3F2FD; padding-bottom: 10px;">🔄 Topic 2: The <code style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; color: #1976D2;">else</code> Statement</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">The <code>else</code> statement catches anything which isn't caught by the preceding <code>if</code> statement. It runs when the <code>if</code> condition is <strong>False</strong>. This creates a two-way decision structure in your code.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E3F2FD, #BBDEFB); padding: 20px; border-radius: 10px; border: 2px dashed #2196F3; margin: 20px 0;">
+            <h4 style="color: #1565C0; margin-bottom: 15px; font-size: 18px;">📝 if-else Syntax:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">condition</span>:<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code for True condition</span><br>
+                <span style="color: #569cd6;">else</span>:<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code for False condition</span>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: if-else Statement</h4>
+            <div style="color: #6a9955;"># Example:</div>
+            <div>
+                <span style="color: #9cdcfe;">age</span> = <span style="color: #b5cea8;">15</span>
+            </div>
+            <br>
+            <div>
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">age</span> >= <span style="color: #b5cea8;">18</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"You are an adult."</span>)
+            </div>
+            <div style="color: #569cd6;">else</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"You are a minor."</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># This condition is False, so it will print "You are a minor."</div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># You are a minor.</div>
+        </div>
+        
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">💡 Key Points:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><code>else</code> must always follow an <code>if</code> statement</li>
+                <li>You can only have <strong>one</strong> <code>else</code> block per <code>if</code> statement</li>
+                <li>The <code>else</code> block executes when <strong>all previous conditions are False</strong></li>
+                <li>Indentation is crucial for both <code>if</code> and <code>else</code> blocks</li>
+            </ul>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Check if a number is even or odd:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">number</span> = <span style="color: #b5cea8;">7</span><br>
+                <br>
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">number</span> % <span style="color: #b5cea8;">2</span> == <span style="color: #b5cea8;">0</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Even number"</span>)<br>
+                <span style="color: #569cd6;">else</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Odd number"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 3: The elif Statement -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #FF9800; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #F57C00; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #FFF3E0; padding-bottom: 10px;">🎲 Topic 3: The <code style="background: #FFF3E0; padding: 2px 8px; border-radius: 4px; color: #F57C00;">elif</code> Statement</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;"><code>elif</code> stands for "else if". It allows you to check <strong>multiple conditions</strong> in order. Python will check each <code>elif</code> condition in sequence until it finds one that is True, then executes that block and skips the rest.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #FFF3E0, #FFCC80); padding: 20px; border-radius: 10px; border: 2px dashed #FF9800; margin: 20px 0;">
+            <h4 style="color: #E65100; margin-bottom: 15px; font-size: 18px;">📝 if-elif-else Syntax:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">condition1</span>:<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code for condition1</span><br>
+                <span style="color: #569cd6;">elif</span> <span style="color: #9cdcfe;">condition2</span>:<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code for condition2</span><br>
+                <span style="color: #569cd6;">else</span>:<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code if nothing matches</span>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: if-elif-else Statement</h4>
+            <div style="color: #6a9955;"># Example: Grade Calculator</div>
+            <div>
+                <span style="color: #9cdcfe;">score</span> = <span style="color: #b5cea8;">85</span>
+            </div>
+            <br>
+            <div>
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">score</span> >= <span style="color: #b5cea8;">90</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Grade: A"</span>)
+            </div>
+            <div style="color: #569cd6;">elif</span> <span style="color: #9cdcfe;">score</span> >= <span style="color: #b5cea8;">80</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Grade: B"</span>)
+            </div>
+            <div style="color: #569cd6;">elif</span> <span style="color: #9cdcfe;">score</span> >= <span style="color: #b5cea8;">70</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Grade: C"</span>)
+            </div>
+            <div style="color: #569cd6;">else</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Grade: F"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output: Grade: B</div>
+        </div>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">⚡ Important Rules:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li>You can have <strong>multiple</strong> <code>elif</code> statements</li>
+                <li>Conditions are checked <strong>in order</strong> from top to bottom</li>
+                <li>Only the <strong>first True condition</strong> executes its block</li>
+                <li><code>else</code> is optional but catches all remaining cases</li>
+                <li>Once a condition is True, the rest are <strong>skipped</strong></li>
+            </ul>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a weather advice system:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">temperature</span> = <span style="color: #b5cea8;">25</span><br>
+                <br>
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">temperature</span> > <span style="color: #b5cea8;">30</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"It's hot! Stay hydrated."</span>)<br>
+                <span style="color: #569cd6;">elif</span> <span style="color: #9cdcfe;">temperature</span> > <span style="color: #b5cea8;">20</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Perfect weather!"</span>)<br>
+                <span style="color: #569cd6;">elif</span> <span style="color: #9cdcfe;">temperature</span> > <span style="color: #b5cea8;">10</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"It's cool. Wear a jacket."</span>)<br>
+                <span style="color: #569cd6;">else</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"It's cold! Bundle up."</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 4: Comparison & Logical Operators -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #9C27B0; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #7B1FA2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #F3E5F5; padding-bottom: 10px;">🔧 Topic 4: Comparison & Logical Operators</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">You use these operators inside your <code>if</code> conditions to create complex logical expressions. They allow you to compare values and combine multiple conditions.</p>
+        
+        <div style="background: #F3E5F5; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #E1BEE7;">
+            <h4 style="color: #7B1FA2; margin-bottom: 20px; text-align: center;">📊 Comparison Operators</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">==</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Equal to</p>
+                </div>
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">!=</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Not equal to</p>
+                </div>
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;"><</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Less than</p>
+                </div>
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;"><=</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Less than or equal to</p>
+                </div>
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">></code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Greater than</p>
+                </div>
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">>=</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Greater than or equal to</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #C8E6C9;">
+            <h4 style="color: #2E7D32; margin-bottom: 20px; text-align: center;">🔗 Logical Operators</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                <div style="background: #C8E6C9; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #2E7D32; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">and</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Both conditions must be true</p>
+                </div>
+                <div style="background: #C8E6C9; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #2E7D32; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">or</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">At least one condition must be true</p>
+                </div>
+                <div style="background: #C8E6C9; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #2E7D32; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">not</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Reverses the result</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Using Operators</h4>
+            <div style="color: #6a9955;"># Example with multiple conditions</div>
+            <div>
+                <span style="color: #9cdcfe;">age</span> = <span style="color: #b5cea8;">25</span>
+            </div>
+            <div>
+                <span style="color: #9cdcfe;">has_license</span> = <span style="color: #569cd6;">True</span>
+            </div>
+            <br>
+            <div>
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">age</span> >= <span style="color: #b5cea8;">18</span> <span style="color: #569cd6;">and</span> <span style="color: #9cdcfe;">has_license</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"You can drive a car."</span>)
+            </div>
+            <div style="color: #569cd6;">elif</span> <span style="color: #9cdcfe;">age</span> >= <span style="color: #b5cea8;">18</span> <span style="color: #569cd6;">and</span> <span style="color: #569cd6;">not</span> <span style="color: #9cdcfe;">has_license</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"You need to get a license first."</span>)
+            </div>
+            <div style="color: #569cd6;">else</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"You are too young to drive."</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output: You can drive a car.</div>
+        </div>
+
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Check if a year is a leap year:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">year</span> = <span style="color: #b5cea8;">2024</span><br>
+                <br>
+                <span style="color: #569cd6;">if</span> (<span style="color: #9cdcfe;">year</span> % <span style="color: #b5cea8;">4</span> == <span style="color: #b5cea8;">0</span> <span style="color: #569cd6;">and</span> <span style="color: #9cdcfe;">year</span> % <span style="color: #b5cea8;">100</span> != <span style="color: #b5cea8;">0</span>) <span style="color: #569cd6;">or</span> (<span style="color: #9cdcfe;">year</span> % <span style="color: #b5cea8;">400</span> == <span style="color: #b5cea8;">0</span>):<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{year} is a leap year"</span>)<br>
+                <span style="color: #569cd6;">else</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{year} is not a leap year"</span>)
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <!-- MARPU: Okka editor matrame -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">Practice Editor</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorMain;
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'conditional_statements'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (STARTER CODE CORRECTED) ----------
+            {
+                title: "Question 1: Simple <code>if</code>",
+                description: "<code>x = 10</code> is set. If <code>x</code> is greater than 5, print 'x is greater than 5'.",
+                starterCode: "x = 10\n\n# Check if x is greater than 5\nif \n    ",
+                expectedOutput: "x is greater than 5"
+            },
+            {
+                title: "Question 2: <code>if...else</code>",
+                description: "<code>temperature = 15</code>. If temperature is greater than 25, print 'Hot', otherwise print 'Cold'.",
+                starterCode: "temperature = 15\n\nif \n    print(\"Hot\")\n\n    print(\"Cold\")",
+                expectedOutput: "Cold"
+            },
+            {
+                title: "Question 3: <code>if...elif...else</code>",
+                description: "<code>num = 0</code>. If <code>num</code> is greater than 0, print 'Positive'. If it's less than 0, print 'Negative'. Otherwise, print 'Zero'.",
+                starterCode: "num = 0\n\nif num > 0:\n    print(\"Positive\")\n\n    print(\"Negative\")\nelse:\n    ",
+                expectedOutput: "Zero"
+            },
+            {
+                title: "Question 4: Equality Check (==)",
+                description: "<code>my_name = \"Raju\"</code>. If <code>my_name</code> is equal to 'Raju', print 'Hello Raju!'.",
+                starterCode: "my_name = \"Raju\"\n\n# Check if my_name is equal to 'Raju'\nif \n    print(\"Hello Raju!\")",
+                expectedOutput: "Hello Raju!"
+            },
+            {
+                title: "Question 5: Not Equal Check (!=)",
+                description: "<code>status = \"pending\"</code>. If <code>status</code> is *not equal* to 'completed', print 'Task is not yet completed'.",
+                starterCode: "status = \"pending\"\n\nif \n    print(\"Task is not yet completed\")",
+                expectedOutput: "Task is not yet completed"
+            },
+            {
+                title: "Question 6: Logical <code>and</code>",
+                description: "<code>age = 25</code>, <code>is_citizen = True</code>. If age is over 18 *and* the person is a citizen, print 'Can vote'.",
+                starterCode: "age = 25\nis_citizen = True\n\n# Use 'and' to check both conditions in one line\nif \n    print(\"Can vote\")",
+                expectedOutput: "Can vote"
+            },
+            {
+                title: "Question 7: Logical <code>or</code>",
+                description: "<code>day = \"Sunday\"</code>. If the <code>day</code> is \"Saturday\" *or* \"Sunday\", print 'It is the weekend!'.",
+                starterCode: "day = \"Sunday\"\n\n# Use 'or' operator\nif \n    print(\"It is the weekend!\")",
+                expectedOutput: "It is the weekend!"
+            },
+            {
+                title: "Question 8: <code>in</code> operator",
+                description: "<code>numbers = [10, 20, 30]</code>. If the number <code>20</code> is <code>in</code> the list, print '20 is in the list'.",
+                starterCode: "my_list = [10, 20, 30]\nnum_to_find = 20\n\n# Use the 'in' keyword\nif \n    print(\"20 is in the list\")",
+                expectedOutput: "20 is in the list"
+            },
+            {
+                title: "Question 9: <code>if...else</code> with Modulo",
+                description: "<code>num = 5</code>. Check if this number is even or odd. (Hint: <code>num % 2 == 0</code> is true for even numbers).",
+                starterCode: "num = 5\n\nif \n    print(\"Even\")\n\n    print(\"Odd\")",
+                expectedOutput: "Odd"
+            },
+            {
+                title: "Question 10: <code>not in</code> operator",
+                description: "<code>pets = [\"dog\", \"cat\"]</code>. If the string <code>\"fish\"</code> is <code>not in</code> the list, print 'No fish found'.",
+                starterCode: "pets = [\"dog\", \"cat\"]\n\nif \n    print(\"No fish found\")",
+                expectedOutput: "No fish found"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: <code>elif</code> Priority",
+                description: "<code>num = 100</code>. What will this code block print? (Hint: Python stops at the *first* true condition).",
+                starterCode: "num = 100\n\nif num > 50:\n    print(\"Greater than 50\")\nelif num > 90:\n    print(\"Greater than 90\")\nelse:\n    print(\"Smaller than 50\")",
+                expectedOutput: "Greater than 50"
+            },
+            {
+                title: "Question 12: Correct <code>elif</code> Order",
+                description: "Fix the logic from Q11. We want <code>num = 95</code> to print 'Grade A'. (Hint: Check the most specific condition first).",
+                starterCode: "score = 95\n\n# Fix the logic order\nif \n    print(\"Grade A\")\nelif \n    print(\"Grade C\")\nelse:\n    print(\"Fail\")",
+                expectedOutput: "Grade A"
+            },
+            {
+                title: "Question 13: <code>not</code> operator",
+                description: "<code>is_raining = False</code>. If it is <code>not</code> raining, print 'Go for a walk'.",
+                starterCode: "is_raining = False\n\nif \n    ",
+                expectedOutput: "Go for a walk"
+            },
+            {
+                title: "Question 14: Truthy/Falsy Check (Empty List)",
+                description: "<code>my_list = []</code>. If the list is empty, print 'List is empty'. (Hint: An empty list evaluates to <code>False</code> in an <code>if</code> statement).",
+                starterCode: "my_list = []\n\nif not my_list:\n    print(\"List is empty\")",
+                expectedOutput: "List is empty"
+            },
+            {
+                title: "Question 15: String <code>.startswith()</code>",
+                description: "<code>email = \"admin@dspython.com\"</code>. If the email string starts with 'admin', print 'Admin user detected'.",
+                starterCode: "email = \"admin@dspython.com\"\n\nif \n    print(\"Admin user detected\")",
+                expectedOutput: "Admin user detected"
+            },
+            {
+                title: "Question 16: String <code>.endswith()</code>",
+                description: "<code>file_name = \"report.pdf\"</code>. If the file name ends with '.pdf', print 'This is a PDF file'.",
+                starterCode: "file_name = \"report.pdf\"\n\nif \n    print(\"This is a PDF file\")",
+                expectedOutput: "This is a PDF file"
+            },
+            {
+                title: "Question 17: Complex <code>and</code>/<code>or</code>",
+                description: "<code>age = 22</code>, <code>is_student = True</code>. A discount is available if age is less than 18 OR if the person is a student. Print 'Discount available'.",
+                starterCode: "age = 22\nis_student = True\n\nif \n    print(\"Discount available\")",
+                expectedOutput: "Discount available"
+            },
+            {
+                title: "Question 18: Ternary Operator",
+                description: "<code>age = 20</code>. Use a ternary operator (one-line if/else) to set <code>status = \"Adult\"</code> if age is 18 or over, and <code>\"Minor\"</code> otherwise. Print the <code>status</code>.",
+                starterCode: "age = 20\n\n# Use a ternary operator\nstatus = \n\nprint(status)",
+                expectedOutput: "Adult"
+            },
+            {
+                title: "Question 19: <code>in</code> with Dictionary Keys",
+                description: "<code>person = {\"name\": \"Vinay\"}</code>. Check if the key 'age' is <code>not in</code> the dictionary. If it's missing, print 'Age key is missing'.",
+                starterCode: "person = {\"name\": \"Vinay\"}\n\nif \n    print(\"Age key is missing\")",
+                expectedOutput: "Age key is missing"
+            },
+            {
+                title: "Question 20: <code>is</code> vs <code>==</code>",
+                description: "<code>a = [1, 2]</code>, <code>b = [1, 2]</code>. First, print if <code>a == b</code> (checks values). Second, print if <code>a is b</code> (checks if they are the same object in memory).",
+                starterCode: "a = [1, 2]\nb = [1, 2]\n\nprint(a == b)\nprint(a is b)",
+                expectedOutput: "True\nFalse"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    matchBrackets: true,
+                    autoCloseBrackets: true,
+                    keyMap: "sublime",
+                    extraKeys: {
+                        "Ctrl-Enter": function(cm) { runCode(); }
+                    }
+                });
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                // Ee call ippudu loadUserProgress nunchi vastundi.
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            // User progress lo unna highest question kanna ee question number takkuva ayithe,
+            // "Next" button ni enable chey (ante, ee question already solve chesaru)
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.conditional_statements = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            if (!editorMain) { return; }
+            
+            const code = editorMain.getValue(); 
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const expected = practiceQuestions[questionIndex].expectedOutput.trim();
+                const received = data.stdout ? data.stdout.trim() : "";
+                
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                        <span>Execution completed with errors</span>
+                    </div>`;
+                    showToast("Error! Check the console output.", "error"); // KOTTA: Toast
+                
+                } else if (expected && received.endsWith(expected)) { // MARPU: .endsWith() tho check
+                    // KOTTA: Correct Answer
+                    statusDiv.innerHTML = `<div class="execution-status success">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>Correct Answer! Output matches.</span>
+                    </div>`;
+                    
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    showToast("Correct! Progress saved.", "success"); // KOTTA: Toast
+                    
+                    // KOTTA: Progress ni save chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+
+                } else {
+                    // KOTTA: Output doesn't match
+                    statusDiv.innerHTML = `<div class="execution-status running"> <!-- Yellow color -->
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15h.506a1.75 1.75 0 001.74-1.13l-.46-2.065a.25.25 0 01.244-.304H13a.75.75 0 000-1.5H9z" clip-rule="evenodd" /></svg>
+                        <span>Execution successful, but output does not match expected answer.</span>
+                    </div>`;
+                    showToast("Output does not match. Try again!", "warning"); // KOTTA: Toast
+                }
+                
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                    <span>Failed to execute code</span>
+                </div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (typeof text === 'string' && (text.startsWith('<table') || text.includes('...'))) {
+                return text;
+            }
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

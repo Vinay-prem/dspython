@@ -1,0 +1,95 @@
+WORKING1/
+├── static/
+│   └── favicon.png
+├── templates/
+│   ├── sql_joins/
+│   ├── base_layout.html
+│   ├── challenge_epic.html
+│   ├── challenge_legendary.html
+│   ├── challenge_pro.html
+│   ├── conditional_statements.html
+│   ├── control_statements.html
+│   ├── dashboard.html
+│   ├── data_cleaning_intro.html
+│   ├── data_structures.html
+│   ├── data_transformation.html
+│   ├── datatype_conversion.html
+│   ├── eda_bivariate_categorical.html
+│   ├── eda_bivariate_numeric.html
+│   ├── eda_intro.html
+│   ├── eda_multivariate_analysis.html
+│   ├── eda_univariate_analysis.html
+│   ├── exception_handling.html
+│   ├── file_handling.html
+│   ├── for_loop.html
+│   ├── functions.html
+│   ├── get_started_with_pandas_and_numpy.html
+│   ├── handling_duplicates_and_inconsistencies.html
+│   ├── handling_missing_values.html
+│   ├── handling_outliers.html
+│   ├── index.html
+│   ├── merging_and_joining_dataframes.html
+│   ├── modules_and_packages.html
+│   ├── oop.html
+│   ├── sql_basic_queries.html
+│   ├── sql_data_manipulation.html
+│   ├── sql_joins.html
+│   ├── sql_aggregate_functions.html
+│   ├── sql_intro.html
+│   ├── sql_subqueries.html
+│   ├── sql_window_operations.html
+│   ├── style.css
+│   ├── variables.html
+│   └── while_loop.html
+    ├── ml_supervised_intro.html
+    ├── ml_linear_regression.html
+    ├── ml_logistic_regression.html
+    ├── ml_decision_tree.html
+    ├── ml_random_forest.html
+    ├── ml_svm.html
+    ├── ml_knn.html
+    ├── ml_naive_bayes.html
+    ├── ml_model_evaluation.html
+    ├── ml_feature_engineering.html
+    ├── ml_gradient_boosting.html
+    ├── ml_xgboost.html
+    ├── ml_lightgbm.html
+    ├── ml_catboost.html
+    ├── ml_ridge_regression.html
+    ├── ml_lasso_regression.html
+    ├── ml_elastic_net.html
+    ├── ml_polynomial_regression.html
+    ├── ml_time_series_forecasting.html
+    ├── ml_cross_validation.html
+    
+    ├── dl_intro.html
+    ├── dl_ann_basics.html
+    ├── dl_keras_tensorflow_intro.html
+    ├── dl_loss_optimizers.html
+    ├── dl_backpropagation.html
+    ├── dl_regularization_dropout.html
+    
+    ├── dl_cnn_intro.html
+    ├── dl_cnn_architectures.html
+    ├── dl_image_classification.html
+    ├── dl_transfer_learning.html
+    ├── dl_object_detection.html
+    ├── dl_image_segmentation.html
+    
+    ├── dl_word_embeddings.html
+    ├── dl_rnn_intro.html
+    ├── dl_lstm_gru.html
+    ├── dl_sentiment_analysis_project.html
+    ├── dl_transformers_bert.html
+    
+    ├── dl_audio_processing.html
+    ├── dl_video_classification.html
+    
+    ├── dl_autoencoders.html
+    ├── dl_gans_intro.html
+    
+    └── dl_capstone_project.html
+    
+├── app.py
+├── directory.txt
+└── requirements.txt

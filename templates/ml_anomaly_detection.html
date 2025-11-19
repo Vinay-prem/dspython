@@ -1,0 +1,880 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Anomaly Detection{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Anomaly Detection in Machine Learning</h1>
+            <p>Learn to identify outliers and anomalies using statistical and ML-based methods.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Machine Learning
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Intermediate
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    60 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            
+            <div class="content-section">
+                <h2>Topic 1: What is Anomaly Detection?</h2>
+                <p>In simple terms, anomaly detection is the process of finding the "odd-one-out" in a set of data. These "odd" data points are called **anomalies** or **outliers**.</p>
+                <p>They are data points that deviate so much from the "normal" pattern that they seem suspicious. Identifying them is critical in many industries.</p>
+                
+                <div class="definition-box">
+                    <p><strong>Real-World Analogy: Credit Card Fraud</strong></p>
+                    <p>Think about your credit card spending pattern:</p>
+                    <ul>
+                        <li><strong>Your Normal Pattern:</strong> Groceries in Hyderabad (₹2,000), restaurants in Hyderabad (₹1,500), online shopping (₹3,000).</li>
+                        <li><strong>The Anomaly:</strong> Suddenly, a transaction for ₹5,00,000 appears from a different country (e.g., London).</li>
+                    </ul>
+                    <p>Your bank's system instantly flags this as an **anomaly** because it doesn't match your normal behavior. This is anomaly detection in action.</p>
+                </div>
+                
+                <h3>Where is it Used?</h3>
+                <ul>
+                    <li><strong>Finance:</strong> Detecting fraudulent transactions and unusual stock market activity.</li>
+                    <li><strong>IT & Cybersecurity:</strong> Spotting strange network traffic or login attempts that could signal a cyberattack.</li>
+                    <li><strong>Manufacturing:</strong> Identifying vibrations or temperatures in a machine that are "abnormal," predicting a failure *before* it happens.</li>
+                    <li><strong>Healthcare:</strong> Finding unusual patterns in an EKG or MRI scan that could indicate a disease.</li>
+                </ul>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 2: The Z-Score Method (Statistical)</h2>
+                <p>This is a classic statistical method. It works by measuring how "surprising" a data point is based on the average and normal range of the data.</p>
+                
+                <p><strong>Analogy: Class Heights</strong></p>
+                <p>Imagine a class where the average height (the **Mean**) is 5'8". Most students are close to this, maybe between 5'5" and 5'11". This "normal range" of variation is measured by the **Standard Deviation (SD)**.</p>
+                
+                <div class="definition-box">
+                    <p><strong>The Z-Score Logic:</strong></p>
+                    <p>A Z-Score is a simple number: <strong>"How many Standard Deviations (SDs) is this point away from the average?"</strong></p>
+                    <ul>
+                        <li>A student who is 5'9" has a Z-Score of ~0.5 (very close to the average).</li>
+                        <li>A student who is 6'2" has a Z-Score of ~2.0 (taller than average, but still plausible).</li>
+                        <li>A student who is 7'1" has a Z-Score of ~5.0 (extremely far from the average).</li>
+                    </ul>
+                    <p><strong>The Rule:</strong> In a normal "bell curve," about 99.7% of all data falls within 3 standard deviations of the mean. Therefore, a common rule is that any data point with a Z-Score **greater than 3 or less than -3** is considered an anomaly.</p>
+                </div>
+                
+                <pre><code class="language-python">from scipy import stats
+import numpy as np
+
+# Sample data with an outlier
+data = np.array([1, 2, 2, 3, 3, 4, 100])
+
+# 1. Calculate Z-Scores
+# We use np.abs() because we care about distance (positive or negative)
+z_scores = np.abs(stats.zscore(data))
+# print(z_scores) might look like: [0.7, 0.6, 0.6, 0.5, 0.5, 0.4, 3.5]
+
+# 2. Find points where the Z-Score is greater than 3
+anomalies = data[z_scores > 3]
+print(anomalies) 
+# Output: [100]
+</code></pre>
+                
+                <p><strong>Pros:</strong> Very simple, fast to calculate, and widely understood.</p>
+                <p><strong>Cons:</strong> It only works well if your data follows a "Normal Distribution" (a bell curve). If your data is skewed (lopsided), the Z-Score can be misleading.</p>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 3: The IQR Method (Interquartile Range)</h2>
+                <p>This method is more "robust" than Z-Score, meaning it **works well even if the data is not a perfect bell curve**.</p>
+                <p><strong>Analogy: Lining Up Students by Height</strong></p>
+                <p>Instead of averages, this method uses percentiles (ranking).</p>
+                <ol>
+                    <li>Line up 100 students by height.</li>
+                    <li><strong>Q2 (Median):</strong> The 50th student. This is the *true* middle (50% are shorter, 50% are taller).</li>
+                    <li><strong>Q1 (First Quartile):</strong> The 25th student. (25% are shorter).</li>
+                    <li><strong>Q3 (Third Quartile):</strong> The 75th student. (75% are shorter).</li>
+                </ol>
+
+                <div class="definition-box">
+                    <p><strong>The IQR Logic:</strong></p>
+                    <p>The "Interquartile Range" (IQR) is the distance between Q3 and Q1: <code>IQR = Q3 - Q1</code>. This represents the "middle 50%" of your data. This is your "normal" box.</p>
+                    <p>We then build "fences" to define a "safe zone" outside this box. Anything beyond the fences is an outlier.</p>
+                    <ul>
+                        <li><strong>Lower Fence:</strong> <code>Q1 - (1.5 * IQR)</code></li>
+                        <li><strong>Upper Fence:</strong> <code>Q3 + (1.5 * IQR)</code></li>
+                    </ul>
+                    <p>This is the <strong>exact logic used to draw a Boxplot</strong>. The dots you see outside the "whiskers" of a boxplot are the anomalies identified by this IQR method.</p>
+                </div>
+                
+                <pre><code class="language-python"># Assuming 'df' is a DataFrame with a 'value' column
+Q1 = df['value'].quantile(0.25)
+Q3 = df['value'].quantile(0.75)
+IQR = Q3 - Q1
+
+lower_bound = Q1 - (1.5 * IQR)
+upper_bound = Q3 + (1.5 * IQR)
+
+# Find any values that are outside this "safe zone"
+anomalies = df[(df['value'] < lower_bound) | (df['value'] > upper_bound)]
+print(anomalies)
+</code></pre>
+                <p><strong>Pros:</strong> Very effective. Not fooled by skewed data. Easy to understand and visualize with a boxplot.</p>
+                <p><strong>Cons:</strong> Primarily designed for a single variable (univariate). Can be too basic for complex, multi-dimensional data.</p>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: Isolation Forest (ML-Based)</h2>
+                <p>This is a modern, powerful Machine Learning algorithm. It has a completely different and clever strategy.</p>
+                <p><strong>The Core Idea:</strong> Instead of profiling "normal" points, it actively tries to find the "lonely" ones. It works on the principle that **anomalies are easier to "isolate" (separate) than normal points.**</p>
+                
+                <p><strong>Analogy: Alien in a Crowd</strong></p>
+                <p>Imagine a room with 100 people (a dense crowd) and 1 alien standing alone in a corner.</p>
+                <ul>
+                    <li>To "isolate" one **normal person** from the crowd, you'd need to make *many* random cuts (dividing lines) to separate them from their neighbors.</li>
+                    <li>To "isolate" the **alien**, you'd probably only need *one or two* random cuts.</li>
+                </ul>
+
+                <div class="definition-box">
+                    <p><strong>The Isolation Forest Logic:</strong></p>
+                    <p>The algorithm builds many random "decision trees" (this is the "Forest"). Each tree randomly "cuts" (splits) the data.</p>
+                    <p>It then counts the average number of splits it takes to make each data point "isolated" (all by itself).</p>
+                    <ul>
+                        <li><strong>Normal Points:</strong> Require *many* splits to be isolated.</li>
+                        <li><strong>Anomalies:</strong> Require *very few* splits to be isolated.</li>
+                    </ul>
+                </div>
+                
+                <pre><code class="language-python">from sklearn.ensemble import IsolationForest
+
+# Assuming X has our data (e.g., df[['value']])
+# 'contamination' is your *guess* of what percent of the data is anomalous
+# (e.g., 0.1 = 10%, 0.05 = 5%)
+model = IsolationForest(contamination=0.05, random_state=42)
+model.fit(X)
+
+# predict() returns:
+#   1   (for normal points)
+# -1   (for anomalies)
+preds = model.predict(X)
+
+anomalies = X[preds == -1]
+print(anomalies)
+</code></pre>
+                <p><strong>Pros:</strong> Extremely fast and effective, even on very large, high-dimensional datasets (many columns). Doesn't need data to be scaled.</p>
+                <p><strong>Cons:</strong> You need to provide the `contamination` parameter (your "guess"), which you might not always know in advance.</p>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 5: Local Outlier Factor (LOF) (ML-Based)</h2>
+                <p>This method is all about **context**. It asks, "Is this point an outlier *compared to its local neighbors*?"</p>
+                
+                <p><strong>Analogy: City vs. Village</strong></p>
+                <p>Imagine you build a house that is 1 km away from any other building.</p>
+                <ul>
+                    <li><strong>Case 1 (City):</strong> You build this house in a dense city like Hyderabad, where all other houses are packed tightly together. You are a **local anomaly**. Your density is much lower than your neighbors.</li>
+                    <li><strong>Case 2 (Village):</strong> You build this house in a rural village, where all houses are 1 km apart. You are **normal**. Your density matches your neighbors.</li>
+                </ul>
+                
+                <div class="definition-box">
+                    <p><strong>The LOF Logic:</strong></p>
+                    <p>LOF calculates a "local density score" for each data point. It then compares this score to the scores of its closest neighbors (e.g., its 20 nearest neighbors, set by `n_neighbors`).</p>
+                    <p>If a point's density is **significantly lower than its neighbors' densities** (like the city example), it is flagged as an anomaly.</p>
+                </div>
+
+                <pre><code class="language-python">from sklearn.neighbors import LocalOutlierFactor
+
+# 'n_neighbors' tells it how many neighbors to check for density
+lof = LocalOutlierFactor(n_neighbors=20, contamination=0.05)
+
+# fit_predict() returns 1 (normal) or -1 (anomaly)
+preds = lof.fit_predict(X)
+
+anomalies = X[preds == -1]
+print(anomalies)
+</code></pre>
+                <p><strong>Pros:</strong> Excellent at finding anomalies in datasets that have different "clusters" of varying densities (where a global method like Z-Score would fail).</p>
+                <p><strong>Cons:</strong> Can be computationally slow on very large datasets because it has to calculate distances between points.</p>
+            </div>
+
+        </div>
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Upload a CSV with numeric columns to test anomaly detection.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+
+<style>
+    #theory-content h2 {
+        font-size: 1.75rem; /* 2xl */
+        font-weight: 600; /* semibold */
+        color: #1f2937; /* gray-800 */
+        margin-bottom: 1rem; /* mb-4 */
+        padding-bottom: 0.5rem; /* pb-2 */
+        border-bottom: 2px solid #e5e7eb; /* border-gray-200 */
+    }
+
+    #theory-content h3 {
+        font-size: 1.25rem; /* xl */
+        font-weight: 600; /* semibold */
+        color: #1f2937; /* gray-800 */
+        margin-top: 1.5rem; /* mt-6 */
+        margin-bottom: 0.75rem; /* mb-3 */
+    }
+
+    #theory-content p {
+        font-size: 1rem; /* base */
+        color: #374151; /* gray-700 */
+        line-height: 1.7; /* relaxed */
+        margin-bottom: 1.25rem; /* mb-5 */
+    }
+
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem; /* ml-6 */
+        margin-bottom: 1.25rem; /* mb-5 */
+        color: #374151; /* gray-700 */
+        list-style-position: outside;
+    }
+    
+    #theory-content li {
+        padding-left: 0.5rem; /* pl-2 */
+        margin-bottom: 0.5rem; /* mb-2 */
+    }
+    
+    #theory-content ul li {
+        list-style-type: disc;
+    }
+    #theory-content ol li {
+        list-style-type: decimal;
+    }
+
+    #theory-content .definition-box {
+        background-color: #f9fafb; /* gray-50 */
+        border-left: 5px solid #6366f1; /* indigo-500 */
+        padding: 1.5rem; /* p-6 */
+        border-radius: 8px; /* rounded-lg */
+        margin: 1.5rem 0; /* my-6 */
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    
+    #theory-content .definition-box p {
+        color: #111827; /* gray-900 */
+        margin-bottom: 0.75rem; /* mb-3 */
+    }
+    
+    /* Remove margin from the last item in a definition box */
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb; /* border-gray-200 */
+        margin-top: 2.5rem; /* my-10 */
+        margin-bottom: 2.5rem; /* my-10 */
+    }
+    
+    /* Style for Prism code blocks */
+    #theory-content pre[class*="language-"] {
+        border-radius: 8px; /* rounded-lg */
+        margin: 1.5rem 0; /* my-6 */
+        padding: 1.25rem; /* p-5 */
+        overflow-x: auto;
+    }
+</style>
+{{ super() }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <script>
+        let editorSetup, editorMain;
+        let currentQuestion = 1;
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false;
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+        let currentUserId = null;
+
+        const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from scipy import stats
+from sklearn.ensemble import IsolationForest
+from sklearn.neighbors import LocalOutlierFactor
+
+# Sample data with anomalies
+np.random.seed(42)
+normal = np.random.normal(50, 10, 190)
+anomalies = np.array([5, 8, 95, 98, 120])
+data = np.concatenate([normal, anomalies])
+df = pd.DataFrame({'value': data})
+df = df.sample(frac=1, random_state=42).reset_index(drop=True)
+
+# 2D Data for later questions
+np.random.seed(42)
+X_normal = 0.3 * np.random.randn(198, 2)
+X_outliers = np.random.uniform(low=-4, high=4, size=(2, 2))
+X_outliers[0] = [10, 0.49] # Custom outlier 1
+X_outliers[1] = [-0.14, -10] # Custom outlier 2
+df2 = pd.DataFrame(np.r_[X_normal, X_outliers], columns=['x', 'y'])
+df2 = df2.sample(frac=1, random_state=42).reset_index(drop=True)
+`;
+
+        const TOPIC_ID = 'ml_anomaly_detection';
+        const practiceQuestions = [
+            // ----- Z-Score Method -----
+            { 
+                title: "Q1: Compute Z-Scores", 
+                description: "Compute the absolute Z-scores for the 'value' column.", 
+                starterCode: "# Hint: Use np.abs() and stats.zscore() on df['value'].\n# Show the .head() of the result.", 
+                expectedOutput: "0 0.349\n1 0.743\n2 0.156\n3 1.236\n4 0.156" 
+            },
+            { 
+                title: "Q2: Find Z-Score Anomalies", 
+                description: "Find and display the rows from 'df' where the absolute Z-score is greater than 3.", 
+                starterCode: "# 1. Calculate the z_scores (like in Q1).\n# 2. Create a boolean filter for z_scores > 3.\n# 3. Apply that filter to the original 'df'.", 
+                expectedOutput: "value\n11 120.0\n16 95.0\n21 98.0" 
+            },
+            { 
+                title: "Q3: Count Z-Score Outliers", 
+                description: "Count how many total points have an absolute Z-score greater than 3.", 
+                starterCode: "# 1. Calculate the z_scores.\n# 2. Create the boolean filter (z_scores > 3).\n# 3. Use .sum() on the boolean filter to count the True values.", 
+                expectedOutput: "3" 
+            },
+
+            // ----- IQR Method -----
+            { 
+                title: "Q4: Compute IQR", 
+                description: "Compute the Interquartile Range (IQR) for the 'value' column.", 
+                starterCode: "# 1. Find Q1 (quantile 0.25).\n# 2. Find Q3 (quantile 0.75).\n# 3. Calculate IQR = Q3 - Q1.", 
+                expectedOutput: "16.33" 
+            },
+            { 
+                title: "Q5: IQR Bounds", 
+                description: "Compute the lower and upper bounds using the 1.5*IQR rule.", 
+                starterCode: "# 1. Calculate Q1, Q3, and IQR (like in Q4).\n# 2. Calculate lower_bound = Q1 - (1.5 * IQR)\n# 3. Calculate upper_bound = Q3 + (1.5 * IQR)\n# 4. Print(f'Lower: {lower_bound:.2f}, Upper: {upper_bound:.2f}')", 
+                expectedOutput: "Lower: 21.05, Upper: 77.95" 
+            },
+            { 
+                title: "Q6: IQR Anomalies", 
+                description: "Find and display all rows from 'df' that fall outside the IQR bounds.", 
+                starterCode: "# 1. Calculate the lower and upper bounds (like in Q5).\n# 2. Create a boolean filter for values < lower_bound OR > upper_bound.\n# 3. Apply this filter to 'df'.", 
+                expectedOutput: "value\n11 120.0\n16 95.0\n21 98.0\n30 5.0\n101 8.0" 
+            },
+
+            // ----- Visualization -----
+            { 
+                title: "Q7: Boxplot", 
+                description: "Create a boxplot using seaborn to visualize the outliers in the 'value' column.", 
+                starterCode: "# Hint: Use sns.boxplot() with y=df['value'].\n# Don't forget plt.show() to display the plot.", 
+                type: "plot" 
+            },
+            { 
+                title: "Q8: Histogram with Anomaly Highlight", 
+                description: "Plot a histogram of all data. On the same plot, highlight the IQR anomalies in red.", 
+                starterCode: "# 1. Find the IQR anomalies (like in Q6) and store them in a new 'anomalies' DataFrame.\n# 2. Plot plt.hist() for df['value'] (use alpha=0.7).\n# 3. Plot plt.hist() for anomalies['value'] (use color='red').\n# 4. Call plt.show().", 
+                type: "plot" 
+            },
+
+            // ----- Isolation Forest -----
+            { 
+                title: "Q9: Train Isolation Forest", 
+                description: "Train an IsolationForest model. Use contamination=0.025 (since 5/200 = 0.025) and random_state=42.", 
+                starterCode: "# 1. Get the data: X = df[['value']]\n# 2. Create the model: model = IsolationForest(contamination=0.025, random_state=42)\n# 3. Fit the model: model.fit(X)\n# 4. Print 'Model trained.' to match the output.", 
+                expectedOutput: "Model trained." 
+            },
+            { 
+                title: "Q10: Predict with Isolation Forest", 
+                description: "Use the trained model (from Q9) to predict anomalies and display the anomalous rows.", 
+                starterCode: "# 1. Get the data: X = df[['value']]\n# 2. Create and fit the model (same as Q9).\n# 3. Get predictions: preds = model.predict(X)\n# 4. Filter 'df' where preds == -1.", 
+                expectedOutput: "value\n11 120.0\n16 95.0\n21 98.0\n30 5.0\n101 8.0" 
+            },
+
+            // ----- Local Outlier Factor -----
+            { 
+                title: "Q11: Train LOF", 
+                description: "Train a LocalOutlierFactor model. Use n_neighbors=20 and contamination=0.025.", 
+                starterCode: "# 1. Get the data: X = df[['value']]\n# 2. Create the model: lof = LocalOutlierFactor(n_neighbors=20, contamination=0.025)\n# 3. Get predictions: preds = lof.fit_predict(X)\n# 4. Print 'LOF trained.' to match output.", 
+                expectedOutput: "LOF trained." 
+            },
+            { 
+                title: "Q12: LOF Anomalies", 
+                description: "Find and display the anomalies identified by the LOF model.", 
+                starterCode: "# 1. Get the data: X = df[['value']]\n# 2. Create the model and get predictions (same as Q11).\n# 3. Filter 'df' where preds == -1.", 
+                expectedOutput: "value\n11 120.0\n16 95.0\n21 98.0\n30 5.0\n101 8.0" 
+            },
+
+            // ----- Advanced -----
+            { 
+                title: "Q13: Z-Score on Multiple Columns", 
+                description: "A new DataFrame 'df2' is loaded. Find anomalies using Z-score on *both* columns.", 
+                starterCode: "# A new df2 is in the setup code, you don't need to create it.\n# 1. Calculate z_x = np.abs(stats.zscore(df2['x']))\n# 2. Calculate z_y = np.abs(stats.zscore(df2['y']))\n# 3. Filter df2 where (z_x > 3) OR (z_y > 3).", 
+                expectedOutput: "x y\n0 10.0 0.49\n1 -0.14 -10.0" 
+            },
+            { 
+                title: "Q14: IQR on 2D Data", 
+                description: "Use the IQR method on both 'x' and 'y' columns of df2.", 
+                starterCode: "# 1. Calculate IQR bounds (lower_x, upper_x) for 'x'.\n# 2. Calculate IQR bounds (lower_y, upper_y) for 'y'.\n# 3. Filter df2 for outliers in 'x' OR outliers in 'y'.", 
+                expectedOutput: "x y\n0 10.0 0.49\n1 -0.14 -10.0" 
+            },
+            { 
+                title: "Q15: Isolation Forest on 2D", 
+                description: "Apply Isolation Forest on the 2D data (df2). Use contamination=0.01 (2/200) and random_state=42.", 
+                starterCode: "# 1. Create the model: model2d = IsolationForest(contamination=0.01, random_state=42)\n# 2. Get predictions: preds2d = model2d.fit_predict(df2)\n# 3. Filter df2 where preds2d == -1.", 
+                expectedOutput: "x y\n0 10.0 0.49\n1 -0.14 -10.0" 
+            },
+            { 
+                title: "Q16: Visualize 2D Anomalies", 
+                description: "Create a scatter plot of df2 and color the anomalies (from Q15) in red.", 
+                starterCode: "# 1. Get the predictions (preds2d) like in Q15.\n# 2. Create 'anoms' and 'normal' DataFrames by filtering df2.\n# 3. Plot plt.scatter() for 'normal'.\n# 4. Plot plt.scatter() for 'anoms' (use color='red').\n# 5. Call plt.show().", 
+                type: "plot" 
+            },
+            { 
+                title: "Q17: Anomaly Score (Isolation Forest)", 
+                description: "Get the raw anomaly scores for the original 'df' using `model.decision_function(X)`. Lower scores are more anomalous.", 
+                starterCode: "# 1. Get X = df[['value']]\n# 2. Create and fit the IF model (contamination=0.025, random_state=42).\n# 3. Get scores: scores = model.decision_function(X)\n# 4. Add scores as a new column to 'df'.\n# 5. Show the .head() of the DataFrame.", 
+                expectedOutput: "value score\n0 46.5 0.10\n1 38.2 0.08\n2 51.5 0.12\n3 33.4 0.06\n4 51.5 0.12" 
+            },
+            { 
+                title: "Q18: Threshold Tuning", 
+                description: "Using the scores from Q17, find all anomalies with a score *less than* -0.1.", 
+                starterCode: "# 1. Get the 'scores' (like in Q17).\n# 2. Add them as a column to 'df'.\n# 3. Set a threshold = -0.1\n# 4. Filter 'df' where df['score'] < threshold.", 
+                expectedOutput: "value score\n11 120.0 -0.18\n16 95.0 -0.12\n21 98.0 -0.14" 
+            },
+            { 
+                title: "Q19: Real Dataset (Upload)", 
+                description: "This is a free-practice question. Upload your own CSV with numeric data. Then, modify and run this code to find Z-score anomalies in a column of your choice.", 
+                starterCode: "# 1. Upload a CSV file using the 'Upload' button above.\n# 2. Change 'your_column_name' to a numeric column from your file.\n# 3. Run this code.\n\ntry:\n    # Make sure 'df' is loaded from your CSV\n    z = np.abs(stats.zscore(df['your_column_name']))\n    print(df[z > 3])\nexcept Exception as e:\n    print(f\"Error: {e}. \\nDid you upload a CSV and change 'your_column_name'?\")", 
+                expectedOutput: "Upload CSV and modify column name." 
+            },
+            { 
+                title: "Q20: Final Challenge", 
+                description: "Combine methods. Find the points from 'df' that are flagged as anomalies by *both* the IQR method AND the Isolation Forest model.", 
+                starterCode: "# 1. Get all IQR anomalies (like in Q6).\n# 2. Get all Isolation Forest anomalies (like in Q10).\n# 3. Hint: Use pd.merge() to find the common rows. Set how='inner'.", 
+                expectedOutput: "value\n0 120.0\n1 95.0\n2 98.0\n3 5.0\n4 8.0" 
+            }
+        ];
+        // --- All the JS functions (loadUserProgress, runCode, etc.) ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    initializePage();
+                }
+            });
+
+            const fileInput = document.getElementById('csv-upload');
+            fileInput?.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const csv = ev.target.result;
+                        // KOTTA: Add all imports to the setup code
+                        const newCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from scipy import stats
+from sklearn.ensemble import IsolationForest
+from sklearn.neighbors import LocalOutlierFactor
+
+# --- User Uploaded CSV ---
+csv_data = """${csv}"""
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    print("CSV loaded successfully. 'df' is ready.")
+    print(df.head())
+except Exception as e:
+    print(f"Error loading CSV: {e}")
+`;
+                        editorSetup?.setValue(newCode);
+                        showToast("CSV loaded into Data Loader!", "success");
+                    };
+                    reader.readAsText(file);
+                } else if (file) {
+                    showToast("Please upload a .csv file.", "error");
+                }
+            });
+        });
+
+        function loadUserProgress(uid) {
+            db.collection('users').doc(uid).get().then(doc => {
+                if (doc.exists) {
+                    const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentUserProgress = prog;
+                    currentQuestion = prog.currentQuestion || 1;
+                    isTopicCompleted = prog.completed || false;
+                   // Ensure total questions is up-to-date
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+                }
+                initializePage();
+            }).catch(() => initializePage());
+        }
+
+        function initializePage() {
+            showTab('theory');
+            Prism.highlightAll();
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            document.getElementById(`${tab}-tab`).classList.add('active');
+            document.getElementById(`${tab}-content`).style.display = 'block';
+
+            if (tab === 'practice' && !practiceTabInitialized) {
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                    extraKeys: { "Ctrl-Enter": () => runCode() }
+                });
+                editorSetup.setValue(defaultSetupCode);
+                
+                // *** FIX 1: Set flag to true BEFORE updating question ***
+                practiceTabInitialized = true;
+                updateQuestion(); // Now this will work
+                // *** END FIX 1 ***
+
+            } else if (tab === 'practice') {
+                setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+            }
+            
+            // Re-highlight theory content if theory tab is clicked
+            if (tab === 'theory') {
+                Prism.highlightAll();
+            }
+        }
+
+        function updateQuestion() {
+            if (!practiceTabInitialized) return; // Don't run if editor isn't ready
+            const q = practiceQuestions[currentQuestion - 1];
+            if (!q) {
+                console.error("Question not found for index:", currentQuestion - 1);
+                return;
+            }
+            
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            document.getElementById('question-title').innerHTML = q.title;
+            let desc = q.description;
+            
+            if (q.expectedOutput && q.expectedOutput === "Upload CSV and modify column name.") {
+                desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+            } else if (q.expectedOutput) {
+                desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+            } else if (q.type === 'plot') {
+                desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+            }
+            
+            document.getElementById('question-description').innerHTML = desc;
+            editorMain?.setValue(q.starterCode);
+
+            const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+            document.getElementById('next-button').disabled = !solved;
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+            if (currentQuestion === practiceQuestions.length) {
+                document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+                document.getElementById('next-button').disabled = !isTopicCompleted; // Only enable if topic is complete
+            } else {
+                document.getElementById('next-button').textContent = "Next Question";
+            }
+
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll(); // Re-run prism for expected output
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (isTopicCompleted) {
+                window.location.href = "/dashboard";
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+            
+            const userRef = db.collection('users').doc(currentUserId);
+
+            try {
+                let progressUpdate = {};
+                // progress.ml_anomaly_detection = { ... }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                    let diff = newCompletedQuestions - oldProgress;
+                    progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                    console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                // .set({ merge: true }) బదులుగా .update() వాడండి
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                // Doc lekapothe, create cheddam (THE FIX)
+                if (error.code === 'not-found' && currentUserId) {
+                    
+                    let newCompletedQs = (newProgressData.currentQuestion > practiceQuestions.length) ? practiceQuestions.length : (newProgressData.currentQuestion - 1);
+                    if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: newCompletedQs
+                    });
+                    console.log("User doc created and progress saved.");
+                } else {
+                    console.error("Error saving progress: ", error);
+                }
+            }
+        }
+
+        async function runCode() {
+            if (!editorSetup || !editorMain) return;
+            const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+            const output = document.getElementById('code-output');
+            const status = document.getElementById('execution-status');
+            const btn = document.getElementById('run-button');
+            const nextBtn = document.getElementById('next-button');
+            
+            btn.disabled = true;
+            status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+            output.innerHTML = '';
+
+            try {
+                const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+                if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+                const data = await res.json();
+                const q = practiceQuestions[currentQuestion - 1];
+
+                let isCorrect = false;
+                
+                // Helper function to clean and compare strings
+                const cleanStr = (s) => {
+                    if (typeof s !== 'string') return '';
+                    // Remove .0 from floats, trim, and collapse whitespace
+                    return s.trim().replace(/\.0/g, '').replace(/\s+/g, ' ');
+                }
+
+                // *** FIX 3: Added cleanStr to received ***
+                const expected = cleanStr(q.expectedOutput || '');
+                const received = cleanStr(data.stdout || '');
+
+                if (data.stderr) {
+                    status.innerHTML = `<div class="execution-status error">Error</div>`;
+                    showToast("Error in code. Check console.", "error");
+                } else if (q.type === 'plot') {
+                    if (data.images && data.images.length > 0) {
+                        isCorrect = true;
+                        status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                        showToast("Correct! Plot shown.", "success");
+                    } else {
+                        status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                        showToast("Did you call plt.show()?", "warning");
+                    }
+                } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                    isCorrect = true; // Auto-pass for this question
+                    status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+                    showToast("Code ran successfully.", "success");
+                } else {
+                    // Use 'includes' to be more flexible. 
+                    if (expected && received.includes(expected)) {
+                        isCorrect = true;
+                        status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                        showToast("Correct!", "success");
+                    } else {
+                        status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                        showToast("Output doesn't match. Try again.", "warning");
+                    }
+                }
+
+                if (isCorrect) {
+                    nextBtn.disabled = false;
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete
+                        nextBtn.textContent = "Finish & Go to Dashboard";
+                        nextBtn.disabled = false;
+                    } else {
+                        // Save progress to next Q, only if it's a new question
+                        if (currentQuestion >= currentUserProgress.currentQuestion) {
+                            await saveProgress(currentQuestion + 1, false);
+                        }
+                    }
+                }
+
+                // Display output
+                if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                if (data.stderr) output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                if (data.images?.length) {
+                    output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                    data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+                }
+                if (!data.stdout && !data.stderr && !data.images?.length) {
+                    output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+
+            } catch (e) {
+                status.innerHTML = `<div class="execution-status error">Failed</div>`;
+                output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+                showToast("Failed to run code. Check connection.", "error");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function escapeHtml(t) {
+            if (typeof t !== 'string') return t;
+            // Allow <table> and its components
+            if (t.includes('<table')) {
+                return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+            }
+            return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+{% endblock %}

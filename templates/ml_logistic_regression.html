@@ -1,0 +1,770 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Logistic Regression{% endblock %}
+
+{% block styles %}
+{{ super() }}
+
+<link href="https.cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-dracula.min.css" rel="stylesheet">
+
+<style>
+    /* Theory Content Styling */
+    #theory-content h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+    #theory-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content p {
+        font-size: 1rem;
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #374151;
+        list-style-position: outside;
+    }
+    #theory-content li {
+        padding-left: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    #theory-content ul li { list-style-type: disc; }
+    #theory-content ol li { list-style-type: decimal; }
+    #theory-content .definition-box {
+        background-color: #f9fafb;
+        border-left: 5px solid #6366f1;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    #theory-content .definition-box p {
+        color: #111827;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb;
+        margin: 2.5rem 0;
+    }
+    #theory-content pre[class*="language-"] {
+        background: #282a36 !important;
+        color: #f8f8f2;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        overflow-x: auto;
+        font-size: 0.95rem;
+    }
+    #theory-content code {
+        font-family: 'Fira Code', 'Courier New', monospace;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Logistic Regression</h1>
+            <p>Learn to predict probabilities and classes, and evaluate your model with the Confusion Matrix.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Machine Learning
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Fundamental
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    60 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What is Logistic Regression?</h2>
+                <p>Despite its name, **Logistic Regression** is a **supervised learning** algorithm used for **classification**, not regression. It's one of the most fundamental and widely-used classification models.</p>
+               
+                <center><img src="{{ url_for('static', filename='lr1.webp') }}" width="50%" height="30%"></center>
+                    <br>
+                <p>It's used to answer "yes/no" questions, such as "Will this customer churn?" (Yes/No) or "Is this email spam?" (Spam/Not Spam).</p>
+                
+                <div class="definition-box">
+                    <p><strong>The Core Idea: Predicting Probability</strong></p>
+                    <p>The "trick" of logistic regression is that it doesn't just output a "Yes" or "No." It outputs the **probability** (a value between 0.0 and 1.0) that the answer is "Yes."</p>
+                    <p>For example, it won't just say "Spam." It will say: "I am 85% (0.85) sure this is Spam."</p>
+                    <p>It does this by taking the output of a standard *Linear* Regression ($Y = \beta_0 + \beta_1X_1 + ...$) and feeding that output into a special function called the **Sigmoid function**.</p>
+                </div>
+            </div>
+
+            <hr>
+
+           <div class="content-section" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; line-height:1.6; margin:20px 0;">
+
+  <h2 style="color:#ff7b00;">Topic 2: The Sigmoid Function</h2>
+
+  <p>The Sigmoid (or "Logistic") function is the heart of this algorithm. It's a simple mathematical function that squashes any number (from negative infinity to positive infinity) into a value between 0 and 1.</p>
+
+  <p>This is perfect for probabilities!</p>
+
+  <p>Here is the process:</p>
+
+  <ol>
+    <li>The model calculates a "score" (<strong>z</strong>) using a linear regression formula: 
+      <span style="display:inline-block; background:#f7f7fb; border:1px solid #ddd; border-radius:6px; padding:6px 10px; margin:4px 0;">
+        z = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub>
+      </span>
+    </li>
+
+    <li>If <strong>z</strong> is a large positive number, the model is very confident of a "Yes."</li>
+    <li>If <strong>z</strong> is a large negative number, the model is very confident of a "No."</li>
+
+    <li>This score <strong>z</strong> is passed into the sigmoid function: 
+      <span style="display:inline-block; background:#f7f7fb; border:1px solid #ddd; border-radius:6px; padding:6px 10px; margin:4px 0;">
+        P(Y = 1) = 1 / (1 + e<sup>−z</sup>)
+      </span>
+    </li>
+
+    <li>The output <strong>P(Y = 1)</strong> is the probability of the class being "1" (e.g., "Spam").</li>
+  </ol>
+</div>
+
+            
+            <hr>
+
+           <div class="content-section" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; line-height:1.6; margin:20px 0;">
+
+  <h2 style="color:#ff7b00;">Topic 3: The Decision Boundary (Threshold)</h2>
+
+  <p>The model gives you a probability, like <strong>0.85</strong>. But how do you make the final "Spam" or "Not Spam" decision?</p>
+
+  <p>You use a <strong>Decision Boundary</strong> (or <strong>Threshold</strong>). By default, this threshold is <strong>0.5</strong>.</p>
+
+  <div class="definition-box" style="background:#f7f7fb; border-left:4px solid #ff7b00; 
+                                    padding:14px 18px; border-radius:6px; margin:12px 0;">
+    <p><strong>Default Decision Rule (Threshold = 0.5):</strong></p>
+    <ul style="margin-top:8px;">
+      <li>If <code>model.predict_proba()</code> outputs a probability ≥ 0.5, predict <strong>Class 1</strong> ("Yes").</li>
+      <li>If <code>model.predict_proba()</code> outputs a probability &lt; 0.5, predict <strong>Class 0</strong> ("No").</li>
+    </ul>
+  </div>
+
+  <p>This threshold is a <em>hyperparameter</em> you can tune. 
+  For example, in a medical test for a dangerous disease, you might <em>lower</em> the threshold to <strong>0.3</strong>. 
+  This would mean you classify more people as "at risk" (getting more False Positives), but you are less likely to miss an actual case (fewer False Negatives).</p>
+
+</div>
+
+
+            <hr>
+
+          <div class="content-section">
+    <h2>Topic 4: Evaluating a Classification Model</h2>
+    <p>We can't use R² or RMSE for classification. Instead, we use a different set of metrics derived from the <strong>Confusion Matrix</strong>.</p>
+    
+    <h3>The Confusion Matrix</h3>
+    <p>This is a table that shows your model's performance by comparing its predictions to the actual labels.</p>
+    
+    <div class="definition-box">
+        <ul>
+            <li><strong>True Positive (TP):</strong> Actual: Yes, Predicted: Yes. (Correct!)</li>
+            <li><strong>True Negative (TN):</strong> Actual: No, Predicted: No. (Correct!)</li>
+            <li><strong>False Positive (FP):</strong> Actual: No, Predicted: Yes. (Wrong - Type I Error)</li>
+            <li><strong>False Negative (FN):</strong> Actual: Yes, Predicted: No. (Wrong - Type II Error)</li>
+        </ul>
+    </div>
+
+    <h3>Key Metrics from the Matrix:</h3>
+    <ul>
+        <li><strong>Accuracy:</strong> (TP + TN) / Total — The percentage of all predictions that were correct. Simple, but misleading if your classes are imbalanced (e.g., 99% "No", 1% "Yes").</li>
+        <li><strong>Precision:</strong> TP / (TP + FP) — Of all the times the model predicted "Yes," what percentage was correct? (A metric of "trustworthiness.")</li>
+        <li><strong>Recall:</strong> TP / (TP + FN) — Of all the actual "Yes" cases, what percentage did the model find? (A metric of "completeness.")</li>
+    </ul>
+
+    <p><code>sklearn.metrics.classification_report</code> gives you all of these metrics at once!</p>
+</div>
+
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Upload your own classification dataset to practice.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`, `X_train`, `X_test`, `y_train`, `y_test`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https.cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>
+    let editorSetup, editorMain;
+    let currentQuestion = 1;
+    let practiceTabInitialized = false;
+    let isTopicCompleted = false;
+    let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+    let currentUserId = null;
+
+    const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Import
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# --- Load the Iris Dataset ---
+iris = load_iris()
+df = pd.DataFrame(data=iris.data, columns=iris.feature_names)
+df['target'] = iris.target
+df['species'] = df['target'].map({0: 'setosa', 1: 'versicolor', 2: 'virginica'})
+
+# --- Create Scaled Data ---
+X = df[iris.feature_names].values
+y = df['target'].values
+
+# Logistic Regression is a linear model and benefits from scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# --- Create Training and Test Sets ---
+# We use the SCALED data for training
+X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.3, random_state=42)
+`;
+
+    const TOPIC_ID = 'ml_logistic_regression';
+   const practiceQuestions = [
+  {
+    title: "Q1: Inspect the Full Dataset",
+    description: "The full dataset is loaded as `df`. Display the first 5 rows.",
+    starterCode: "Use df.head() to view the first few rows.",
+    expectedOutput: "sepal length (cm) sepal width (cm) petal length (cm) petal width (cm) target species"
+  },
+  {
+    title: "Q2: Check Class Distribution",
+    description: "Use `df['species'].value_counts()` to see our 3 classes. This is a balanced dataset.",
+    starterCode: "Call df['species'].value_counts() to check class balance.",
+    expectedOutput: "setosa 50\nversicolor 50\nvirginica 50"
+  },
+  {
+    title: "Q3: Check Training Data Shape",
+    description: "Print the `.shape` of `X_train` and `y_train`.",
+    starterCode: "Use X_train.shape and y_train.shape to verify training sizes.",
+    expectedOutput: "X_train shape: (105, 4)\ny_train shape: (105,)"
+  },
+  {
+    title: "Q4: Inspect Scaled Features",
+    description: "The *scaled* training features are loaded as `X_train`. Display the first 2 rows.",
+    starterCode: "Use print(X_train[:2]) and round to 2 decimals.",
+    expectedOutput: "[[-0.55 -0.8  0.08 -0.13]\n [ 0.76 -0.33  1.04  0.13]]"
+  },
+  {
+    title: "Q5: Instantiate Logistic Regression",
+    description: "Create an instance of the `LogisticRegression` model. Use `random_state=42`.",
+    starterCode: "Use LogisticRegression(random_state=42).",
+    expectedOutput: "Model instantiated."
+  },
+  {
+    title: "Q6: Fit the Model",
+    description: "Fit the `model` on the training data (`X_train`, `y_train`).",
+    starterCode: "Call model.fit(X_train, y_train).",
+    expectedOutput: "Model fitted."
+  },
+  {
+    title: "Q7: Make Predictions (Classes)",
+    description: "Use the fitted `model` to `.predict()` classes for `X_test`. Store the result in `y_pred`.",
+    starterCode: "Use model.predict(X_test) after fitting the model.",
+    expectedOutput: "Predictions made."
+  },
+  {
+    title: "Q8: Inspect Predictions",
+    description: "Print the first 5 predictions from `y_pred`.",
+    starterCode: "Use print(y_pred[:5]) to view first few predicted classes.",
+    expectedOutput: "[1 0 2 1 1]"
+  },
+  {
+    title: "Q9: Calculate Accuracy",
+    description: "Use `accuracy_score()` to compare `y_test` and `y_pred`.",
+    starterCode: "Call accuracy_score(y_test, y_pred).",
+    expectedOutput: "Accuracy: 1.0000"
+  },
+  {
+    title: "Q10: View Confusion Matrix",
+    description: "Use `confusion_matrix()` to compare `y_test` and `y_pred`. (On Iris, this model is perfect).",
+    starterCode: "Use confusion_matrix(y_test, y_pred).",
+    expectedOutput: "[[19 0 0]\n [ 0 13 0]\n [ 0 0 13]]"
+  },
+  {
+    title: "Q11: View Classification Report",
+    description: "Use `classification_report()` to see precision, recall, and f1-score. Use `target_names=iris.target_names`.",
+    starterCode: "Use classification_report(y_test, y_pred, target_names=iris.target_names).",
+    expectedOutput: "precision recall f1-score support\n\n setosa 1.00 1.00 1.00 19\n versicolor 1.00 1.00 1.00 13\n virginica 1.00 1.00 1.00 13\n\n accuracy 1.00 45"
+  },
+  {
+    title: "Q12: Get Probabilities",
+    description: "Use `model.predict_proba()` on `X_test` to get probabilities for each class. Print the first 5.",
+    starterCode: "Call model.predict_proba(X_test) and round the result.",
+    expectedOutput: "[[0.002 0.812 0.186]\n [0.899 0.101 0.   ]\n [0.    0.005 0.995]\n [0.002 0.733 0.265]\n [0.    0.669 0.331]]"
+  },
+  {
+    title: "Q13: Plot Confusion Matrix",
+    description: "Let's make the confusion matrix from Q10 look better. Use `sns.heatmap(cm, annot=True)`.",
+    starterCode: "Use seaborn heatmap to visualize confusion matrix.",
+    type: "plot"
+  },
+  {
+    title: "Q14: Get the Intercept",
+    description: "Get the model's intercept (`model.intercept_`). For multiclass, it gives one intercept per class.",
+    starterCode: "Access model.intercept_ and round the values.",
+    expectedOutput: "[ 1.7042 -0.2223 -1.4819]"
+  },
+  {
+    title: "Q15: Get the Coefficients",
+    description: "Get the model's coefficients (`model.coef_`). For multiclass, it gives one set of coefficients per class.",
+    starterCode: "Use model.coef_ to view weight values for each feature.",
+    expectedOutput: "[[-1.0772  0.9405 -1.723  -1.6373]\n [ 0.3644 -0.3236  0.1345 -0.063 ]\n [ 0.7128 -0.6169  1.5885  1.7003]]"
+  },
+  {
+    title: "Q16: Predict on New Data (Raw)",
+    description: "Let's create a new flower: `[[5.1, 3.5, 1.4, 0.2]]` (a Setosa). Store it in `new_flower_raw`.",
+    starterCode: "Store the given list as a 2D array in a variable.",
+    expectedOutput: "Raw data created."
+  },
+  {
+    title: "Q17: Scale the New Data",
+    description: "You cannot predict on raw data! Transform it with the *same* scaler used for training.",
+    starterCode: "Use scaler.transform(new_flower_raw) to scale.",
+    expectedOutput: "[[-0.9   1.02 -1.34 -1.32]]"
+  },
+  {
+    title: "Q18: Predict Class on Scaled Data",
+    description: "Use the `model` to `.predict()` the class of the `new_flower_scaled` data.",
+    starterCode: "Call model.predict(new_flower_scaled).",
+    expectedOutput: "Predicted Class: 0"
+  },
+  {
+    title: "Q19: Predict Probability on Scaled Data",
+    description: "Use `.predict_proba()` on `new_flower_scaled` to see class probabilities.",
+    starterCode: "Use model.predict_proba(new_flower_scaled) to view probabilities.",
+    expectedOutput: "[[0.899 0.101 0.   ]]"
+  },
+  {
+    title: "Q20: Free Practice (Upload)",
+    description: "Upload your own CSV. Then scale, split, train, and evaluate a LogisticRegression model.",
+    starterCode: "Follow full ML pipeline: upload → split → scale → train → evaluate.",
+    expectedOutput: "Upload CSV and modify column name."
+  }
+];
+
+
+    document.addEventListener('DOMContentLoaded', () => {
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) {
+                currentUserId = user.uid;
+                loadUserProgress(user.uid);
+            } else {
+                initializePage();
+            }
+        });
+
+        const fileInput = document.getElementById('csv-upload');
+        fileInput?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const csv = ev.target.result;
+                    const newCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# --- User Uploaded CSV ---
+csv_data = """${csv}"""
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    
+    # Clear other vars
+    X_train, X_test, y_train, y_test, scaler = None, None, None, None, StandardScaler()
+    iris = {'target_names': ['class_0', 'class_1', 'class_2']} # Mock iris object
+
+    print("CSV loaded successfully. 'df' is ready.")
+    print(df.head())
+except Exception as e:
+    print(f"Error loading CSV: {e}")
+`;
+                    editorSetup?.setValue(newCode);
+                    showToast("CSV loaded into Data Loader!", "success");
+                };
+                reader.readAsText(file);
+            } else if (file) {
+                showToast("Please upload a .csv file.", "error");
+            }
+        });
+    });
+
+    function loadUserProgress(uid) {
+        db.collection('users').doc(uid).get().then(doc => {
+            if (doc.exists) {
+                const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                currentUserProgress = prog;
+                currentQuestion = prog.currentQuestion || 1;
+                isTopicCompleted = prog.completed || false;
+                currentUserProgress.totalQuestions = practiceQuestions.length;
+            }
+            initializePage();
+        }).catch(() => initializePage());
+    }
+
+    function initializePage() {
+        showTab('theory');
+        Prism.highlightAll();
+    }
+
+    function showTab(tab) {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+        document.getElementById(`${tab}-tab`).classList.add('active');
+        document.getElementById(`${tab}-content`).style.display = 'block';
+
+        if (tab === 'practice' && !practiceTabInitialized) {
+            editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true
+            });
+            editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                extraKeys: { "Ctrl-Enter": () => runCode() }
+            });
+            editorSetup.setValue(defaultSetupCode);
+            practiceTabInitialized = true;
+            updateQuestion();
+        } else if (tab === 'practice') {
+            setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+        }
+        
+        if (tab === 'theory') {
+            Prism.highlightAll();
+        }
+    }
+
+    function updateQuestion() {
+        if (!practiceTabInitialized) return;
+        const q = practiceQuestions[currentQuestion - 1];
+        if (!q) {
+            console.error("Question not found for index:", currentQuestion - 1);
+            return;
+        }
+        
+        document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+        document.getElementById('question-title').innerHTML = q.title;
+        let desc = q.description;
+        
+        if (q.expectedOutput && q.expectedOutput === "Upload CSV and modify column name.") {
+             desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+        } else if (q.expectedOutput) {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+        } else if (q.type === 'plot') {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+        }
+        
+        document.getElementById('question-description').innerHTML = desc;
+        editorMain?.setValue(q.starterCode);
+
+        const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+        document.getElementById('next-button').disabled = !solved;
+        document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+        if (currentQuestion === practiceQuestions.length) {
+            document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+            document.getElementById('next-button').disabled = !isTopicCompleted;
+        } else {
+            document.getElementById('next-button').textContent = "Next Question";
+        }
+
+        document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+        document.getElementById('execution-status').innerHTML = '';
+        Prism.highlightAll();
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < practiceQuestions.length) {
+            currentQuestion++;
+            updateQuestion();
+        } else if (isTopicCompleted) {
+            window.location.href = "/dashboard";
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 1) {
+            currentQuestion--;
+            updateQuestion();
+        }
+    }
+
+    async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+        if (!currentUserId) {
+            console.log("User not logged in. Cannot save progress.");
+            return;
+        }
+        
+        const newProgressData = {
+            currentQuestion: questionNumToSave,
+            completed: isCompletingTopic,
+            totalQuestions: practiceQuestions.length
+        };
+        
+        currentUserProgress = newProgressData;
+        if (isCompletingTopic) isTopicCompleted = true;
+        
+        const userRef = db.collection('users').doc(currentUserId);
+
+        try {
+            let progressUpdate = {};
+            progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+            const doc = await userRef.get();
+            let oldProgress = 0;
+            let currentTotalScore = 0;
+
+            if (doc.exists) {
+                const userData = doc.data();
+                currentTotalScore = userData.totalQuestionsCompleted || 0;
+                
+                const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                if (topicProg && typeof topicProg === 'object') {
+                    oldProgress = topicProg.currentQuestion - 1 || 0;
+                } else if (topicProg === true) {
+                    oldProgress = practiceQuestions.length;
+                }
+            }
+            
+            let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+            if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+            if (newCompletedQuestions > oldProgress) {
+                 let diff = newCompletedQuestions - oldProgress;
+                 progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                 console.log(`Incrementing total score by: ${diff}`);
+            }
+
+            await userRef.update(progressUpdate);
+            console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+            if (isCompletingTopic) {
+                const nextBtn = document.getElementById('next-button');
+                nextBtn.textContent = "Finish & Go to Dashboard";
+                nextBtn.disabled = false;
+                nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+            }
+
+        } catch (error) {
+            if (error.code === 'not-found' && currentUserId) {
+                let newCompletedQs = (newProgressData.currentQuestion > practiceQuestions.length) ? practiceQuestions.length : (newProgressData.currentQuestion - 1);
+                if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                await userRef.set({
+                    name: firebase.auth().currentUser.displayName,
+                    email: firebase.auth().currentUser.email,
+                    photoURL: firebase.auth().currentUser.photoURL,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    progress: { [TOPIC_ID]: newProgressData },
+                    totalQuestionsCompleted: newCompletedQs
+                });
+                console.log("User doc created and progress saved.");
+            } else {
+                console.error("Error saving progress: ", error);
+            }
+        }
+    }
+
+    async function runCode() {
+        if (!editorSetup || !editorMain) return;
+        const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+        const output = document.getElementById('code-output');
+        const status = document.getElementById('execution-status');
+        const btn = document.getElementById('run-button');
+        const nextBtn = document.getElementById('next-button');
+        
+        btn.disabled = true;
+        status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+        output.innerHTML = '';
+
+        try {
+            const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+            if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+            const data = await res.json();
+            const q = practiceQuestions[currentQuestion - 1];
+
+            let isCorrect = false;
+            
+            const cleanStr = (s) => {
+                if (typeof s !== 'string') return '';
+                // Standardize floats to 4 decimals for comparison
+                s = s.replace(/(\.\d{4})\d+/g, '$1');
+                return s.trim().replace(/\.0/g, '').replace(/\s+/g, ' ').replace(/\[ /g, '[');
+            }
+
+            const expected = cleanStr(q.expectedOutput || '');
+            const received = cleanStr(data.stdout || '');
+
+            if (data.stderr) {
+                status.innerHTML = `<div class="execution-status error">Error</div>`;
+                showToast("Error in code. Check console.", "error");
+            } else if (q.type === 'plot') {
+                if (data.images && data.images.length > 0) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                    showToast("Correct! Plot shown.", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                    showToast("Did you call plt.show()?", "warning");
+                }
+            } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                isCorrect = true;
+                status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+                showToast("Code ran successfully.", "success");
+            } else {
+                if (expected && received.includes(expected)) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                    showToast("Correct!", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                    showToast("Output doesn't match. Try again.", "warning");
+                }
+            }
+
+            if (isCorrect) {
+                nextBtn.disabled = false;
+                if (currentQuestion === practiceQuestions.length) {
+                    await saveProgress(currentQuestion, true);
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    if (currentQuestion >= currentUserProgress.currentQuestion) {
+                        await saveProgress(currentQuestion + 1, false);
+                    }
+                }
+            }
+
+            if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+            if (data.stderr) output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+            if (data.images?.length) {
+                output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+            }
+            if (!data.stdout && !data.stderr && !data.images?.length) {
+                output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+            }
+
+        } catch (e) {
+            status.innerHTML = `<div class="execution-status error">Failed</div>`;
+            output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+            showToast("Failed to run code. Check connection.", "error");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function escapeHtml(t) {
+        if (typeof t !== 'string') return t;
+        if (t.includes('<table')) {
+             return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+        }
+        return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+</script>
+{% endblock %}

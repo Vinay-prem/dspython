@@ -1,0 +1,791 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Handling Outliers{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Handling Outliers</h1>
+            <p>Identify and manage extreme values that can skew your data analysis.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" /></svg>Data Science</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Intermediate</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>60 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What are Outliers?</h2>
+                <p>Outliers are data points that are significantly different from other observations. They can be valid data (e.g., a CEO's salary in a list of employee salaries) or errors (e.g., an age of 150 years). They can heavily skew statistical calculations like the mean.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Topic 2: Visualizing Outliers (Boxplots)</h2>
+                <div class="definition-box">
+                    <p>A <code class="highlight-word">boxplot</code> (or box-and-whisker plot) is the best way to visualize outliers. It displays the data's distribution based on five numbers: minimum, first quartile (Q1), median (Q2), third quartile (Q3), and maximum.</p>
+                </div>
+                <p>Any data point that falls outside the "whiskers" is considered a potential outlier.</p>
+                <div class="concept-image" style="font-size: 1.1em; line-height: 1.6;">
+    o  <-- Outlier
+
+    |      <-- Upper Whisker (Max)
+  +---+
+  |   |  <-- Q3 (75th percentile)
+  |---|  <-- Median (50th percentile)
+  |   |  <-- Q1 (25th percentile)
+  +---+
+    |      <-- Lower Whisker (Min)
+
+    o  <-- Outlier
+                </div>
+                <pre><code class="language-python"># In the practice tab, sns (Seaborn) is imported.
+# You can use this code to see a boxplot:
+
+# sns.boxplot(x=df['age'])
+# plt.show()
+</code></pre>
+            </div>
+            
+            <div class="content-section">
+                <h2>Topic 3: Identifying Outliers with IQR Method</h2>
+                <div class="definition-box">
+                    <p>The <code class="highlight-word">Interquartile Range (IQR)</code> is the distance between the 1st quartile (Q1, 25th percentile) and the 3rd quartile (Q3, 75th percentile). It's the "box" in the boxplot.</p>
+                </div>
+                <p>A common rule is that any data point outside of **1.5 times the IQR** (above Q3 or below Q1) is an outlier.</p>
+                <ul>
+                    <li><code class="highlight-word">Q1 = df['column'].quantile(0.25)</code></li>
+                    <li><code class="highlight-word">Q3 = df['column'].quantile(0.75)</code></li>
+                    <li><code class="highlight-word">IQR = Q3 - Q1</code></li>
+                    <li>Lower Bound = <code>Q1 - (1.5 * IQR)</code></li>
+                    <li>Upper Bound = <code>Q3 + (1.5 * IQR)</code></li>
+                </ul>
+                <pre><code class="language-python"># Example to find outlier boundaries
+data = {'score': [10, 20, 22, 24, 25, 26, 28, 30, 100]}
+df_example = pd.DataFrame(data)
+
+Q1 = df_example['score'].quantile(0.25) # 22.0
+Q3 = df_example['score'].quantile(0.75) # 28.0
+IQR = Q3 - Q1                     # 6.0
+
+lower_bound = Q1 - (1.5 * IQR)  # 22.0 - 9.0 = 13.0
+upper_bound = Q3 + (1.5 * IQR)  # 28.0 + 9.0 = 37.0
+
+# In this data, 10 and 100 are outliers.
+</code></pre>
+            </div>
+
+            <div class="content-section">
+                <h2>Topic 4: Identifying Outliers with Z-Score</h2>
+                <div class="definition-box">
+                    <p>The <code class="highlight-word">Z-Score</code> measures how many standard deviations a data point is away from the mean. A common rule is that a Z-score greater than 3 or less than -3 is an outlier.</p>
+                </div>
+                <p>Formula: <code>zscore = (x - mean) / std_deviation</code></p>
+                <pre><code class="language-python">import numpy as np
+
+# Z-scores are calculated on arrays/series
+z_scores = np.abs((df_example['score'] - df_example['score'].mean()) / df_example['score'].std())
+# print(z_scores)
+
+# Find rows where Z-score is > 3
+# print(df_example[z_scores > 3]) # Would show the row with 100
+</code></pre>
+            </div>
+
+            <div class="content-section">
+                <h2>Topic 5: Techniques to Treat Outliers</h2>
+                <ol>
+                    <li class="mb-2"><strong>1. Removal:</strong> Simply delete the rows. This is best if the outlier is clearly an error (e.g., age = 150).</li>
+                    <li class="mb-2"><strong>2. Capping (or Winsorizing):</strong> Replace outliers with the maximum (upper bound) or minimum (lower bound) value. This keeps the data point without letting it skew the results.</li>
+                    <li class="mb-2"><strong>3. Transformation:</strong> For skewed data (like salary), applying a <code>np.log()</code> transformation can reduce the impact of high-end outliers.</li>
+                </ol>
+            </div>
+        </div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+                
+                <!-- KOTTA: File Upload Box (Re-added) -->
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Want to practice on your own data? Upload a CSV file here. It will replace the data in the top editor.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    
+                    <!-- KOTTA: TOP EDITOR (Data Loader) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <!-- KOTTA: BOTTOM EDITOR (Practice) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https{://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorSetup; // KOTTA: Top editor
+        let editorMain;  // KOTTA: Bottom editor
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // KOTTA: Default data lo ippudu OUTLIERS unnayi
+        const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Default data (or use Upload CSV)
+# Note: 'age' has 150, 'salary' has 5000000 (outliers)
+csv_data = """id,name,age,salary
+1,Alice,25,60000
+2,Bob,30,75000
+3,Charlie,28,70000
+4,David,42,120000
+5,Eve,150,55000
+6,Frank,35,5000000
+7,Grace,30,80000
+"""
+
+df = pd.read_csv(StringIO(csv_data))
+`;
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'handling_outliers'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (KOTTA STARTER CODE) ----------
+            {
+                title: "Question 1: Visualize 'age' Outlier",
+                description: "The DataFrame <code>df</code> is loaded. Use <code>seaborn</code> (as <code>sns</code>) to create a <code>boxplot</code> for the 'age' column. This will create a plot.",
+                starterCode: "# Seaborn (sns) and plt are pre-imported\n# Create a boxplot for the 'age' column\n\n\nplt.show() # This command displays the plot",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 2: Visualize 'salary' Outlier",
+                description: "Now, create a <code>boxplot</code> for the 'salary' column to see its extreme outlier.",
+                starterCode: "# Create a boxplot for the 'salary' column\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 3: Calculate IQR - Q1 & Q3 (for 'age')",
+                description: "Let's find the 'age' outliers using the IQR method. First, calculate and print the 25th percentile (Q1) for the 'age' column.",
+                starterCode: "# Calculate Q1 (25th percentile) for 'age'\nQ1 = \n\nprint(Q1)",
+                expectedOutput: "30.0"
+            },
+            {
+                title: "Question 4: Calculate IQR - Q3 & IQR (for 'age')",
+                description: "Now, calculate the 75th percentile (Q3) and the Interquartile Range (IQR = Q3 - Q1) for the 'age' column. Print the IQR.",
+                starterCode: "Q1 = df['age'].quantile(0.25)\nQ3 = \nIQR = \n\nprint(IQR)",
+                expectedOutput: "7.0"
+            },
+            {
+                title: "Question 5: Calculate Outlier Bounds (for 'age')",
+                description: "Using Q1 (30.0) and Q3 (37.0), calculate the <code>lower_bound</code> and <code>upper_bound</code> for the 'age' column. Print the <code>upper_bound</code>.",
+                starterCode: "Q1 = 30.0\nQ3 = 37.0 # From df['age'].quantile(0.75)\nIQR = Q3 - Q1\n\nlower_bound = Q1 - (1.5 * IQR)\nupper_bound = \n\nprint(upper_bound)",
+                expectedOutput: "47.5"
+            },
+            {
+                title: "Question 6: Filter Outliers (for 'age')",
+                description: "Using the <code>lower_bound</code> (19.5) and <code>upper_bound</code> (47.5) for 'age', create a new DataFrame <code>df_no_age_outliers</code> that *only* contains rows within these bounds. Print it.",
+                starterCode: "Q1 = df['age'].quantile(0.25)\nQ3 = df['age'].quantile(0.75)\nIQR = Q3 - Q1\nlower_bound = Q1 - (1.5 * IQR)\nupper_bound = Q3 + (1.5 * IQR)\n\n# Filter the DataFrame\ndf_no_age_outliers = \n\nprint(df_no_age_outliers)",
+                expectedOutput: "   id     name  age   salary\n0   1    Alice   25    60000\n1   2      Bob   30    75000\n2   3  Charlie   28    70000\n3   4    David   42   120000\n5   6    Frank   35  5000000\n6   7    Grace   30    80000"
+            },
+            {
+                title: "Question 7: Calculate IQR Bounds (for 'salary')",
+                description: "Now do the same for 'salary'. Calculate the Q1, Q3, IQR, and the <code>upper_bound</code> for the 'salary' column. Print the <code>upper_bound</code>.",
+                starterCode: "# Calculate Q1, Q3, and IQR for 'salary'\nQ1_salary = \nQ3_salary = \nIQR_salary = \n\n# Calculate and print the upper bound\nupper_bound_salary = \nprint(upper_bound_salary)",
+                expectedOutput: "136250.0"
+            },
+            {
+                title: "Question 8: Filter Outliers (for 'salary')",
+                description: "Using the <code>lower_bound</code> (28750.0) and <code>upper_bound</code> (136250.0) for 'salary', create <code>df_no_salary_outliers</code> that *only* contains rows within these bounds. Print it.",
+                starterCode: "Q1_salary = df['salary'].quantile(0.25)\nQ3_salary = df['salary'].quantile(0.75)\nIQR_salary = Q3_salary - Q1_salary\nlower_bound_salary = Q1_salary - (1.5 * IQR_salary)\nupper_bound_salary = Q3_salary + (1.5 * IQR_salary)\n\n# Filter based on salary bounds\ndf_no_salary_outliers = \n\nprint(df_no_salary_outliers)",
+                expectedOutput: "   id     name  age   salary\n0   1    Alice   25    60000\n1   2      Bob   30    75000\n2   3  Charlie   28    70000\n3   4    David   42   120000\n4   5      Eve  150    55000\n6   7    Grace   30    80000"
+            },
+            {
+                title: "Question 9: Filter Outliers (Both Columns)",
+                description: "Combine the logic. Create a <code>df_cleaned</code> that removes outliers from *both* 'age' (bounds 19.5-47.5) and 'salary' (bounds 28750-136250). Print it.",
+                starterCode: "# Age bounds\nQ1_age = df['age'].quantile(0.25); Q3_age = df['age'].quantile(0.75); IQR_age = Q3_age - Q1_age\nlower_age = Q1_age - (1.5 * IQR_age); upper_age = Q3_age + (1.5 * IQR_age)\n\n# Salary bounds\nQ1_salary = df['salary'].quantile(0.25); Q3_salary = df['salary'].quantile(0.75); IQR_salary = Q3_salary - Q1_salary\nlower_salary = Q1_salary - (1.5 * IQR_salary); upper_salary = Q3_salary + (1.5 * IQR_salary)\n\n# Filter on both conditions using '&\n'df_cleaned = \n\nprint(df_cleaned)",
+                expectedOutput: "   id     name  age   salary\n0   1    Alice   25    60000\n1   2      Bob   30    75000\n2   3  Charlie   28    70000\n3   4    David   42   120000\n6   7    Grace   30    80000"
+            },
+            {
+                title: "Question 10: Calculate Z-Scores (for 'age')",
+                description: "Calculate the Z-scores for the 'age' column. (<code>z = (x - mean) / std_dev</code>). Print the resulting Series.",
+                starterCode: "# Calculate Z-scores for 'age'\nage_mean = \nage_std = \nage_zscores = \n\nprint(age_zscores)",
+                expectedOutput: "0   -0.669562\n1   -0.548455\n2   -0.596191\n3   -0.260408\n4    2.261821\n5   -0.427008\n6   -0.548455\nName: age, dtype: float64"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: Filter with Z-Score (for 'age')",
+                description: "Using the Z-scores for 'age', filter <code>df</code> to find all rows where the *absolute* Z-score is greater than 2. (<code>abs_zscores > 2</code>).",
+                starterCode: "age_zscores = (df['age'] - df['age'].mean()) / df['age'].std()\nabs_zscores = \n\n# Filter df\noutliers_age = \n\nprint(outliers_age)",
+                expectedOutput: "   id name  age  salary\n4   5  Eve  150   55000"
+            },
+            {
+                title: "Question 12: Calculate Z-Scores (for 'salary')",
+                description: "Now, calculate and print the Z-scores for the 'salary' column.",
+                starterCode: "# Calculate Z-scores for 'salary'\nsalary_zscores = \n\nprint(salary_zscores)",
+                expectedOutput: "0   -0.370217\n1   -0.362149\n2   -0.364817\n3   -0.337833\n4   -0.372886\n5    2.179379\n6   -0.359480\nName: salary, dtype: float64"
+            },
+            {
+                title: "Question 13: Filter with Z-Score (for 'salary')",
+                description: "Using the Z-scores for 'salary', filter <code>df</code> to find all rows where the *absolute* Z-score is greater than 2.",
+                starterCode: "salary_zscores = (df['salary'] - df['salary'].mean()) / df['salary'].std()\nabs_zscores = \n\n# Filter df\noutliers_salary = \n\nprint(outliers_salary)",
+                expectedOutput: "   id   name  age   salary\n5   6  Frank   35  5000000"
+            },
+            {
+                title: "Question 14: Filter using Z-Score (Non-outliers)",
+                description: "Using Z-scores for 'age', create <code>df_cleaned_age</code> that contains only the *non-outliers* (absolute Z-score <= 2). Print it.",
+                starterCode: "age_zscores = (df['age'] - df['age'].mean()) / df['age'].std()\nabs_zscores = np.abs(age_zscores)\n\n# Keep rows where abs_zscores <= 2\ndf_cleaned_age = \n\nprint(df_cleaned_age)",
+                expectedOutput: "   id     name  age   salary\n0   1    Alice   25    60000\n1   2      Bob   30    75000\n2   3  Charlie   28    70000\n3   4    David   42   120000\n5   6    Frank   35  5000000\n6   7    Grace   30    80000"
+            },
+            {
+                title: "Question 15: Capping Outliers (Capping)",
+                description: "Let's *cap* the 'age' outlier. Calculate the IQR upper bound for 'age' (which is 47.5). Then, use <code>np.clip()</code> to create a new 'age_capped' column.",
+                starterCode: "Q1 = df['age'].quantile(0.25)\nQ3 = df['age'].quantile(0.75)\nIQR = Q3 - Q1\nlower_bound = Q1 - (1.5 * IQR)\nupper_bound = Q3 + (1.5 * IQR)\n\n# Use np.clip to cap the 'age' column\ndf['age_capped'] = \n\nprint(df[['name', 'age', 'age_capped']])",
+                expectedOutput: "      name  age  age_capped\n0    Alice   25        25.0\n1      Bob   30        30.0\n2  Charlie   28        28.0\n3    David   42        42.0\n4      Eve  150        47.5\n5    Frank   35        35.0\n6    Grace   30        30.0"
+            },
+            {
+                title: "Question 16: Capping 'salary' Outlier",
+                description: "Now, cap the 'salary' outlier. Calculate the upper bound (136250.0) and use <code>np.clip()</code> to create a 'salary_capped' column. Print the 'salary_capped' column.",
+                starterCode: "Q1_salary = df['salary'].quantile(0.25)\nQ3_salary = df['salary'].quantile(0.75)\nIQR_salary = Q3_salary - Q1_salary\nlower_bound_salary = Q1_salary - (1.5 * IQR_salary)\nupper_bound_salary = Q3_salary + (1.5 * IQR_salary)\n\n# Use np.clip to cap the 'salary' column\ndf['salary_capped'] = \n\nprint(df['salary_capped'])",
+                expectedOutput: "0     60000.0\n1     75000.0\n2     70000.0\n3    120000.0\n4     55000.0\n5    136250.0\n6     80000.0\nName: salary_capped, dtype: float64"
+            },
+            {
+                title: "Question 17: Log Transformation",
+                description: "To reduce the skewness of 'salary', apply a log transformation. Create a new column 'salary_log' using <code>np.log()</code> on 'salary'. Print it.",
+                starterCode: "# Apply np.log() to the 'salary' column\ndf['salary_log'] = \n\nprint(df['salary_log'])",
+                expectedOutput: "0    11.002100\n1    11.225243\n2    11.156251\n3    11.695247\n4    10.915088\n5    15.424948\n6    11.289782\nName: salary_log, dtype: float64"
+            },
+            {
+                title: "Question 18: Quantile-based Capping (Lower)",
+                description: "Another capping method: cap all values below the 5th percentile (<code>.quantile(0.05)</code>) at the 5th percentile. Apply this to the 'age' column. (5th percentile is 25.6).",
+                starterCode: "lower_cap = df['age'].quantile(0.05)\n\n# Cap values below lower_cap\ndf['age_capped_lower'] = \n\nprint(df['age_capped_lower'])",
+                expectedOutput: "0     25.6\n1     30.0\n2     28.0\n3     42.0\n4    150.0\n5     35.0\n6     30.0\nName: age_capped_lower, dtype: float64"
+            },
+            {
+                title: "Question 19: Quantile-based Capping (Upper)",
+                description: "Cap all 'salary' values *above* the 95th percentile (<code>.quantile(0.95)</code>) at the 95th percentile value. (95th percentile is 2554000.0).",
+                starterCode: "upper_cap = df['salary'].quantile(0.95)\n\n# Cap values above upper_cap\ndf['salary_capped_upper'] = \n\nprint(df['salary_capped_upper'])",
+                expectedOutput: "0      60000.0\n1      75000.0\n2      70000.0\n3     120000.0\n4      55000.0\n5    2554000.0\n6      80000.0\nName: salary_capped_upper, dtype: float64"
+            },
+            {
+                title: "Question 20: <code>.describe()</code> after Capping",
+                description: "First, cap the 'salary' column at the 95th percentile (2554000.0). Then, print the <code>.describe()</code> summary of this *new capped column* to see how the 'mean' and 'max' have changed.",
+                starterCode: "upper_cap = df['salary'].quantile(0.95)\ndf['salary_capped_upper'] = df['salary'].clip(upper=upper_cap)\n\n# Print the describe() summary for the new column\n",
+                expectedOutput: "count    7.000000e+00\nmean     4.305714e+05\nstd      9.314605e+05\nmin      5.500000e+04\n25%      6.500000e+04\n50%      7.500000e+04\n75%      1.000000e+05\nmax      2.554000e+06\nName: salary_capped_upper, dtype: float64"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+
+            // KOTTA: CSV UPLOAD LOGIC
+            const fileInput = document.getElementById('csv-upload');
+            if (fileInput) {
+                fileInput.addEventListener('change', (event) => {
+                    const file = event.target.files[0];
+                    if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = (e) => {
+                            const csvContent = e.target.result;
+                            
+                            // KOTTA: Create the new setup code string
+                            const newSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# --- User Uploaded CSV Data ---
+csv_data = """${csvContent}"""
+# --- End of User Data ---
+
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    print("Successfully loaded user CSV into 'df'.")
+except Exception as e:
+    print(f"Error loading user CSV: {e}")
+    # Fallback to default data just in case
+    csv_data = """${defaultSetupCode.split('"""')[1]}"""
+    df = pd.read_csv(StringIO(csv_data))
+    print("Reverted to default data.")
+`;
+                            
+                            // Top editor (editorSetup) lo ee kotta code ni pettu
+                            if (editorSetup) {
+                                editorSetup.setValue(newSetupCode);
+                                showToast("CSV file loaded into Data Loader!", "success");
+                            }
+                        };
+                        
+                        reader.onerror = () => {
+                            console.error("Error reading file");
+                            showToast("Could not read the file.", "error");
+                        };
+                        
+                        reader.readAsText(file);
+                    } else if (file) {
+                        showToast("Invalid file type. Please upload a .csv file.", "error");
+                    }
+                });
+            }
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                
+                // KOTTA: Rendu editorlani initialize cheyali
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, readOnly: false // User ee editor ni kooda edit cheyavachu
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                    extraKeys: { "Ctrl-Enter": function(cm) { runCode(); } }
+                });
+                
+                editorSetup.setValue(defaultSetupCode); // Top editor lo default data pettu
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorSetup) setTimeout(() => { editorSetup.refresh(); }, 1); 
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            } else if (question.type === 'plot') {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A graph/plot should appear in the output console.</p>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.handling_outliers = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            // KOTTA: Rendu editorla nunchi code teesukovali
+            if (!editorSetup || !editorMain) { 
+                console.error("Editors are not initialized."); 
+                return; 
+            }
+            const setupCode = editorSetup.getValue();
+            const mainCode = editorMain.getValue();
+            const code = setupCode + "\n\n# --- Your Practice Code Below ---\n" + mainCode; // Rendu kalupali
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const question = practiceQuestions[questionIndex];
+                
+                // MARPU: .replace(/\s+/g, ' ') replaces multiple spaces/newlines with one space for easier matching
+                let expected = "";
+                if (question.expectedOutput) {
+                    expected = question.expectedOutput.trim().replace(/\s+/g, ' ');
+                }
+                const received = data.stdout ? data.stdout.trim().replace(/\s+/g, ' ') : "";
+                
+                let isCorrect = false;
+
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">...</div>`;
+                    showToast("Error! Check the console output.", "error");
+                
+                } else if (question.type === 'plot') {
+                    // KOTTA: PLOT CHECK
+                    if (data.images && data.images.length > 0) {
+                        isCorrect = true;
+                        statusDiv.innerHTML = `<div class="execution-status success">...<span>Plot generated successfully!</span></div>`;
+                        showToast("Correct! Plot generated.", "success");
+                    } else {
+                        statusDiv.innerHTML = `<div class="execution-status running">...<span>Code ran, but no plot was generated.</span></div>`;
+                        showToast("No plot found. Did you forget `plt.show()`?", "warning");
+                    }
+                } else if (expected && received.endsWith(expected)) {
+                    // STANDARD TEXT CHECK
+                    isCorrect = true;
+                    statusDiv.innerHTML = `<div class="execution-status success">...<span>Correct Answer! Output matches.</span></div>`;
+                    showToast("Correct! Progress saved.", "success");
+                
+                } else {
+                    // WRONG ANSWER
+                    statusDiv.innerHTML = `<div class="execution-status running">...<span>Execution successful, but output does not match.</span></div>`;
+                    showToast("Output does not match. Try again!", "warning");
+                }
+                
+                // Handle success
+                if (isCorrect) {
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+                }
+                
+                // ALWAYS show output
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+
+                if (data.stderr) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDERR ===</div>`;
+                    outputDiv.innerHTML += `<pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot" style="background: white; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px;">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">...<span>Failed to execute code</span></div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            // Pandas DataFrame HTML (DataFrame.to_html()) vasthe, daanini escape cheyodu
+            if (typeof text === 'string' && text.includes('<table')) {
+                return text;
+            }
+            // Standard text ni escape chey
+            if (typeof text === 'string') {
+                return text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+            return text;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

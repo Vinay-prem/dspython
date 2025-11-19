@@ -1,0 +1,916 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - While Loops{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>While Loops</h1>
+            <p>Repeat code as long as a certain condition is true.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>Python Basics</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Beginner</span>
+                <span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>30 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+      <div id="theory-content" class="tab-content" style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    
+    <!-- Topic 1: What is a while Loop? -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #4CAF50; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #2E7D32; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E8F5E8; padding-bottom: 10px;">🔄 Topic 1: What is a <code style="background: #E8F5E8; padding: 2px 8px; border-radius: 4px; color: #2E7D32;">while</code> Loop?</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">A <code>while</code> loop executes a set of statements as long as a given condition is <code>True</code>. It keeps running until the condition becomes <code>False</code>.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E8F5E8, #C8E6C9); padding: 20px; border-radius: 10px; border: 2px dashed #4CAF50; margin: 20px 0;">
+            <h4 style="color: #2E7D32; margin-bottom: 15px; font-size: 18px;">📝 while Loop Syntax:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">condition</span>:<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code to run as long as condition is true</span>
+            </div>
+        </div>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">🔄 while vs for Loops:</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">while Loop</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Runs for <strong>unknown</strong> number of times until condition becomes False</p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">for Loop</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Runs for <strong>fixed</strong> number of items in a sequence</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Count from 1 to 5</h4>
+            <div style="color: #6a9955;"># Example: Count from 1 to 5</div>
+            <div>
+                <span style="color: #9cdcfe;">i</span> = <span style="color: #b5cea8;">1</span>
+            </div>
+            <div style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">i</span> <= <span style="color: #b5cea8;">5</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">i</span>)
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">i</span> = <span style="color: #9cdcfe;">i</span> + <span style="color: #b5cea8;">1</span>  <span style="color: #6a9955;"># IMPORTANT: Update the counter!</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># 1</div>
+            <div style="color: #6a9955;"># 2</div>
+            <div style="color: #6a9955;"># 3</div>
+            <div style="color: #6a9955;"># 4</div>
+            <div style="color: #6a9955;"># 5</div>
+        </div>
+        
+        <div style="background: #FFEBEE; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #F44336;">
+            <h3 style="color: #C62828; margin-bottom: 15px;">⚠️ Warning: Infinite Loops!</h3>
+            <p style="color: #555; margin-bottom: 15px;">If you forget to update the variable in your condition (like forgetting <code>i = i + 1</code>), the condition will <em>always</em> be <code>True</code>, and the loop will run forever. This is called an <strong>infinite loop</strong>.</p>
+            
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #6a9955;"># DANGER: Infinite loop example</div>
+                <div style="color: #9cdcfe;">i</span> = <span style="color: #b5cea8;">1</span>
+                </div>
+                <div style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">i</span> <= <span style="color: #b5cea8;">5</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"This will print forever!"</span>)
+                </div>
+                <div style="color: #6a9955;"># Missing: i = i + 1</div>
+                <div style="color: #6a9955;"># i never changes, so condition is always True!</div>
+            </div>
+        </div>
+
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a countdown from 10 to 1 using while loop:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">count</span> = <span style="color: #b5cea8;">10</span><br>
+                <br>
+                <span style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">count</span> > <span style="color: #b5cea8;">0</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #9cdcfe;">count</span>)<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">count</span> = <span style="color: #9cdcfe;">count</span> - <span style="color: #b5cea8;">1</span><br>
+                <br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Blast off! 🚀"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 2: The break Statement -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #2196F3; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #1976D2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E3F2FD; padding-bottom: 10px;">🛑 Topic 2: The <code style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; color: #1976D2;">break</code> Statement</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">The <code class="highlight-word" style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #1976D2;">break</code> statement is used to stop the loop immediately, even if the <code>while</code> condition is still <code>True</code>. It provides an early exit from the loop.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E3F2FD, #BBDEFB); padding: 20px; border-radius: 10px; border: 2px dashed #2196F3; margin: 20px 0;">
+            <h4 style="color: #1565C0; margin-bottom: 15px; font-size: 18px;">💡 break Statement Purpose:</h4>
+            <p style="color: #555; margin: 0;">Immediately <strong>terminates</strong> the loop and continues with the next statement after the loop.</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Stop when 'i' is 3</h4>
+            <div style="color: #6a9955;"># Example: Stop when 'i' is 3</div>
+            <div>
+                <span style="color: #9cdcfe;">i</span> = <span style="color: #b5cea8;">1</span>
+            </div>
+            <div style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">i</span> < <span style="color: #b5cea8;">6</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">i</span>)
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">i</span> == <span style="color: #b5cea8;">3</span>:
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">break</span>  <span style="color: #6a9955;"># Stop the loop immediately</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">i</span> += <span style="color: #b5cea8;">1</span>     <span style="color: #6a9955;"># Shorthand for i = i + 1</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># 1</div>
+            <div style="color: #6a9955;"># 2</div>
+            <div style="color: #6a9955;"># 3</div>
+        </div>
+        
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">💡 Practical break Examples:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #6a9955;"># User input with break condition</div>
+                <div style="color: #569cd6;">while</span> <span style="color: #569cd6;">True</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">user_input</span> = <span style="color: #569cd6;">input</span>(<span style="color: #ce9178;">"Enter 'quit' to exit: "</span>)
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">user_input</span>.<span style="color: #dcdcaa;">lower</span>() == <span style="color: #ce9178;">"quit"</span>:
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">break</span>
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"You entered: {user_input}"</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Search with break</div>
+                <div style="color: #9cdcfe;">numbers</span> = [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">5</span>, <span style="color: #b5cea8;">7</span>, <span style="color: #b5cea8;">9</span>]
+                </div>
+                <div style="color: #9cdcfe;">index</span> = <span style="color: #b5cea8;">0</span>
+                </div>
+                <div style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">index</span> < <span style="color: #569cd6;">len</span>(<span style="color: #9cdcfe;">numbers</span>):
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">numbers</span>[<span style="color: #9cdcfe;">index</span>] == <span style="color: #b5cea8;">5</span>:
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Found 5 at index"</span>, <span style="color: #9cdcfe;">index</span>)
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">break</span>
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">index</span> += <span style="color: #b5cea8;">1</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a number guessing game with break:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">secret_number</span> = <span style="color: #b5cea8;">7</span><br>
+                <span style="color: #9cdcfe;">attempts</span> = <span style="color: #b5cea8;">0</span><br>
+                <br>
+                <span style="color: #569cd6;">while</span> <span style="color: #569cd6;">True</span>:<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">guess</span> = <span style="color: #569cd6;">int</span>(<span style="color: #569cd6;">input</span>(<span style="color: #ce9178;">"Guess a number between 1-10: "</span>))<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">attempts</span> += <span style="color: #b5cea8;">1</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">if</span> <span style="color: #9cdcfe;">guess</span> == <span style="color: #9cdcfe;">secret_number</span>:<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Correct! You guessed it in {attempts} attempts!"</span>)<br>
+                <span style="margin-left: 40px; color: #569cd6;">break</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">elif</span> <span style="color: #9cdcfe;">guess</span> < <span style="color: #9cdcfe;">secret_number</span>:<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Too low!"</span>)<br>
+                <span style="margin-left: 20px; color: #569cd6;">else</span>:<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Too high!"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 3: The continue Statement -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #FF9800; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #F57C00; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #FFF3E0; padding-bottom: 10px;">⏭️ Topic 3: The <code style="background: #FFF3E0; padding: 2px 8px; border-radius: 4px; color: #F57C00;">continue</code> Statement</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">The <code class="highlight-word" style="background: #FFF3E0; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #F57C00;">continue</code> statement is used to stop the current iteration and immediately jump to the <em>next</em> iteration of the loop. The loop itself continues running.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #FFF3E0, #FFCC80); padding: 20px; border-radius: 10px; border: 2px dashed #FF9800; margin: 20px 0;">
+            <h4 style="color: #E65100; margin-bottom: 15px; font-size: 18px;">💡 continue Statement Purpose:</h4>
+            <p style="color: #555; margin: 0;">Skips the <strong>current iteration</strong> and moves to the next iteration of the loop.</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Skip printing the number 3</h4>
+            <div style="color: #6a9955;"># Example: Skip printing the number 3</div>
+            <div>
+                <span style="color: #9cdcfe;">i</span> = <span style="color: #b5cea8;">0</span>
+            </div>
+            <div style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">i</span> < <span style="color: #b5cea8;">6</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">i</span> += <span style="color: #b5cea8;">1</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">i</span> == <span style="color: #b5cea8;">3</span>:
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">continue</span>  <span style="color: #6a9955;"># Skip this iteration, jump to next</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">i</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># 1</div>
+            <div style="color: #6a9955;"># 2</div>
+            <div style="color: #6a9955;"># 4</div>
+            <div style="color: #6a9955;"># 5</div>
+            <div style="color: #6a9955;"># 6</div>
+        </div>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">💡 Practical continue Examples:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #6a9955;"># Print only even numbers</div>
+                <div style="color: #9cdcfe;">number</span> = <span style="color: #b5cea8;">0</span>
+                </div>
+                <div style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">number</span> <= <span style="color: #b5cea8;">10</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">number</span> += <span style="color: #b5cea8;">1</span>
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">number</span> % <span style="color: #b5cea8;">2</span> != <span style="color: #b5cea8;">0</span>:
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">continue</span>  <span style="color: #6a9955;"># Skip odd numbers</span>
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">number</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Process only valid inputs</div>
+                <div style="color: #569cd6;">while</span> <span style="color: #569cd6;">True</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">user_input</span> = <span style="color: #569cd6;">input</span>(<span style="color: #ce9178;">"Enter a positive number (or 'quit'): "</span>)
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">user_input</span> == <span style="color: #ce9178;">"quit"</span>:
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">break</span>
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">if</span> <span style="color: #569cd6;">not</span> <span style="color: #9cdcfe;">user_input</span>.<span style="color: #dcdcaa;">isdigit</span>():
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Invalid input! Please enter a number."</span>)
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">continue</span>
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"You entered the number: {user_input}"</span>)
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Print numbers 1-10 but skip multiples of 3:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">num</span> = <span style="color: #b5cea8;">0</span><br>
+                <br>
+                <span style="color: #569cd6;">while</span> <span style="color: #9cdcfe;">num</span> < <span style="color: #b5cea8;">10</span>:<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">num</span> += <span style="color: #b5cea8;">1</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">if</span> <span style="color: #9cdcfe;">num</span> % <span style="color: #b5cea8;">3</span> == <span style="color: #b5cea8;">0</span>:<br>
+                <span style="margin-left: 40px; color: #569cd6;">continue</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #9cdcfe;">num</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Summary -->
+    <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 30px; border-radius: 12px; margin: 25px 0; box-shadow: 0 8px 25px rgba(0,0,0,0.15);">
+        <h2 style="text-align: center; font-size: 32px; margin-bottom: 25px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">📚 Quick Summary</h2>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px; backdrop-filter: blur(10px);">
+            <table style="width: 100%; border-collapse: collapse; color: white; font-size: 16px;">
+                <thead>
+                    <tr style="background: rgba(255,255,255,0.2);">
+                        <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(255,255,255,0.3); font-size: 18px;">Statement</th>
+                        <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(255,255,255,0.3); font-size: 18px;">Purpose</th>
+                        <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(255,255,255,0.3); font-size: 18px;">Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <td style="padding: 15px;"><code style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 4px;">while condition</code></td>
+                        <td style="padding: 15px;">Loop while condition is True</td>
+                        <td style="padding: 15px;">Repeats until condition becomes False</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <td style="padding: 15px;"><code style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 4px;">break</code></td>
+                        <td style="padding: 15px;">Exit loop immediately</td>
+                        <td style="padding: 15px;">Terminates entire loop</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px;"><code style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 4px;">continue</code></td>
+                        <td style="padding: 15px;">Skip current iteration</td>
+                        <td style="padding: 15px;">Moves to next iteration</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="text-align: center; margin-top: 25px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+            <h3 style="color: #81C784; margin-bottom: 15px; font-size: 24px;">🎉 While Loops Mastered!</h3>
+            <p style="font-size: 18px; opacity: 0.9;">You now understand while loops, break, and continue statements!</p>
+            <p style="margin-top: 10px; font-size: 16px; opacity: 0.8;"><strong>Remember:</strong> Always update your condition variable to avoid infinite loops!</p>
+        </div>
+    </div>
+</div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <!-- MARPU: Okka editor matrame -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">Practice Editor</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorMain;
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'while_loop'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (STARTER CODE CORRECTED) ----------
+            {
+                title: "Question 1: Count from 1 to 5",
+                description: "Initialize a counter <code>i = 1</code>. Use a <code>while</code> loop to print numbers from 1 up to (and including) 5. Don't forget to increment <code>i</code> inside the loop!",
+                starterCode: "i = 1\n\n# Loop as long as i is less than or equal to 5\nwhile \n    print(i)\n    # Increment i by 1\n    ",
+                expectedOutput: "1\n2\n3\n4\n5"
+            },
+            {
+                title: "Question 2: Count Down from 5 to 1",
+                description: "Initialize <code>i = 5</code>. Use a <code>while</code> loop to count *down* from 5 to 1. Print each number.",
+                starterCode: "i = 5\n\n# Loop as long as i is greater than 0\nwhile \n    print(i)\n    # Decrement i by 1\n    ",
+                expectedOutput: "5\n4\n3\n2\n1"
+            },
+            {
+                title: "Question 3: The <code>break</code> Statement",
+                description: "<code>i = 1</code>. Write a loop that runs as long as <code>i < 10</code>. Inside, print <code>i</code>. If <code>i</code> becomes equal to 3, stop the loop using <code>break</code>.",
+                starterCode: "i = 1\n\nwhile i < 10:\n    print(i)\n    if i == 3:\n        # Stop the loop\n        \n    i += 1",
+                expectedOutput: "1\n2\n3"
+            },
+            {
+                title: "Question 4: The <code>continue</code> Statement",
+                description: "Write a loop that prints even numbers from 1 to 10. (Hint: <code>i = 0</code>, loop <code>while i < 10</code>, increment <code>i</code> first. If <code>i % 2 != 0</code> (odd), use <code>continue</code> to skip it).",
+                starterCode: "i = 0\n\nwhile i < 10:\n    i += 1\n    # If i is odd, skip this iteration\n    if i % 2 != 0:\n        \n    print(i)",
+                expectedOutput: "2\n4\n6\n8\n10"
+            },
+            {
+                title: "Question 5: Loop with a List",
+                description: "<code>my_list = [10, 20, 30, 40]</code>. Use a <code>while</code> loop and <code>.pop()</code> to remove and print the *last* item from the list, until the list is empty.",
+                starterCode: "my_list = [10, 20, 30, 40]\n\n# Loop as long as the list is not empty\nwhile my_list:\n    # Pop and print the last item\n    print(my_list.pop())",
+                expectedOutput: "40\n30\n20\n10"
+            },
+            {
+                title: "Question 6: <code>while...else</code>",
+                description: "A <code>while</code> loop can have an <code>else</code> block, which runs only if the loop finishes *without* a <code>break</code>. Print numbers 1 to 3, then print 'Loop finished'.",
+                starterCode: "i = 1\nwhile i <= 3:\n    print(i)\n    i += 1\nelse:\n    print(\"Loop finished\")",
+                expectedOutput: "1\n2\n3\nLoop finished"
+            },
+            {
+                title: "Question 7: <code>while...else</code> with <code>break</code>",
+                description: "Run the same code as Q6, but <code>break</code> the loop if <code>i == 2</code>. Notice how the <code>else</code> block does *not* run this time.",
+                starterCode: "i = 1\nwhile i <= 3:\n    if i == 2:\n        break\n    print(i)\n    i += 1\nelse:\n    print(\"Loop finished\")",
+                expectedOutput: "1"
+            },
+            {
+                title: "Question 8: Simple <code>while True</code>",
+                description: "<code>i = 0</code>. Use <code>while True:</code> to create an infinite loop. Inside, print <code>i</code> and increment it. <code>break</code> the loop when <code>i</code> is greater than 3.",
+                starterCode: "i = 0\n\nwhile True:\n    print(i)\n    i += 1\n    # Add a condition to break the loop\n    if \n        ",
+                expectedOutput: "0\n1\n2\n3"
+            },
+            {
+                title: "Question 9: Sum of first 5 numbers",
+                description: "Find the sum of numbers from 1 to 5 (1+2+3+4+5). Use a <code>while</code> loop. Print the final <code>total</code>.",
+                starterCode: "total = 0\ni = 1\n\nwhile i <= 5:\n    # Add i to total and increment i\n    \n    \n\nprint(total)",
+                expectedOutput: "15"
+            },
+            {
+                title: "Question 10: Find first multiple of 7",
+                description: "<code>i = 1</code>. Use a <code>while True</code> loop. Check if <code>i</code> is divisible by 7 (<code>i % 7 == 0</code>). If it is, print the number and <code>break</code>.",
+                starterCode: "i = 1\n\nwhile True:\n    # Check if i is divisible by 7\n    if \n        print(i)\n        \n    i += 1",
+                expectedOutput: "7"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: Nested <code>while</code> loop",
+                description: "Use a nested <code>while</code> loop to print a 3x3 grid of asterisks (*).",
+                starterCode: "row = 0\nwhile row < 3:\n    col = 0\n    line = \"\"\n    while col < 3:\n        line += \"* \"\n        col += 1\n    print(line)\n    row += 1",
+                expectedOutput: "* * * \n* * * \n* * * "
+            },
+            {
+                title: "Question 12: Guessing Game (Simple)",
+                description: "<code>magic_number = 7</code>. Use <code>while True</code> and ask for input (we will simulate input with <code>guess = 7</code>). If guess equals magic_number, print 'You got it!' and break.",
+                starterCode: "magic_number = 7\nguess = 7 # Simulating user input\n\nwhile True:\n    if guess == magic_number:\n        print(\"You got it!\")\n        \n    else:\n        # In a real app, you'd ask for input again\n        break # Break here to avoid infinite loop in practice",
+                expectedOutput: "You got it!"
+            },
+            {
+                title: "Question 13: Loop until list is empty",
+                description: "<code>tasks = ['a', 'b', 'c']</code>. As long as the <code>tasks</code> list is not empty, <code>pop(0)</code> (remove the *first* item) and print 'Processing [item]'.",
+                starterCode: "tasks = ['a', 'b', 'c']\n\nwhile len(tasks) > 0:\n    item = \n    print(f\"Processing {item}\")",
+                expectedOutput: "Processing a\nProcessing b\nProcessing c"
+            },
+            {
+                title: "Question 14: Fibonacci Sequence (First 5)",
+                description: "Print the first 5 Fibonacci numbers (0, 1, 1, 2, 3). Use two variables <code>a, b = 0, 1</code> and a counter.",
+                starterCode: "a, b = 0, 1\ncount = 0\n\nwhile count < 5:\n    print(a)\n    # Update a and b in one line (tuple swap)\n    a, b = \n    count += 1",
+                expectedOutput: "0\n1\n1\n2\n3"
+            },
+            {
+                title: "Question 15: Factorial of 5",
+                description: "Calculate the factorial of 5 (5 * 4 * 3 * 2 * 1). Use a <code>while</code> loop.",
+                starterCode: "num = 5\nfactorial = 1\n\nwhile num > 0:\n    factorial = \n    num = \n\nprint(factorial)",
+                expectedOutput: "120"
+            },
+            {
+                title: "Question 16: <code>continue</code> for Vowels",
+                description: "Print all letters in 'PROGRAMMING' *except* for the vowels (A, E, I, O, U). Use <code>continue</code> to skip them.",
+                starterCode: "word = \"PROGRAMMING\"\nvowels = \"AEIOU\"\ni = 0\n\nwhile i < len(word):\n    letter = word[i]\n    i += 1\n    if letter in vowels:\n        \n    print(letter)",
+                expectedOutput: "P\nR\nG\nR\nM\nM\nN\nG"
+            },
+            {
+                title: "Question 17: Find first 3 odd numbers",
+                description: "Use a <code>while</code> loop to find and print the first 3 odd numbers. Store them in a list <code>odds</code> and print the list at the end.",
+                starterCode: "odds = []\nnum = 1\n\nwhile len(odds) < 3:\n    if num % 2 != 0:\n        \n    \n\nprint(odds)",
+                expectedOutput: "[1, 3, 5]"
+            },
+            {
+                title: "Question 18: Password Retry (Simulated)",
+                description: "Simulate a login. <code>password = \"123\"</code>. Use a <code>while</code> loop that runs 3 times (<code>tries = 3</code>). If the (simulated) <code>guess</code> is correct, print 'Access' and <code>break</code>. If 3 tries run out, print 'Locked'.",
+                starterCode: "password = \"123\"\ntries = 3\nguess = \"abc\" # Wrong guess\n\nwhile tries > 0:\n    if guess == password:\n        print(\"Access\")\n        break\n    tries -= 1\nelse:\n    # This 'else' runs if the loop finished (no break)\n    print(\"Locked\")",
+                expectedOutput: "Locked"
+            },
+            {
+                title: "Question 19: Password Retry (Correct)",
+                description: "Same as Q18, but this time <code>guess = \"123\"</code>. What is the output?",
+                starterCode: "password = \"123\"\ntries = 3\nguess = \"123\" # Correct guess\n\nwhile tries > 0:\n    if guess == password:\n        print(\"Access\")\n        break\n    tries -= 1\nelse:\n    print(\"Locked\")",
+                expectedOutput: "Access"
+            },
+            {
+                title: "Question 20: <code>while True</code> with <code>.pop()</code>",
+                description: "<code>data = [1, 2, 'STOP', 3]</code>. Use <code>while True</code> and <code>.pop(0)</code> to process items. If the popped item is 'STOP', <code>break</code> the loop. Print all items *before* 'STOP'.",
+                starterCode: "data = [1, 2, 'STOP', 3]\n\nwhile True:\n    item = data.pop(0)\n    if item == 'STOP':\n        \n    print(item)",
+                expectedOutput: "1\n2"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    matchBrackets: true,
+                    autoCloseBrackets: true,
+                    keyMap: "sublime",
+                    extraKeys: {
+                        "Ctrl-Enter": function(cm) { runCode(); }
+                    }
+                });
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                // Ee call ippudu loadUserProgress nunchi vastundi.
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            // User progress lo unna highest question kanna ee question number takkuva ayithe,
+            // "Next" button ni enable chey (ante, ee question already solve chesaru)
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.while_loop = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            if (!editorMain) { return; }
+            
+            const code = editorMain.getValue(); 
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const expected = practiceQuestions[questionIndex].expectedOutput.trim();
+                const received = data.stdout ? data.stdout.trim() : "";
+                
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                        <span>Execution completed with errors</span>
+                    </div>`;
+                    showToast("Error! Check the console output.", "error"); // KOTTA: Toast
+                
+                } else if (expected && received.endsWith(expected)) { // MARPU: .endsWith() tho check
+                    // KOTTA: Correct Answer
+                    statusDiv.innerHTML = `<div class="execution-status success">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>Correct Answer! Output matches.</span>
+                    </div>`;
+                    
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    showToast("Correct! Progress saved.", "success"); // KOTTA: Toast
+                    
+                    // KOTTA: Progress ni save chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+
+                } else {
+                    // KOTTA: Output doesn't match
+                    statusDiv.innerHTML = `<div class="execution-status running"> <!-- Yellow color -->
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15h.506a1.75 1.75 0 001.74-1.13l-.46-2.065a.25.25 0 01.244-.304H13a.75.75 0 000-1.5H9z" clip-rule="evenodd" /></svg>
+                        <span>Execution successful, but output does not match expected answer.</span>
+                    </div>`;
+                    showToast("Output does not match. Try again!", "warning"); // KOTTA: Toast
+                }
+                
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                    <span>Failed to execute code</span>
+                </div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (typeof text === 'string' && (text.startsWith('<table') || text.includes('...'))) {
+                return text;
+            }
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

@@ -1,0 +1,337 @@
+:root {
+            --primary-purple: #8A2BE2;
+            --light-purple: #E6E6FA;
+            --dark-gray: #333;
+            --medium-gray: #555;
+            --light-gray: #f8f8f8;
+            --border-color: #e0e0e0;
+            --button-green: #4CAF50;
+            --button-green-hover: #45a049;
+            --button-blue: #2196F3;
+            --button-blue-hover: #0b7dda;
+            --error-red: #d9534f;
+            --success-green: #28a745;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #F5F7FA, #B9D2DD);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+        .lesson-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .lesson-header h1 {
+            font-size: 2.5em;
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+        }
+        .lesson-header p {
+            font-size: 1.1em;
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+        }
+        .lesson-stats {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .lesson-stats span {
+            background-color: var(--light-purple);
+            color: var(--primary-purple);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .lesson-stats span svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary-purple);
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .tab-button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--medium-gray);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            position: relative;
+        }
+        .tab-button.active {
+            color: var(--primary-purple);
+            border-bottom: 3px solid var(--primary-purple);
+        }
+        .tab-button:hover:not(.active) {
+            color: var(--dark-gray);
+        }
+        .content-section {
+            background-color: var(--light-gray);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .content-section h2 {
+            font-size: 1.6em;
+            color: var(--dark-gray);
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .content-section h3 {
+            font-size: 1.3em;
+            color: var(--primary-purple);
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        .content-section p, .content-section ul {
+            font-size: 1.0em;
+            line-height: 1.6;
+            color: var(--medium-gray);
+        }
+        .content-section ul {
+            padding-left: 20px;
+        }
+        .content-section ul li {
+            margin-bottom: 8px;
+        }
+        .content-section ul li strong {
+            color: var(--dark-gray);
+        }
+        .data-type-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .data-type-table th, .data-type-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+        .data-type-table th {
+            background-color: var(--light-purple);
+            color: var(--primary-purple);
+            font-weight: 600;
+        }
+        .data-type-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Syntax Highlighted Code Blocks (Prism.js) */
+        pre[class*="language-"] { /* Target Prism.js blocks */
+            background: #282c34 !important;
+            color: #abb2bf !important;
+            padding: 16px !important;
+            border-radius: 8px !important;
+            overflow-x: auto;
+            margin: 15px 0 !important;
+            font-size: 0.95em !important;
+            line-height: 1.5 !important;
+        }
+        pre[class*="language-"] code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
+        }
+
+        /* CodeMirror Editor Styling */
+        .CodeMirror {
+            width: 100%;
+            height: 320px; /* Set a fixed height for the editor */
+            padding: 0; /* CodeMirror handles its own padding */
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 11pt;
+            box-sizing: border-box; /* Ensures padding/border are included in the 100% width */
+            background-color: #282c34; /* Ensure background is set by theme, but override if needed */
+        }
+        .CodeMirror-lines {
+            padding: 12px; /* Inner padding for the code lines */
+        }
+        .CodeMirror-scroll { /* Allow editor to resize with parent */
+            resize: vertical; /* Enable vertical resizing of the editor area */
+            overflow: auto !important; /* Ensure scrollbars appear correctly */
+        }
+        /* Hide the original textarea, CodeMirror replaces it */
+        #code-input {
+            display: none;
+        }
+
+        .run-button {
+            padding: 12px 25px;
+            background-color: var(--button-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .run-button:hover {
+            background-color: var(--button-green-hover);
+            transform: translateY(-1px);
+        }
+        .run-button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .question-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-button {
+            padding: 10px 20px;
+            background-color: var(--button-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .nav-button:hover {
+            background-color: var(--button-blue-hover);
+        }
+        .nav-button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        #code-output {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 10pt;
+            color: var(--dark-gray);
+            white-space: pre-wrap;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+        #code-output img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        .output-section-title {
+            font-weight: bold;
+            color: var(--primary-purple);
+            margin-top: 15px;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+        }
+        .error-text { color: var(--error-red); }
+        .stdout-text { color: var(--dark-gray); }
+        .success-text { color: var(--success-green); }
+        
+        .question-info {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--button-blue);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .question-info h4 {
+            margin-top: 0;
+            color: var(--button-blue);
+        }
+        .question-counter {
+            font-weight: bold;
+            color: var(--primary-purple);
+            margin-bottom: 10px;
+        }
+        
+        .execution-status {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .execution-status.running {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        .execution-status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .execution-status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .solution-toggle {
+            background: none;
+            border: none;
+            color: var(--button-blue);
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        .solution-code {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--button-blue);
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .library-info {
+            background-color: #e8f5e8;
+            border-left: 4px solid var(--button-green);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .library-info h4 {
+            margin-top: 0;
+            color: var(--button-green);
+        }

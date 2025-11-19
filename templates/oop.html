@@ -1,0 +1,1055 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - OOP{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Object-Oriented Programming (OOP)</h1>
+            <p>Learn to structure your code using Classes and Objects.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>Advanced Python</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Intermediate</span>
+                <span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>60 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+        <div id="theory-content" class="tab-content" style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 0px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    
+    <!-- Topic 1: Classes and Objects -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #4CAF50; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #2E7D32; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E8F5E8; padding-bottom: 10px;">🏗️ Topic 1: Classes and Objects</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">Object-Oriented Programming (OOP) is a way of thinking about and organizing code. Instead of just writing functions, you create "objects" that group their own data (attributes) and functions (methods).</p>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #BBDEFB;">
+            <h4 style="color: #1565C0; margin-bottom: 15px;">📚 OOP Terminology:</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">Class</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Blueprint or template for creating objects<br><em>(e.g., blueprint for a 'Car')</em></p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">Object</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Instance (real copy) of a class<br><em>(e.g., your specific 'Toyota' car)</em></p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">Attribute</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Data/variables that belong to an object<br><em>(e.g., color, model, speed)</em></p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">Method</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Functions that belong to an object<br><em>(e.g., drive(), brake(), honk())</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E8F5E8, #C8E6C9); padding: 20px; border-radius: 10px; border: 2px dashed #4CAF50; margin: 20px 0;">
+            <h4 style="color: #2E7D32; margin-bottom: 15px; font-size: 18px;">💡 Class Definition:</h4>
+            <p style="color: #555; margin: 0;">We use the <code class="highlight-word" style="background: #E8F5E8; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #2E7D32;">class</code> keyword to create a class.</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Creating a Simple Class</h4>
+            <div style="color: #6a9955;"># 1. Define the 'Dog' class (the blueprint)</div>
+            <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Dog</span>:
+            </div>
+            <div style="margin-left: 20px; color: #6a9955;"># An attribute (shared by all Dog objects)</div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">species</span> = <span style="color: #ce9178;">"Canine"</span>
+            </div>
+            <br>
+            <div style="margin-left: 20px; color: #6a9955;"># A method (a function inside a class)</div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">bark</span>(<span style="color: #9cdcfe;">self</span>):
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Woof!"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># 2. Create objects (instances) from the class</div>
+            <div>
+                <span style="color: #9cdcfe;">my_dog</span> = <span style="color: #dcdcaa;">Dog</span>()
+            </div>
+            <div>
+                <span style="color: #9cdcfe;">other_dog</span> = <span style="color: #dcdcaa;">Dog</span>()
+            </div>
+            <br>
+            <div style="color: #6a9955;"># 3. Access attributes and call methods</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">my_dog</span>.<span style="color: #9cdcfe;">species</span>)  <span style="color: #6a9955;"># Output: Canine</span>
+            </div>
+            <div>
+                <span style="color: #9cdcfe;">my_dog</span>.<span style="color: #dcdcaa;">bark</span>()          <span style="color: #6a9955;"># Output: Woof!</span>
+            </div>
+        </div>
+        
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">💡 Understanding 'self':</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><code>self</code> refers to the <strong>current object instance</strong></li>
+                <li>It's automatically passed when calling methods</li>
+                <li>Use <code>self.attribute</code> to access object's data</li>
+                <li>All methods must have <code>self</code> as first parameter</li>
+            </ul>
+        </div>
+
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a Book class with attributes and methods:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Book</span>:<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">genre</span> = <span style="color: #ce9178;">"Fiction"</span><br>
+                <br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">display_info</span>(<span style="color: #9cdcfe;">self</span>):<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"This is a {self.genre} book"</span>)<br>
+                <br>
+                <span style="color: #6a9955;"># Create book objects</span><br>
+                <span style="color: #9cdcfe;">book1</span> = <span style="color: #dcdcaa;">Book</span>()<br>
+                <span style="color: #9cdcfe;">book2</span> = <span style="color: #dcdcaa;">Book</span>()<br>
+                <span style="color: #9cdcfe;">book1</span>.<span style="color: #dcdcaa;">display_info</span>()<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">book2</span>.<span style="color: #9cdcfe;">genre</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 2: The __init__() Method -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #2196F3; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #1976D2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E3F2FD; padding-bottom: 10px;">🔧 Topic 2: The <code style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; color: #1976D2;">__init__()</code> Method</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">The <code class="highlight-word" style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #1976D2;">__init__()</code> method (pronounced "dunder init") is a special "constructor" method. It runs automatically <em>every time</em> an object is created.</p>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">It's used to set up the initial state (attributes) of an object. The <code class="highlight-word" style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #1976D2;">self</code> parameter refers to the object itself.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E3F2FD, #BBDEFB); padding: 20px; border-radius: 10px; border: 2px dashed #2196F3; margin: 20px 0;">
+            <h4 style="color: #1565C0; margin-bottom: 15px; font-size: 18px;">💡 Constructor Method:</h4>
+            <p style="color: #555; margin: 0;">The <code>__init__</code> method is called automatically when creating objects and is used to initialize object attributes.</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Using __init__ for Custom Objects</h4>
+            <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Car</span>:
+            </div>
+            <div style="margin-left: 20px; color: #6a9955;"># The __init__ method (constructor)</div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">make</span>, <span style="color: #9cdcfe;">model</span>):
+            </div>
+            <div style="margin-left: 40px; color: #6a9955;"># Create instance attributes</div>
+            <div style="margin-left: 40px;">
+                <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">make</span> = <span style="color: #9cdcfe;">make</span>
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">model</span> = <span style="color: #9cdcfe;">model</span>
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">speed</span> = <span style="color: #b5cea8;">0</span>  <span style="color: #6a9955;"># Default value</span>
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"A {self.make} {self.model} was created!"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Creating objects now passes arguments to __init__</div>
+            <div>
+                <span style="color: #9cdcfe;">car1</span> = <span style="color: #dcdcaa;">Car</span>(<span style="color: #ce9178;">"Tesla"</span>, <span style="color: #ce9178;">"Model S"</span>)
+            </div>
+            <div>
+                <span style="color: #9cdcfe;">car2</span> = <span style="color: #dcdcaa;">Car</span>(<span style="color: #ce9178;">"Toyota"</span>, <span style="color: #ce9178;">"Corolla"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Access the attributes that were set</div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">car1</span>.<span style="color: #9cdcfe;">model</span>) <span style="color: #6a9955;"># Output: Model S</span>
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">car2</span>.<span style="color: #9cdcfe;">make</span>)  <span style="color: #6a9955;"># Output: Toyota</span>
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">car1</span>.<span style="color: #9cdcfe;">speed</span>) <span style="color: #6a9955;"># Output: 0</span>
+            </div>
+        </div>
+        
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">💡 Instance vs Class Attributes:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Student</span>:
+                </div>
+                <div style="margin-left: 20px; color: #6a9955;"># Class attribute (shared by all students)</div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">school</span> = <span style="color: #ce9178;">"DSPython University"</span>
+                </div>
+                <br>
+                <div style="margin-left: 20px; color: #6a9955;"># Instance attributes (unique to each student)</div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">name</span>, <span style="color: #9cdcfe;">grade</span>):
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">name</span> = <span style="color: #9cdcfe;">name</span>    <span style="color: #6a9955;"># Instance attribute</span>
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">grade</span> = <span style="color: #9cdcfe;">grade</span>  <span style="color: #6a9955;"># Instance attribute</span>
+                </div>
+                <br>
+                <div style="color: #9cdcfe;">student1</span> = <span style="color: #dcdcaa;">Student</span>(<span style="color: #ce9178;">"Vinay"</span>, <span style="color: #ce9178;">"A"</span>)
+                </div>
+                <div style="color: #9cdcfe;">student2</span> = <span style="color: #dcdcaa;">Student</span>(<span style="color: #ce9178;">"Priya"</span>, <span style="color: #ce9178;">"B"</span>)
+                </div>
+                <br>
+                <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">student1</span>.<span style="color: #9cdcfe;">school</span>)  <span style="color: #6a9955;"># Same for all</span>
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">student2</span>.<span style="color: #9cdcfe;">school</span>)  <span style="color: #6a9955;"># Same for all</span>
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">student1</span>.<span style="color: #9cdcfe;">name</span>)    <span style="color: #6a9955;"># Different for each</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a BankAccount class with __init__:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">BankAccount</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">account_holder</span>, <span style="color: #9cdcfe;">balance</span>=<span style="color: #b5cea8;">0</span>):<br>
+                <span style="margin-left: 40px; color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">holder</span> = <span style="color: #9cdcfe;">account_holder</span><br>
+                <span style="margin-left: 40px; color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">balance</span> = <span style="color: #9cdcfe;">balance</span><br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Account created for {self.holder} with ${self.balance}"</span>)<br>
+                <br>
+                <span style="color: #6a9955;"># Create accounts</span><br>
+                <span style="color: #9cdcfe;">account1</span> = <span style="color: #dcdcaa;">BankAccount</span>(<span style="color: #ce9178;">"Vinay"</span>, <span style="color: #b5cea8;">1000</span>)<br>
+                <span style="color: #9cdcfe;">account2</span> = <span style="color: #dcdcaa;">BankAccount</span>(<span style="color: #ce9178;">"Priya"</span>)  <span style="color: #6a9955;"># Uses default balance</span><br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">account1</span>.<span style="color: #9cdcfe;">balance</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">account2</span>.<span style="color: #9cdcfe;">holder</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 3: Methods (Functions in Classes) -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #FF9800; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #F57C00; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #FFF3E0; padding-bottom: 10px;">⚙️ Topic 3: Methods (Functions in Classes)</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">Methods are functions defined inside a class. They always take <code class="highlight-word" style="background: #FFF3E0; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #F57C00;">self</code> as their first parameter, which gives them access to the object's own attributes.</p>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Class with Multiple Methods</h4>
+            <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Person</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">name</span>, <span style="color: #9cdcfe;">age</span>):
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">name</span> = <span style="color: #9cdcfe;">name</span>
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">age</span> = <span style="color: #9cdcfe;">age</span>
+            </div>
+            <br>
+            <div style="margin-left: 20px; color: #6a9955;"># This is a method</div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">greet</span>(<span style="color: #9cdcfe;">self</span>):
+            </div>
+            <div style="margin-left: 40px; color: #6a9955;"># 'self.name' accesses the object's own name</div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Hello, my name is {self.name} and I am {self.age} years old."</span>)
+            </div>
+            <br>
+            <div style="margin-left: 20px; color: #6a9955;"># Another method that updates attributes</div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">have_birthday</span>(<span style="color: #9cdcfe;">self</span>):
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">age</span> += <span style="color: #b5cea8;">1</span>
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Happy Birthday {self.name}! You are now {self.age}."</span>)
+            </div>
+            <br>
+            <div style="color: #9cdcfe;">p1</span> = <span style="color: #dcdcaa;">Person</span>(<span style="color: #ce9178;">"Vinay"</span>, <span style="color: #b5cea8;">23</span>)
+            </div>
+            <div style="color: #9cdcfe;">p1</span>.<span style="color: #dcdcaa;">greet</span>() <span style="color: #6a9955;"># Call the method on the object</span>
+            </div>
+            <div style="color: #9cdcfe;">p1</span>.<span style="color: #dcdcaa;">have_birthday</span>()
+            </div>
+            <div style="color: #9cdcfe;">p1</span>.<span style="color: #dcdcaa;">greet</span>()
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># Hello, my name is Vinay and I am 23 years old.</div>
+            <div style="color: #6a9955;"># Happy Birthday Vinay! You are now 24.</div>
+            <div style="color: #6a9955;"># Hello, my name is Vinay and I am 24 years old.</div>
+        </div>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">💡 Method Types:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Calculator</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>):
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">result</span> = <span style="color: #b5cea8;">0</span>
+                </div>
+                <br>
+                <div style="margin-left: 20px; color: #6a9955;"># Instance method (uses self)</div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">add</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">x</span>):
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">result</span> += <span style="color: #9cdcfe;">x</span>
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">return</span> <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">result</span>
+                </div>
+                <br>
+                <div style="margin-left: 20px; color: #6a9955;"># Static method (no self, uses @staticmethod)</div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">@staticmethod</span>
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">multiply</span>(<span style="color: #9cdcfe;">a</span>, <span style="color: #9cdcfe;">b</span>):
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">return</span> <span style="color: #9cdcfe;">a</span> * <span style="color: #9cdcfe;">b</span>
+                </div>
+                <br>
+                <div style="color: #9cdcfe;">calc</span> = <span style="color: #dcdcaa;">Calculator</span>()
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">calc</span>.<span style="color: #dcdcaa;">add</span>(<span style="color: #b5cea8;">5</span>))        <span style="color: #6a9955;"># Instance method</span>
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #dcdcaa;">Calculator</span>.<span style="color: #dcdcaa;">multiply</span>(<span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">4</span>)) <span style="color: #6a9955;"># Static method</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Enhance the BankAccount class with methods:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">BankAccount</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">holder</span>, <span style="color: #9cdcfe;">balance</span>=<span style="color: #b5cea8;">0</span>):<br>
+                <span style="margin-left: 40px; color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">holder</span> = <span style="color: #9cdcfe;">holder</span><br>
+                <span style="margin-left: 40px; color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">balance</span> = <span style="color: #9cdcfe;">balance</span><br>
+                <br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">deposit</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">amount</span>):<br>
+                <span style="margin-left: 40px; color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">balance</span> += <span style="color: #9cdcfe;">amount</span><br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Deposited ${amount}. New balance: ${self.balance}"</span>)<br>
+                <br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">withdraw</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">amount</span>):<br>
+                <span style="margin-left: 40px; color: #569cd6;">if</span> <span style="color: #9cdcfe;">amount</span> <= <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">balance</span>:<br>
+                <span style="margin-left: 60px; color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">balance</span> -= <span style="color: #9cdcfe;">amount</span><br>
+                <span style="margin-left: 60px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Withdrew ${amount}. New balance: ${self.balance}"</span>)<br>
+                <span style="margin-left: 40px; color: #569cd6;">else</span>:<br>
+                <span style="margin-left: 60px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Insufficient funds!"</span>)<br>
+                <br>
+                <span style="color: #9cdcfe;">account</span> = <span style="color: #dcdcaa;">BankAccount</span>(<span style="color: #ce9178;">"Vinay"</span>, <span style="color: #b5cea8;">500</span>)<br>
+                <span style="color: #9cdcfe;">account</span>.<span style="color: #dcdcaa;">deposit</span>(<span style="color: #b5cea8;">200</span>)<br>
+                <span style="color: #9cdcfe;">account</span>.<span style="color: #dcdcaa;">withdraw</span>(<span style="color: #b5cea8;">100</span>)<br>
+                <span style="color: #9cdcfe;">account</span>.<span style="color: #dcdcaa;">withdraw</span>(<span style="color: #b5cea8;">1000</span>)  <span style="color: #6a9955;"># Should show error</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 4: Inheritance -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #9C27B0; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #7B1FA2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #F3E5F5; padding-bottom: 10px;">👨‍👧‍👦 Topic 4: Inheritance</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">Inheritance allows us to define a new class (the <strong>child class</strong>) that inherits all the methods and attributes from another class (the <strong>parent class</strong>).</p>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">This is the "is-a" relationship (e.g., a 'Dog' <em>is an</em> 'Animal'). It promotes code reuse and creates hierarchical relationships.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #F3E5F5, #E1BEE7); padding: 20px; border-radius: 10px; border: 2px dashed #9C27B0; margin: 20px 0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 15px; font-size: 18px;">💡 Inheritance Syntax:</h4>
+            <p style="color: #555; margin: 0;">Use <code>class ChildClass(ParentClass):</code> to create inheritance. The child class gets all attributes and methods from the parent.</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Basic Inheritance</h4>
+            <div style="color: #6a9955;"># Parent class (base class)</div>
+            <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Animal</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">name</span>):
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">name</span> = <span style="color: #9cdcfe;">name</span>
+            </div>
+            <br>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">speak</span>(<span style="color: #9cdcfe;">self</span>):
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Some generic animal sound"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Child class (inherits from Animal)</div>
+            <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Dog</span>(<span style="color: #dcdcaa;">Animal</span>):
+            </div>
+            <div style="margin-left: 20px; color: #6a9955;"># It gets __init__ and self.name from Animal for free!</div>
+            <br>
+            <div style="margin-left: 20px; color: #6a9955;"># We can also OVERRIDE a method</div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">speak</span>(<span style="color: #9cdcfe;">self</span>):
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{self.name} says Woof!"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Another child class</div>
+            <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Cat</span>(<span style="color: #dcdcaa;">Animal</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">speak</span>(<span style="color: #9cdcfe;">self</span>):
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{self.name} says Meow!"</span>)
+            </div>
+            <br>
+            <div style="color: #9cdcfe;">my_dog</span> = <span style="color: #dcdcaa;">Dog</span>(<span style="color: #ce9178;">"Buddy"</span>)
+            </div>
+            <div style="color: #9cdcfe;">my_cat</span> = <span style="color: #dcdcaa;">Cat</span>(<span style="color: #ce9178;">"Whiskers"</span>)
+            </div>
+            <div style="color: #9cdcfe;">my_dog</span>.<span style="color: #dcdcaa;">speak</span>() <span style="color: #6a9955;"># Calls the Dog's version of speak()</span>
+            </div>
+            <div style="color: #9cdcfe;">my_cat</span>.<span style="color: #dcdcaa;">speak</span>() <span style="color: #6a9955;"># Calls the Cat's version of speak()</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># Buddy says Woof!</div>
+            <div style="color: #6a9955;"># Whiskers says Meow!</div>
+        </div>
+        
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">💡 Advanced Inheritance Features:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Vehicle</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">brand</span>):
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">brand</span> = <span style="color: #9cdcfe;">brand</span>
+                </div>
+                <br>
+                <div style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Car</span>(<span style="color: #dcdcaa;">Vehicle</span>):
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">brand</span>, <span style="color: #9cdcfe;">model</span>):
+                </div>
+                <div style="margin-left: 40px; color: #6a9955;"># Call parent's __init__ using super()</div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">super</span>().<span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">brand</span>)
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">model</span> = <span style="color: #9cdcfe;">model</span>
+                </div>
+                <br>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">info</span>(<span style="color: #9cdcfe;">self</span>):
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"This is a {self.brand} {self.model}"</span>)
+                </div>
+                <br>
+                <div style="color: #9cdcfe;">my_car</span> = <span style="color: #dcdcaa;">Car</span>(<span style="color: #ce9178;">"Toyota"</span>, <span style="color: #ce9178;">"Corolla"</span>)
+                </div>
+                <div style="color: #9cdcfe;">my_car</span>.<span style="color: #dcdcaa;">info</span>()
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a inheritance hierarchy for employees:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Employee</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">__init__</span>(<span style="color: #9cdcfe;">self</span>, <span style="color: #9cdcfe;">name</span>, <span style="color: #9cdcfe;">salary</span>):<br>
+                <span style="margin-left: 40px; color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">name</span> = <span style="color: #9cdcfe;">name</span><br>
+                <span style="margin-left: 40px; color: #9cdcfe;">self</span>.<span style="color: #9cdcfe;">salary</span> = <span style="color: #9cdcfe;">salary</span><br>
+                <br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">work</span>(<span style="color: #9cdcfe;">self</span>):<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{self.name} is working"</span>)<br>
+                <br>
+                <span style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Manager</span>(<span style="color: #dcdcaa;">Employee</span>):<br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">work</span>(<span style="color: #9cdcfe;">self</span>):<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{self.name} is managing the team"</span>)<br>
+                <br>
+                <span style="color: #569cd6;">class</span> <span style="color: #dcdcaa;">Developer</span>(<span style="color: #dcdcaa;">Employee</span>):<br>
+                <span style="margin-left: 20px; color: #569cd6;">def</span> <span style="color: #dcdcaa;">work</span>(<span style="color: #9cdcfe;">self</span>):<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{self.name} is writing code"</span>)<br>
+                <br>
+                <span style="color: #9cdcfe;">manager</span> = <span style="color: #dcdcaa;">Manager</span>(<span style="color: #ce9178;">"Alice"</span>, <span style="color: #b5cea8;">80000</span>)<br>
+                <span style="color: #9cdcfe;">dev</span> = <span style="color: #dcdcaa;">Developer</span>(<span style="color: #ce9178;">"Bob"</span>, <span style="color: #b5cea8;">60000</span>)<br>
+                <span style="color: #9cdcfe;">manager</span>.<span style="color: #dcdcaa;">work</span>()<br>
+                <span style="color: #9cdcfe;">dev</span>.<span style="color: #dcdcaa;">work</span>()<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Manager salary: ${manager.salary}"</span>)
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <!-- MARPU: Okka editor matrame -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">Practice Editor</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorMain;
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'oop'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (KOTTA STARTER CODE) ----------
+            {
+                title: "Question 1: Define a Class",
+                description: "Define an empty class named <code>Car</code>. Use the <code>pass</code> statement inside it to avoid an error. Then, create an object <code>my_car</code> from this class.",
+                starterCode: "# Define the Car class\nclass Car:\n    \n\n# Create an object from the class\nmy_car = Car()\nprint(type(my_car))",
+                expectedOutput: "<class '__main__.Car'>"
+            },
+            {
+                title: "Question 2: The <code>__init__</code> Method",
+                description: "Define a class <code>Person</code>. Add an <code>__init__</code> method that takes <code>name</code> as a parameter and sets it as an attribute <code>self.name</code>.",
+                starterCode: "class Person:\n    # Define the __init__ method\n    def \n        \n\n# Create an object and print its name\np1 = Person(\"Ravi\")\nprint(p1.name)",
+                expectedOutput: "Ravi"
+            },
+            {
+                title: "Question 3: Class Attribute",
+                description: "Define a class <code>Dog</code>. Add a *class attribute* <code>species = \"Canine\"</code> (outside of any method). Create an object <code>my_dog</code> and print its <code>species</code>.",
+                starterCode: "class Dog:\n    # Add a class attribute\n    species = \n\nmy_dog = Dog()\nprint(my_dog.species)",
+                expectedOutput: "Canine"
+            },
+            {
+                title: "Question 4: Instance Method",
+                description: "Define a class <code>Book</code> with an <code>__init__</code> that sets <code>self.title</code>. Add a method <code>show_title(self)</code> that prints the book's title.",
+                starterCode: "class Book:\n    def __init__(self, title):\n        self.title = title\n    \n    # Define the show_title method\n    def \n        \n\nmy_book = Book(\"Python 101\")\nmy_book.show_title()",
+                expectedOutput: "Python 101"
+            },
+            {
+                title: "Question 5: Method with Parameters",
+                description: "Define a class <code>Calculator</code>. Add a method <code>add(self, a, b)</code> that prints the sum of a and b.",
+                starterCode: "class Calculator:\n    # Define the add method\n    def \n        \n\ncalc = Calculator()\ncalc.add(10, 5)",
+                expectedOutput: "15"
+            },
+            {
+                title: "Question 6: Using <code>self</code>",
+                description: "Define a class <code>Counter</code>. The <code>__init__</code> should set <code>self.count = 0</code>. Add a method <code>increment(self)</code> that adds 1 to <code>self.count</code>.",
+                starterCode: "class Counter:\n    def __init__(self):\n        self.count = 0\n    \n    def increment(self):\n        # Increment self.count\n        \n\n# Test the counter\nc = Counter()\nc.increment()\nc.increment()\nprint(c.count)",
+                expectedOutput: "2"
+            },
+            {
+                title: "Question 7: <code>return</code> from a Method",
+                description: "Modify the <code>add(self, a, b)</code> method from Q5 to <code>return</code> the sum instead of printing it. Print the returned value.",
+                starterCode: "class Calculator:\n    def add(self, a, b):\n        # Return the sum\n        \n\ncalc = Calculator()\nresult = calc.add(20, 25)\nprint(result)",
+                expectedOutput: "45"
+            },
+            {
+                title: "Question 8: Basic Inheritance (Parent)",
+                description: "Define a parent class <code>Animal</code> with an <code>__init__(self, name)</code> that sets <code>self.name</code> and a method <code>speak(self)</code> that just uses <code>pass</code>.",
+                starterCode: "# Define the parent class\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    \n    def speak(self):\n        pass\n\n# This code just checks if the class is defined\nprint(\"Animal class defined\")",
+                expectedOutput: "Animal class defined"
+            },
+            {
+                title: "Question 9: Basic Inheritance (Child)",
+                description: "Given the <code>Animal</code> class, define a *child class* <code>Cat</code> that inherits from it. The <code>Cat</code> class should override the <code>speak(self)</code> method to print 'Meow'.",
+                starterCode: "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        pass\n\n# Define the Cat class inheriting from Animal\nclass Cat(Animal):\n    # Override the speak method\n    def \n        \n\nmy_cat = Cat(\"Whiskers\")\nmy_cat.speak()",
+                expectedOutput: "Meow"
+            },
+            {
+                title: "Question 10: <code>super()</code>",
+                description: "Define a <code>Dog</code> class that inherits from <code>Animal</code>. Its <code>__init__</code> should take <code>name</code> and <code>breed</code>. It must call the parent's <code>__init__</code> using <code>super()</code> to set the name.",
+                starterCode: "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        # Call the parent's __init__ using super()\n        \n        self.breed = breed\n\nmy_dog = Dog(\"Buddy\", \"Golden\")\nprint(my_dog.name)\nprint(my_dog.breed)",
+                expectedOutput: "Buddy\nGolden"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: <code>__str__</code> Method",
+                description: "The <code>__str__</code> method controls what <code>print(object)</code> shows. Add a <code>__str__</code> method to the <code>Book</code> class to return 'Title: [title]'.",
+                starterCode: "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n    \n    # Define the __str__ method\n    def \n        \n\nbook1 = Book(\"1984\", \"Orwell\")\nprint(book1)",
+                expectedOutput: "Title: 1984"
+            },
+            {
+                title: "Question 12: <code>__repr__</code> Method",
+                description: "The <code>__repr__</code> method is for developers, showing how to recreate the object. Add a <code>__repr__</code> method to return 'Book(title, author)'.",
+                starterCode: "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n    \n    # Define the __repr__ method\n    def \n        \n\nbook1 = Book(\"1984\", \"Orwell\")\nprint(repr(book1))",
+                expectedOutput: "Book(1984, Orwell)"
+            },
+            {
+                title: "Question 13: Class vs Instance Attribute",
+                description: "What is the output of this code? <code>all_cars</code> is a class attribute (shared), <code>self.make</code> is an instance attribute (unique).",
+                starterCode: "class Car:\n    all_cars = [] # Class attribute\n\n    def __init__(self, make):\n        self.make = make # Instance attribute\n        Car.all_cars.append(self.make)\n\nc1 = Car(\"Ford\")\nc2 = Car(\"Tesla\")\n\nprint(c1.make)\nprint(Car.all_cars)",
+                expectedOutput: "Ford\n['Ford', 'Tesla']"
+            },
+            {
+                title: "Question 14: Inheritance with <code>super()</code> (Complex)",
+                description: "<code>Employee</code> inherits from <code>Person</code>. Call the parent's <code>greet</code> method *inside* the child's <code>greet</code> method using <code>super().greet()</code>.",
+                starterCode: "class Person:\n    def __init__(self, name):\n        self.name = name\n    def greet(self):\n        print(f\"Hello, I am {self.name}\")\n\nclass Employee(Person):\n    def greet(self):\n        # Call parent's greet method first\n        \n        print(\"I am an Employee.\")\n\ne = Employee(\"Ana\")\ne.greet()",
+                expectedOutput: "Hello, I am Ana\nI am an Employee."
+            },
+            {
+                title: "Question 15: <code>@property</code> (Getter)",
+                description: "A <code>@property</code> lets you treat a method like an attribute. Define a <code>Circle</code> class. Use a <code>@property</code> for <code>area</code> that calculates and returns it.",
+                starterCode: "import math\nclass Circle:\n    def __init__(self, radius):\n        self.radius = radius\n    \n    @property\n    def area(self):\n        # Calculate and return area\n        \n\nc = Circle(10)\nprint(f\"{c.area:.2f}\") # Note: no () when calling",
+                expectedOutput: "314.16"
+            },
+            {
+                title: "Question 16: <code>@staticmethod</code>",
+                description: "A <code>@staticmethod</code> is a method that belongs to the class but doesn't use <code>self</code>. Define a static method <code>add(a, b)</code> inside <code>MyMath</code>.",
+                starterCode: "class MyMath:\n    @staticmethod\n    def add(a, b):\n        \n\n# Call it on the class itself\nprint(MyMath.add(5, 10))",
+                expectedOutput: "15"
+            },
+            {
+                title: "Question 17: <code>@classmethod</code>",
+                description: "A <code>@classmethod</code> gets the class (<code>cls</code>) as the first argument, not <code>self</code>. Use it to create an alternative constructor <code>from_birth_year</code>.",
+                starterCode: "import datetime\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n    \n    @classmethod\n    def from_birth_year(cls, name, year):\n        age = datetime.date.today().year - year\n        return cls(name, age) # Returns a new Person object\n\n# Create an object using the class method\np = Person.from_birth_year(\"Ravi\", 2000)\nprint(f\"{p.name}: {p.age}\")",
+                expectedOutput: "Ravi: 25" // Assuming current year is 2025
+            },
+            {
+                title: "Question 18: Multiple Inheritance",
+                description: "A class can inherit from multiple parents. <code>Bat</code> inherits from <code>Mammal</code> and <code>WingedAnimal</code>. What is the output when <code>b.fly()</code> is called?",
+                starterCode: "class Mammal:\n    def feed_milk(self):\n        print(\"Feeding milk\")\n\nclass WingedAnimal:\n    def fly(self):\n        print(\"Flying high\")\n\nclass Bat(Mammal, WingedAnimal):\n    pass\n\nb = Bat()\nb.fly()",
+                expectedOutput: "Flying high"
+            },
+            {
+                title: "Question 19: <code>__len__</code> method",
+                description: "Implement the <code>__len__</code> dunder method for the <code>Playlist</code> class so that <code>len(p)</code> returns the number of songs.",
+                starterCode: "class Playlist:\n    def __init__(self, songs):\n        self.songs = songs\n    \n    # Implement the __len__ method\n    def \n        \n\np = Playlist([\"Song 1\", \"Song 2\", \"Song 3\"])\nprint(len(p))",
+                expectedOutput: "3"
+            },
+            {
+                title: "Question 20: <code>__getitem__</code> method",
+                description: "Implement <code>__getitem__(self, index)</code> to allow list-like indexing (e.g., <code>p[1]</code>) on the <code>Playlist</code> class, returning the song at that index.",
+                starterCode: "class Playlist:\n    def __init__(self, songs):\n        self.songs = songs\n    \n    # Implement the __getitem__ method\n    def \n        \n\np = Playlist([\"Song 1\", \"Song 2\", \"Song 3\"])\nprint(p[1]) # This should now work",
+                expectedOutput: "Song 2"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    matchBrackets: true,
+                    autoCloseBrackets: true,
+                    keyMap: "sublime",
+                    extraKeys: {
+                        "Ctrl-Enter": function(cm) { runCode(); }
+                    }
+                });
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                // Ee call ippudu loadUserProgress nunchi vastundi.
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            // User progress lo unna highest question kanna ee question number takkuva ayithe,
+            // "Next" button ni enable chey (ante, ee question already solve chesaru)
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.oop = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            if (!editorMain) { return; }
+            
+            const code = editorMain.getValue(); 
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const expected = practiceQuestions[questionIndex].expectedOutput.trim();
+                const received = data.stdout ? data.stdout.trim() : "";
+                
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                        <span>Execution completed with errors</span>
+                    </div>`;
+                    showToast("Error! Check the console output.", "error"); // KOTTA: Toast
+                
+                } else if (expected && received.endsWith(expected)) { // MARPU: .endsWith() tho check
+                    // KOTTA: Correct Answer
+                    statusDiv.innerHTML = `<div class="execution-status success">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>Correct Answer! Output matches.</span>
+                    </div>`;
+                    
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    showToast("Correct! Progress saved.", "success"); // KOTTA: Toast
+                    
+                    // KOTTA: Progress ni save chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+
+                } else {
+                    // KOTTA: Output doesn't match
+                    statusDiv.innerHTML = `<div class="execution-status running"> <!-- Yellow color -->
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15h.506a1.75 1.75 0 001.74-1.13l-.46-2.065a.25.25 0 01.244-.304H13a.75.75 0 000-1.5H9z" clip-rule="evenodd" /></svg>
+                        <span>Execution successful, but output does not match expected answer.</span>
+                    </div>`;
+                    showToast("Output does not match. Try again!", "warning"); // KOTTA: Toast
+                }
+                
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                    <span>Failed to execute code</span>
+                </div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (typeof text === 'string' && (text.startsWith('<table') || text.includes('...'))) {
+                return text;
+            }
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

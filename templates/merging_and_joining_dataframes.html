@@ -1,0 +1,978 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Merging & Joining{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Merging and Joining DataFrames</h1>
+            <p>Combine multiple datasets using <code>pd.concat()</code> and various <code>pd.merge()</code> joins.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" /></svg>Data Science</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Intermediate</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>45 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+        <div id="theory-content" class="tab-content" style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    
+    <!-- Topic 1: Combining DataFrames -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #4CAF50; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #2E7D32; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E8F5E8; padding-bottom: 10px;">🔗 Topic 1: Combining DataFrames</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">In real-world data science, information is rarely stored in a single table. You often need to combine data from multiple tables (DataFrames) based on a common key or index.</p>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #BBDEFB;">
+            <h4 style="color: #1565C0; margin-bottom: 15px;">📊 Common Data Combination Scenarios:</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">Concatenation</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Stacking DataFrames vertically or horizontally<br><em>Same structure, different data</em></p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">Merging</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Database-style joins on common columns<br><em>Different structures, related data</em></p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">💡 When to Use Each Method:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><strong>pd.concat()</strong> - When DataFrames have <strong>same columns</strong> (stack rows) or <strong>same index</strong> (stack columns)</li>
+                <li><strong>pd.merge()</strong> - When DataFrames have <strong>related data</strong> in different columns that you want to combine</li>
+                <li><strong>pd.join()</strong> - When combining DataFrames based on their <strong>index</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Topic 2: pd.concat() - Stacking Data -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #2196F3; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #1976D2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E3F2FD; padding-bottom: 10px;">📚 Topic 2: <code style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; color: #1976D2;">pd.concat()</code> - Stacking Data</h2>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E3F2FD, #BBDEFB); padding: 20px; border-radius: 10px; border: 2px dashed #2196F3; margin: 20px 0;">
+            <h4 style="color: #1565C0; margin-bottom: 15px; font-size: 18px;">💡 pd.concat() Purpose:</h4>
+            <p style="color: #555; margin: 0;">The <code class="highlight-word" style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #1565C0;">pd.concat()</code> function is used to join DataFrames along an axis. It's best used for stacking or tiling data, where the DataFrames share column names (stacking rows) or index (tiling columns).</p>
+        </div>
+        
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h3 style="color: #2E7D32; margin-bottom: 15px;">📈 Concatenating Rows (<code>axis=0</code>)</h3>
+            <p style="color: #555; margin-bottom: 15px;">If two DataFrames have the same columns, use <code>axis=0</code> (default) to stack them on top of each other. This is like adding more rows to your dataset.</p>
+            
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #569cd6;">import</span> <span style="color: #9cdcfe;">pandas</span> <span style="color: #569cd6;">as</span> <span style="color: #9cdcfe;">pd</span>
+                </div>
+                <br>
+                <div style="color: #9cdcfe;">df1</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'A'</span>: [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>], <span style="color: #ce9178;">'B'</span>: [<span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">4</span>]})
+                </div>
+                <div style="color: #9cdcfe;">df2</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'A'</span>: [<span style="color: #b5cea8;">5</span>, <span style="color: #b5cea8;">6</span>], <span style="color: #ce9178;">'B'</span>: [<span style="color: #b5cea8;">7</span>, <span style="color: #b5cea8;">8</span>]})
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Concatenate rows (axis=0 is default)</div>
+                <div style="color: #9cdcfe;">result_rows</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">concat</span>([<span style="color: #9cdcfe;">df1</span>, <span style="color: #9cdcfe;">df2</span>], <span style="color: #9cdcfe;">axis</span>=<span style="color: #b5cea8;">0</span>)
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">result_rows</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Output:</div>
+                <div style="color: #6a9955;">#    A  B</div>
+                <div style="color: #6a9955;"># 0  1  3</div>
+                <div style="color: #6a9955;"># 1  2  4</div>
+                <div style="color: #6a9955;"># 0  5  7</div>
+                <div style="color: #6a9955;"># 1  6  8</div>
+            </div>
+        </div>
+
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h3 style="color: #E65100; margin-bottom: 15px;">📊 Concatenating Columns (<code>axis=1</code>)</h3>
+            <p style="color: #555; margin-bottom: 15px;">If two DataFrames have the same index (row labels), use <code>axis=1</code> to place them side-by-side. This is like adding more columns to your dataset.</p>
+            
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #9cdcfe;">df_left</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'A'</span>: [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>]}, <span style="color: #9cdcfe;">index</span>=[<span style="color: #ce9178;">'x'</span>, <span style="color: #ce9178;">'y'</span>])
+                </div>
+                <div style="color: #9cdcfe;">df_right</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'B'</span>: [<span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">4</span>]}, <span style="color: #9cdcfe;">index</span>=[<span style="color: #ce9178;">'x'</span>, <span style="color: #ce9178;">'y'</span>])
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Concatenate columns</div>
+                <div style="color: #9cdcfe;">result_cols</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">concat</span>([<span style="color: #9cdcfe;">df_left</span>, <span style="color: #9cdcfe;">df_right</span>], <span style="color: #9cdcfe;">axis</span>=<span style="color: #b5cea8;">1</span>)
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">result_cols</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Output:</div>
+                <div style="color: #6a9955;">#    A  B</div>
+                <div style="color: #6a9955;"># x  1  3</div>
+                <div style="color: #6a9955;"># y  2  4</div>
+            </div>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">💡 Advanced concat() Parameters:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #6a9955;"># Ignore original indexes and create new one</div>
+                <div style="color: #9cdcfe;">result</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">concat</span>([<span style="color: #9cdcfe;">df1</span>, <span style="color: #9cdcfe;">df2</span>], <span style="color: #9cdcfe;">ignore_index</span>=<span style="color: #569cd6;">True</span>)
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">result</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Add keys to identify source of each row</div>
+                <div style="color: #9cdcfe;">result</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">concat</span>([<span style="color: #9cdcfe;">df1</span>, <span style="color: #9cdcfe;">df2</span>], <span style="color: #9cdcfe;">keys</span>=[<span style="color: #ce9178;">'first'</span>, <span style="color: #ce9178;">'second'</span>])
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">result</span>)
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Combine sales data from different quarters:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">q1_sales</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<br>
+                <span style="margin-left: 20px; color: #ce9178;">'Product'</span>: [<span style="color: #ce9178;">'A'</span>, <span style="color: #ce9178;">'B'</span>],<br>
+                <span style="margin-left: 20px; color: #ce9178;">'Q1_Sales'</span>: [<span style="color: #b5cea8;">100</span>, <span style="color: #b5cea8;">150</span>]<br>
+                })<br>
+                <br>
+                <span style="color: #9cdcfe;">q2_sales</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<br>
+                <span style="margin-left: 20px; color: #ce9178;">'Product'</span>: [<span style="color: #ce9178;">'A'</span>, <span style="color: #ce9178;">'B'</span>],<br>
+                <span style="margin-left: 20px; color: #ce9178;">'Q2_Sales'</span>: [<span style="color: #b5cea8;">120</span>, <span style="color: #b5cea8;">180</span>]<br>
+                })<br>
+                <br>
+                <span style="color: #6a9955;"># Combine columns side by side</span><br>
+                <span style="color: #9cdcfe;">combined</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">concat</span>([<span style="color: #9cdcfe;">q1_sales</span>, <span style="color: #9cdcfe;">q2_sales</span>], <span style="color: #9cdcfe;">axis</span>=<span style="color: #b5cea8;">1</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">combined</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 3: pd.merge() - Database-style Joins -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #FF9800; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #F57C00; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #FFF3E0; padding-bottom: 10px;">🔄 Topic 3: <code style="background: #FFF3E0; padding: 2px 8px; border-radius: 4px; color: #F57C00;">pd.merge()</code> - Database-style Joins</h2>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #FFF3E0, #FFCC80); padding: 20px; border-radius: 10px; border: 2px dashed #FF9800; margin: 20px 0;">
+            <h4 style="color: #E65100; margin-bottom: 15px; font-size: 18px;">💡 pd.merge() Purpose:</h4>
+            <p style="color: #555; margin: 0;">The <code class="highlight-word" style="background: #FFF3E0; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #E65100;">pd.merge()</code> function is the primary way to combine DataFrames based on the values in common columns (like joining tables in SQL).</p>
+        </div>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #BBDEFB;">
+            <h4 style="color: #1565C0; margin-bottom: 15px;">📝 Merge Syntax:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace; text-align: center;">
+                <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">merge</span>(<span style="color: #9cdcfe;">left_df</span>, <span style="color: #9cdcfe;">right_df</span>, <span style="color: #9cdcfe;">on</span>=<span style="color: #ce9178;">'key_column'</span>, <span style="color: #9cdcfe;">how</span>=<span style="color: #ce9178;">'join_type'</span>)
+            </div>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 25px; border-radius: 10px; margin: 20px 0; border: 2px solid #E1BEE7;">
+            <h3 style="color: #7B1FA2; margin-bottom: 20px; text-align: center;">🎯 Types of Joins (<code>how</code> parameter)</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">how='inner'</code>
+                    <p style="margin: 8px 0 0 0; color: #555;"><strong>Default:</strong> Only keeps rows where key exists in <strong>both</strong> DataFrames<br><em>(Intersection)</em></p>
+                </div>
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">how='left'</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Keeps <strong>all rows</strong> from left DataFrame<br><em>Adds matching rows from right</em></p>
+                </div>
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">how='right'</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Keeps <strong>all rows</strong> from right DataFrame<br><em>Adds matching rows from left</em></p>
+                </div>
+                <div style="background: #E1BEE7; padding: 15px; border-radius: 8px;">
+                    <code style="background: #7B1FA2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">how='outer'</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Keeps <strong>all rows</strong> from both DataFrames<br><em>(Union)</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Different Join Types</h4>
+            <div style="color: #6a9955;"># Create sample DataFrames</div>
+            <div style="color: #9cdcfe;">users</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'ID'</span>: [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">3</span>], <span style="color: #ce9178;">'Name'</span>: [<span style="color: #ce9178;">'A'</span>, <span style="color: #ce9178;">'B'</span>, <span style="color: #ce9178;">'C'</span>]})
+            </div>
+            <div style="color: #9cdcfe;">orders</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'ID'</span>: [<span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">4</span>], <span style="color: #ce9178;">'Item'</span>: [<span style="color: #ce9178;">'X'</span>, <span style="color: #ce9178;">'Y'</span>, <span style="color: #ce9178;">'Z'</span>]})
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Inner Join (Match in both)</div>
+            <div style="color: #9cdcfe;">inner</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">merge</span>(<span style="color: #9cdcfe;">users</span>, <span style="color: #9cdcfe;">orders</span>, <span style="color: #9cdcfe;">on</span>=<span style="color: #ce9178;">'ID'</span>, <span style="color: #9cdcfe;">how</span>=<span style="color: #ce9178;">'inner'</span>)
+            </div>
+            <div style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"--- Inner Join ---"</span>)
+            </div>
+            <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">inner</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Left Join (Keep all users)</div>
+            <div style="color: #9cdcfe;">left</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">merge</span>(<span style="color: #9cdcfe;">users</span>, <span style="color: #9cdcfe;">orders</span>, <span style="color: #9cdcfe;">on</span>=<span style="color: #ce9178;">'ID'</span>, <span style="color: #9cdcfe;">how</span>=<span style="color: #ce9178;">'left'</span>)
+            </div>
+            <div style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"\n--- Left Join ---"</span>)
+            </div>
+            <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">left</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Right Join (Keep all orders)</div>
+            <div style="color: #9cdcfe;">right</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">merge</span>(<span style="color: #9cdcfe;">users</span>, <span style="color: #9cdcfe;">orders</span>, <span style="color: #9cdcfe;">on</span>=<span style="color: #ce9178;">'ID'</span>, <span style="color: #9cdcfe;">how</span>=<span style="color: #ce9178;">'right'</span>)
+            </div>
+            <div style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"\n--- Right Join ---"</span>)
+            </div>
+            <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">right</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Outer Join (Keep all records)</div>
+            <div style="color: #9cdcfe;">outer</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">merge</span>(<span style="color: #9cdcfe;">users</span>, <span style="color: #9cdcfe;">orders</span>, <span style="color: #9cdcfe;">on</span>=<span style="color: #ce9178;">'ID'</span>, <span style="color: #9cdcfe;">how</span>=<span style="color: #ce9178;">'outer'</span>)
+            </div>
+            <div style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"\n--- Outer Join ---"</span>)
+            </div>
+            <div style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">outer</span>)
+            </div>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">💡 Advanced Merge Features:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #6a9955;"># Merge on multiple columns</div>
+                <div style="color: #9cdcfe;">df1</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'A'</span>: [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>], <span style="color: #ce9178;">'B'</span>: [<span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">4</span>], <span style="color: #ce9178;">'key'</span>: [<span style="color: #ce9178;">'x'</span>, <span style="color: #ce9178;">'y'</span>]})
+                </div>
+                <div style="color: #9cdcfe;">df2</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'C'</span>: [<span style="color: #b5cea8;">5</span>, <span style="color: #b5cea8;">6</span>], <span style="color: #ce9178;">'D'</span>: [<span style="color: #b5cea8;">7</span>, <span style="color: #b5cea8;">8</span>], <span style="color: #ce9178;">'key'</span>: [<span style="color: #ce9178;">'x'</span>, <span style="color: #ce9178;">'y'</span>]})
+                </div>
+                <div style="color: #9cdcfe;">result</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">merge</span>(<span style="color: #9cdcfe;">df1</span>, <span style="color: #9cdcfe;">df2</span>, <span style="color: #9cdcfe;">on</span>=<span style="color: #ce9178;">'key'</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Merge when column names are different</div>
+                <div style="color: #9cdcfe;">df3</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'ID'</span>: [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>], <span style="color: #ce9178;">'Value'</span>: [<span style="color: #b5cea8;">10</span>, <span style="color: #b5cea8;">20</span>]})
+                </div>
+                <div style="color: #9cdcfe;">df4</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<span style="color: #ce9178;">'UserID'</span>: [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>], <span style="color: #ce9178;">'Name'</span>: [<span style="color: #ce9178;">'A'</span>, <span style="color: #ce9178;">'B'</span>]})
+                </div>
+                <div style="color: #9cdcfe;">result</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">merge</span>(<span style="color: #9cdcfe;">df3</span>, <span style="color: #9cdcfe;">df4</span>, <span style="color: #9cdcfe;">left_on</span>=<span style="color: #ce9178;">'ID'</span>, <span style="color: #9cdcfe;">right_on</span>=<span style="color: #ce9178;">'UserID'</span>)
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Combine customer and order data using different join types:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">customers</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<br>
+                <span style="margin-left: 20px; color: #ce9178;">'customer_id'</span>: [<span style="color: #b5cea8;">101</span>, <span style="color: #b5cea8;">102</span>, <span style="color: #b5cea8;">103</span>],<br>
+                <span style="margin-left: 20px; color: #ce9178;">'name'</span>: [<span style="color: #ce9178;">'Alice'</span>, <span style="color: #ce9178;">'Bob'</span>, <span style="color: #ce9178;">'Charlie'</span>]<br>
+                })<br>
+                <br>
+                <span style="color: #9cdcfe;">orders</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">DataFrame</span>({<br>
+                <span style="margin-left: 20px; color: #ce9178;">'order_id'</span>: [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">3</span>],<br>
+                <span style="margin-left: 20px; color: #ce9178;">'customer_id'</span>: [<span style="color: #b5cea8;">102</span>, <span style="color: #b5cea8;">103</span>, <span style="color: #b5cea8;">104</span>],<br>
+                <span style="margin-left: 20px; color: #ce9178;">'amount'</span>: [<span style="color: #b5cea8;">50</span>, <span style="color: #b5cea8;">75</span>, <span style="color: #b5cea8;">100</span>]<br>
+                })<br>
+                <br>
+                <span style="color: #6a9955;"># Find all customers with their orders (left join)</span><br>
+                <span style="color: #9cdcfe;">customer_orders</span> = <span style="color: #9cdcfe;">pd</span>.<span style="color: #dcdcaa;">merge</span>(<span style="color: #9cdcfe;">customers</span>, <span style="color: #9cdcfe;">orders</span>, <span style="color: #9cdcfe;">on</span>=<span style="color: #ce9178;">'customer_id'</span>, <span style="color: #9cdcfe;">how</span>=<span style="color: #ce9178;">'left'</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Customers with orders:"</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">customer_orders</span>)
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: File Upload Box (Re-added) -->
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Want to practice on your own data? Upload a CSV file here. It will replace the data in the top editor.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    
+                    <!-- KOTTA: TOP EDITOR (Data Loader) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (Defines `df_users` and `df_orders`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <!-- KOTTA: BOTTOM EDITOR (Practice) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorSetup; // KOTTA: Top editor
+        let editorMain;  // KOTTA: Bottom editor
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // KOTTA: Default data lo ippudu Merging kosam rendu DataFrames unnayi
+        const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# DataFrames used for Merging and Joining
+csv_users = """user_id,name,city
+1,Alice,New York
+2,Bob,Los Angeles
+3,Charlie,Chicago
+4,David,Houston
+"""
+df_users = pd.read_csv(StringIO(csv_users))
+
+csv_orders = """order_id,user_id,item,amount
+101,1,Laptop,1200
+102,3,Mouse,25
+103,1,Monitor,300
+104,5,Keyboard,50
+105,2,Desk,450
+"""
+df_orders = pd.read_csv(StringIO(csv_orders))
+
+print("DataFrames 'df_users' and 'df_orders' are loaded.")
+`;
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'merging_and_joining_dataframes'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (KOTTA STARTER CODE) ----------
+            {
+                title: "Question 1: Concatenate Rows",
+                description: "You are given two small DataFrames: <code>df_part1</code> and <code>df_part2</code>. Use <code>pd.concat()</code> to vertically stack them (concatenate rows). Show the result.",
+                starterCode: "df_part1 = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})\ndf_part2 = pd.DataFrame({'A': [5, 6], 'B': [7, 8]})\n\n# Concatenate rows\nresult = \n\nprint(result)\n",
+                expectedOutput: "   A  B\n0  1  3\n1  2  4\n0  5  7\n1  6  8"
+            },
+            {
+                title: "Question 2: Concatenate Rows (Fix Index)",
+                description: "From Q1, the index is repeated (0, 1, 0, 1). Use <code>pd.concat()</code> again, but add the parameter <code>ignore_index=True</code> to create a new, clean index (0, 1, 2, 3).",
+                starterCode: "df_part1 = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})\ndf_part2 = pd.DataFrame({'A': [5, 6], 'B': [7, 8]})\n\n# Concatenate rows and ignore index\nresult = \n\nprint(result)\n",
+                expectedOutput: "   A  B\n0  1  3\n1  2  4\n2  5  7\n3  6  8"
+            },
+            {
+                title: "Question 3: Concatenate Columns",
+                description: "Given <code>df_A</code> and <code>df_B</code> (which share the same index), use <code>pd.concat()</code> to join them side-by-side (<code>axis=1</code>).",
+                starterCode: "df_A = pd.DataFrame({'A': [1, 2]}, index=['x', 'y'])\ndf_B = pd.DataFrame({'B': [3, 4]}, index=['x', 'y'])\n\n# Concatenate columns\nresult_cols = \n\nprint(result_cols)\n",
+                expectedOutput: "      A  B\nrow1  1  3\nrow2  2  4"
+            },
+            {
+                title: "Question 4: Inner Merge (Default)",
+                description: "Merge <code>df_users</code> and <code>df_orders</code> using an **Inner Join** on the common column <code>'user_id'</code>. This should only keep users who placed orders.",
+                starterCode: "# Inner merge (default 'how' is 'inner')\nmerged_inner = \n\nprint(merged_inner)\n",
+                expectedOutput: "   user_id     name         city  order_id     item  amount\n0        1    Alice     New York       101   Laptop    1200\n1        1    Alice     New York       103  Monitor     300\n2        2      Bob  Los Angeles       105     Desk     450\n3        3  Charlie      Chicago       102    Mouse      25"
+            },
+            {
+                title: "Question 5: Left Merge (Keep All Users)",
+                description: "Merge the DataFrames using a **Left Join**. Keep *all* records from the left table (<code>df_users</code>) and add matching orders. (User David will have <code>NaN</code> values).",
+                starterCode: "# Left Join (how='left')\nmerged_left = \n\nprint(merged_left)\n",
+                expectedOutput: "   user_id     name         city  order_id     item  amount\n0        1    Alice     New York     101.0   Laptop  1200.0\n1        1    Alice     New York     103.0  Monitor   300.0\n2        2      Bob  Los Angeles     105.0     Desk   450.0\n3        3  Charlie      Chicago     102.0    Mouse    25.0\n4        4    David      Houston       NaN      NaN     NaN"
+            },
+            {
+                title: "Question 6: Right Merge (Keep All Orders)",
+                description: "Merge the DataFrames using a **Right Join**. Keep *all* records from the right table (<code>df_orders</code>). (Order 104 from user 5 will have <code>NaN</code> values).",
+                starterCode: "# Right Join (how='right')\nmerged_right = \n\nprint(merged_right)\n",
+                expectedOutput: "   user_id     name         city  order_id     item  amount\n0        1    Alice     New York       101   Laptop    1200\n1        3  Charlie      Chicago       102    Mouse      25\n2        1    Alice     New York       103  Monitor     300\n3        5      NaN          NaN       104   Keyboard      50\n4        2      Bob  Los Angeles       105     Desk     450"
+            },
+            {
+                title: "Question 7: Outer Merge (Union)",
+                description: "Merge the DataFrames using an **Outer Join** (<code>how='outer'</code>). This will keep *all* records from *both* tables, filling <code>NaN</code> where there is no match in the other DataFrame.",
+                starterCode: "# Outer Join (how='outer')\nmerged_outer = \n\nprint(merged_outer)\n",
+                expectedOutput: "   user_id     name         city  order_id     item  amount\n0        1    Alice     New York     101.0   Laptop  1200.0\n1        1    Alice     New York     103.0  Monitor   300.0\n2        2      Bob  Los Angeles     105.0     Desk   450.0\n3        3  Charlie      Chicago     102.0    Mouse    25.0\n4        4    David      Houston       NaN      NaN     NaN\n5        5      NaN          NaN     104.0   Keyboard    50.0"
+            },
+            {
+                title: "Question 8: Merge on Different Key Names",
+                description: "Given <code>df_new_orders</code> (key is <code>'customer_id'</code>). Merge it with <code>df_users</code> (key is <code>'user_id'</code>). Use <code>left_on</code> and <code>right_on</code> parameters.",
+                starterCode: "df_new_orders = pd.DataFrame({'customer_id': [1, 2, 6], 'product': ['A', 'B', 'C']})\n\n# Merge using left_on and right_on\nmerged_diff_keys = \n\nprint(merged_diff_keys)",
+                expectedOutput: "   user_id   name         city  customer_id product\n0        1  Alice     New York            1       A\n1        2    Bob  Los Angeles            2       B"
+            },
+            {
+                title: "Question 9: Merge and Aggregate",
+                description: "Perform an **Inner Join** between <code>df_users</code> and <code>df_orders</code>. Then, calculate the *total sum* of 'amount' spent by *all* merged orders.",
+                starterCode: "merged = pd.merge(df_users, df_orders, on='user_id', how='inner')\n\n# Get the sum of the 'amount' column\ntotal_spent = \n\nprint(f\"Total Amount Spent: {total_spent}\")\n",
+                expectedOutput: "Total Amount Spent: 1975"
+            },
+            {
+                title: "Question 10: Merge, Group, and Aggregate",
+                description: "Perform an **Inner Join**. Then, group the result by the user's <code>'city'</code> and calculate the *average* (mean) <code>'amount'</code> spent by users in each city.",
+                starterCode: "merged = pd.merge(df_users, df_orders, on='user_id', how='inner')\n\n# Group by 'city' and get the mean of 'amount'\navg_spent_by_city = \n\nprint(avg_spent_by_city)",
+                expectedOutput: "city\nChicago         25.0\nLos Angeles    450.0\nNew York       750.0\nName: amount, dtype: float64"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: <code>pd.concat</code> with <code>keys</code>",
+                description: "Concatenate <code>df_part1</code> and <code>df_part2</code> (from Q1) using <code>keys=['Set1', 'Set2']</code>. This creates a multi-level index.",
+                starterCode: "df_part1 = pd.DataFrame({'A': [1, 2], 'B': [3, 4]})\ndf_part2 = pd.DataFrame({'A': [5, 6], 'B': [7, 8]})\n\n# Concatenate with keys\nresult_keys = \n\nprint(result_keys)",
+                expectedOutput: "         A  B\nSet1 0  1  3\n     1  2  4\nSet2 0  5  7\n     1  6  8"
+            },
+            {
+                title: "Question 12: Merge on Index",
+                description: "Given <code>df_left</code> and <code>df_right</code> with different column names but matching indexes. Merge them using <code>left_index=True</code> and <code>right_index=True</code>.",
+                starterCode: "df_left = pd.DataFrame({'A': [1, 2]}, index=['r1', 'r2'])\ndf_right = pd.DataFrame({'B': [3, 4]}, index=['r1', 'r2'])\n\n# Merge on index\nmerged_index = \n\nprint(merged_index)",
+                expectedOutput: "    A  B\nr1  1  3\nr2  2  4"
+            },
+            {
+                title: "Question 13: Merge 'on' one column, 'index' on other",
+                description: "Merge <code>df_users</code> (using <code>user_id</code> column) with <code>df_permissions</code> (using its *index*).",
+                starterCode: "df_permissions = pd.DataFrame({'can_edit': [True, False, True]}, index=[1, 2, 4]) # Index is user_id\n\n# Merge df_users (on='user_id') with df_permissions (right_index=True)\nmerged_perm = \n\nprint(merged_perm)",
+                expectedOutput: "   user_id     name         city  can_edit\n0        1    Alice     New York      True\n1        2      Bob  Los Angeles     False\n3        4    David      Houston      True"
+            },
+            {
+                title: "Question 14: <code>suffixes</code> in Merge",
+                description: "<code>df1</code> and <code>df2</code> both have a 'value' column. When merging, use <code>suffixes=('_left', '_right')</code> to rename the conflicting columns.",
+                starterCode: "df1 = pd.DataFrame({'id': [1, 2], 'value': [10, 20]})\ndf2 = pd.DataFrame({'id': [1, 2], 'value': [100, 200]})\n\n# Merge with suffixes\nmerged_suffix = \n\nprint(merged_suffix)",
+                expectedOutput: "   id  value_left  value_right\n0   1          10          100\n1   2          20          200"
+            },
+            {
+                title: "Question 15: Concatenate with <code>join='inner'</code>",
+                description: "Concatenate <code>df_x</code> and <code>df_y</code> (<code>axis=1</code>). Use <code>join='inner'</code> to *only* keep rows (index 'B') that exist in both.",
+                starterCode: "df_x = pd.DataFrame({'A': [1, 2]}, index=['A', 'B'])\ndf_y = pd.DataFrame({'B': [3, 4]}, index=['B', 'C'])\n\n# Concatenate columns with an 'inner' join\nresult_inner_concat = \n\nprint(result_inner_concat)",
+                expectedOutput: "   A  B\nB  2  3"
+            },
+            {
+                title: "Question 16: Check for Unmatched Rows (Left Merge)",
+                description: "Perform a **Left Merge** from <code>df_users</code> to <code>df_orders</code>. Then, find and print *only* the users who have **no orders** (Hint: Filter where 'order_id' <code>.isnull()</code>).",
+                starterCode: "# Perform a left merge\nmerged_left = \n\n# Find rows where 'order_id' is NaN\nno_orders = \n\nprint(no_orders)",
+                expectedOutput: "   user_id   name     city  order_id  item  amount\n4        4  David  Houston       NaN   NaN     NaN"
+            },
+            {
+                title: "Question 17: Check for Unmatched Rows (Right Merge)",
+                description: "Perform a **Right Merge** from <code>df_users</code> to <code>df_orders</code>. Then, find and print *only* the orders that have **no matching user** (Hint: Filter where 'name' <code>.isnull()</code>).",
+                starterCode: "# Perform a right merge\nmerged_right = \n\n# Find rows where 'name' is NaN\nno_user = \n\nprint(no_user)",
+                expectedOutput: "   user_id  name  city  order_id      item  amount\n3        5   NaN   NaN       104  Keyboard      50"
+            },
+            {
+                title: "Question 18: Merge on Multiple Columns",
+                description: "<code>df_sales1</code> and <code>df_sales2</code> are given. Perform an inner merge that requires *both* 'date' and 'item' to match. Print the result.",
+                starterCode: "df_sales1 = pd.DataFrame({'date': ['Mon', 'Mon'], 'item': ['A', 'B'], 'sales': [10, 20]})\ndf_sales2 = pd.DataFrame({'date': ['Mon', 'Mon'], 'item': ['A', 'B'], 'stock': [100, 200]})\n\n# Merge on a list of columns\nmerged_multi = \n\nprint(merged_multi)",
+                expectedOutput: "  date item  sales  stock\n0  Mon    A     10    100\n1  Mon    B     20    200"
+            },
+            {
+                title: "Question 19: Self-Join (Find Manager)",
+                description: "<code>df_emp</code> lists employees and their manager's ID. Merge the DataFrame *with itself* to find the manager's *name* for each employee. Print the 'name_emp' and 'name_mgr' columns.",
+                starterCode: "df_emp = pd.DataFrame({'emp_id': [1, 2, 3], 'name': ['A', 'B', 'C'], 'manager_id': [3, 3, np.nan]})\n\n# Merge df_emp with df_emp\nmerged_self = pd.merge(\n    df_emp, \n    df_emp, \n    left_on='manager_id', \n    right_on='emp_id', \n    how='left',\n    suffixes=('_emp', '_mgr')\n)\nprint(merged_self[['name_emp', 'name_mgr']])",
+                expectedOutput: "  name_emp name_mgr\n0        A        C\n1        B        C\n2        C      NaN"
+            },
+            {
+                title: "Question 20: <code>.join()</code> (Index-based merge)",
+                description: "<code>df_left</code> and <code>df_right</code> share an index. Use the <code>.join()</code> method (a simpler alternative to merge-on-index) to combine them.",
+                starterCode: "df_left = pd.DataFrame({'A': ['A0', 'A1']}, index=['K0', 'K1'])\ndf_right = pd.DataFrame({'B': ['B0', 'B1']}, index=['K0', 'K1'])\n\n# Use the .join() method\njoined_df = \n\nprint(joined_df)",
+                expectedOutput: "    A   B\nK0  A0  B0\nK1  A1  B1"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+
+            // KOTTA: CSV UPLOAD LOGIC
+            const fileInput = document.getElementById('csv-upload');
+            if (fileInput) {
+                fileInput.addEventListener('change', (event) => {
+                    const file = event.target.files[0];
+                    if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = (e) => {
+                            const csvContent = e.target.result;
+                            
+                            // KOTTA: Create the new setup code string
+                            // NOTE: Cannot reliably parse two separate DataFrames (users, orders) from a single user uploaded CSV easily.
+                            // We will replace only the base df_users data and set df_orders to a fixed mock up for simplicity.
+                            const newSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# --- User Uploaded CSV Data (replaces df_users data) ---
+csv_users = """${csvContent.trim()}"""
+# --- End of User Data ---
+
+csv_orders = """order_id,user_id,item,amount
+101,1,Laptop,1200
+102,3,Mouse,25
+103,1,Monitor,300
+104,5,Keyboard,50
+105,2,Desk,450
+"""
+
+try:
+    # Read the data, assuming clean headers for df_users
+    df_users = pd.read_csv(StringIO(csv_users))
+    df_orders = pd.read_csv(StringIO(csv_orders))
+    
+    print("Successfully loaded user CSV into 'df_users'.")
+    print("--- df_users ---")
+    print(df_users.head().to_string())
+    
+    # Check if df_users has necessary columns for the exercise (user_id)
+    if 'user_id' not in df_users.columns:
+        raise ValueError("User CSV must contain a 'user_id' column.")
+    
+except Exception as e:
+    print(f"Error loading user CSV: {e}")
+    // Fallback to default data just in case
+    ${defaultSetupCode}
+    print("Reverted to default data.")
+`;
+                            
+                            // Top editor (editorSetup) lo ee kotta code ni pettu
+                            if (editorSetup) {
+                                editorSetup.setValue(newSetupCode);
+                                showToast("CSV file loaded into Data Loader!", "success");
+                            }
+                        };
+                        
+                        reader.onerror = () => {
+                            console.error("Error reading file");
+                            showToast("Could not read the file.", "error");
+                        };
+                        
+                        reader.readAsText(file);
+                    } else if (file) {
+                        showToast("Invalid file type. Please upload a .csv file.", "error");
+                    }
+                });
+            }
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                
+                // KOTTA: Rendu editorlani initialize cheyali
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, readOnly: false // User ee editor ni kooda edit cheyavachu
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                    extraKeys: { "Ctrl-Enter": function(cm) { runCode(); } }
+                });
+                
+                editorSetup.setValue(defaultSetupCode); // Top editor lo default data pettu
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorSetup) setTimeout(() => { editorSetup.refresh(); }, 1); 
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            } else if (question.type === 'plot') {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A graph/plot should appear in the output console.</p>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.merging_and_joining_dataframes = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            // KOTTA: Rendu editorla nunchi code teesukovali
+            if (!editorSetup || !editorMain) { 
+                console.error("Editors are not initialized."); 
+                return; 
+            }
+            const setupCode = editorSetup.getValue();
+            const mainCode = editorMain.getValue();
+            const code = setupCode + "\n\n# --- Your Practice Code Below ---\n" + mainCode; // Rendu kalupali
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const question = practiceQuestions[questionIndex];
+                
+                // MARPU: .replace(/\s+/g, ' ') replaces multiple spaces/newlines with one space for easier matching
+                let expected = "";
+                if (question.expectedOutput) {
+                    expected = question.expectedOutput.trim().replace(/\s+/g, ' ');
+                }
+                const received = data.stdout ? data.stdout.trim().replace(/\s+/g, ' ') : "";
+                
+                let isCorrect = false;
+
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">...</div>`;
+                    showToast("Error! Check the console output.", "error");
+                
+                } else if (question.type === 'plot') {
+                    // KOTTA: PLOT CHECK
+                    if (data.images && data.images.length > 0) {
+                        isCorrect = true;
+                        statusDiv.innerHTML = `<div class="execution-status success">...<span>Plot generated successfully!</span></div>`;
+                        showToast("Correct! Plot generated.", "success");
+                    } else {
+                        statusDiv.innerHTML = `<div class="execution-status running">...<span>Code ran, but no plot was generated.</span></div>`;
+                        showToast("No plot found. Did you forget `plt.show()`?", "warning");
+                    }
+                } else if (expected && received.endsWith(expected)) {
+                    // STANDARD TEXT CHECK
+                    isCorrect = true;
+                    statusDiv.innerHTML = `<div class="execution-status success">...<span>Correct Answer! Output matches.</span></div>`;
+                    showToast("Correct! Progress saved.", "success");
+                
+                } else {
+                    // WRONG ANSWER
+                    statusDiv.innerHTML = `<div class="execution-status running">...<span>Execution successful, but output does not match.</span></div>`;
+                    showToast("Output does not match. Try again!", "warning");
+                }
+                
+                // Handle success
+                if (isCorrect) {
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+                }
+                
+                // ALWAYS show output
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+
+                if (data.stderr) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDERR ===</div>`;
+                    outputDiv.innerHTML += `<pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot" style="background: white; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px;">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">...<span>Failed to execute code</span></div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            // Pandas DataFrame HTML (DataFrame.to_html()) vasthe, daanini escape cheyodu
+            if (typeof text === 'string' && text.includes('<table')) {
+                return text;
+            }
+            // Standard text ni escape chey
+            if (typeof text === 'string') {
+                return text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+            return text;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}

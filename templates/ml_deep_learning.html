@@ -1,0 +1,749 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Introduction to Deep Learning{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Introduction to Deep Learning (with Keras)</h1>
+            <p>Build your first neural network to classify handwritten digits using TensorFlow and Keras.</p>
+            
+                                    <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span flex items-center gap-2">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Machine Learning
+                </span>
+                <span class="lesson-stats span flex items-center gap-2">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Advanced
+                </span>
+                <span class="lesson-stats span flex items-center gap-2">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    90 min
+                </span>
+            </div>
+                    
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+                        <div class="content-section">
+                <h2>Topic 1: What is Deep Learning?</h2>
+                <p>Deep Learning is a specialized subfield of Machine Learning. While traditional ML models (like Decision Trees or Linear Regression) are powerful, they often require you to manually engineer the features.</p>
+                <p>Deep Learning models, also known as **Artificial Neural Networks (ANNs)**, learn these features automatically. They are built using multiple "layers" of interconnected "neurons," inspired by the structure of the human brain. A "deep" network is one that has many layers.</p>
+                
+                <div class="definition-box">
+                         <center>  <img src="{{ url_for('static', filename='dl.png') }}" width="70%" height="50%"></center>
+<br>
+                    <p><strong>Analogy: ML vs. Deep Learning for Image Recognition</strong></p>
+                    <ul>
+                        <li><strong>Traditional ML:</strong> You (the human) would have to *tell* the model what to look for: "Look for 4 legs," "Look for whiskers," "Look for a tail," "Measure fur color." This is called **feature engineering**.</li>
+                        <li><strong>Deep Learning:</strong> You just show the model thousands of pictures labeled "cat" and "dog." The first layers might learn to detect simple edges. The next layers learn to combine edges into shapes (like circles or squares). Deeper layers learn to combine shapes into features (like "eye" or "snout"), and the final layers combine those features to make a prediction ("cat").</li>
+                    </ul>
+                    <p>Deep Learning excels at tasks with "unstructured" data, like images, audio, and text.</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 2: The Perceptron (A Single Neuron)</h2>
+                <p>The simplest building block of a neural network is a **perceptron**, or a single "neuron."</p>
+                <p><strong>Analogy: A Single Decision-Maker</strong></p>
+                <p>A neuron is a tiny decision-maker. It takes in several pieces of information (inputs), decides how important each one is (weights), and then makes a yes/no decision (activation function).</p>
+                <ol>
+                    <li><strong>Inputs (x):</strong> The data you provide (e.g., pixel 1, pixel 2, pixel 3).</li>
+                    <li><strong>Weights (w):</strong> A number assigned to each input, representing its *importance*. The model "learns" by adjusting these weights.</li>
+                    <li><strong>Bias (b):</strong> A "thumb on the scale" that helps the model fit the data, independent of any input.</li>
+                    <li><strong>Activation Function:</strong> A function that "fires" if the combined inputs and weights pass a certain threshold.</li>
+                </ol>
+                <p>The neuron calculates a simple equation: `sum( (input * weight) ... ) + bias` and passes that result to the activation function.</p>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 3: The Neural Network (Layers of Neurons)</h2>
+                <p>A neural network is just a collection of these neurons, stacked in layers. Data flows from left to right.</p>
+                
+                <h3>1. Input Layer</h3>
+                <p>This isn't really a layer of neurons. It's just a "reception" layer that holds your raw data. For a 28x28 pixel image, the input layer has 28 * 28 = 784 nodes, one for each pixel's brightness value.</p>
+                <p>Since our data is 2D (28, 28), we use a `Flatten` layer to "unroll" it into a 1D vector of 784 inputs.</p>
+
+                <h3>2. Hidden Layer(s)</h3>
+                <p>This is the "thinking" part of the brain. These are layers of neurons (called `Dense` layers in Keras) that sit between the input and output. The model's "depth" refers to how many hidden layers it has. These layers find complex patterns.</p>
+                
+                <h3>3. Output Layer</h3>
+                <p>This is the final layer that gives the answer. The number of neurons here depends on your problem:</p>
+                <ul>
+                    <li><strong>Regression (Price Prediction):</strong> 1 neuron.</li>
+                    <li><strong>Binary Classification (Cat vs. Dog):</strong> 1 neuron (using a 'sigmoid' activation).</li>
+                    <li><strong>Multi-Class Classification (Digits 0-9):</strong> 10 neurons, one for each class.</li>
+                </ul>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: Activation Functions (The "Decision")</h2>
+                <p>Activation functions are critical. Without them, a neural network is just a very complex linear regression. They introduce **non-linearity**, allowing the model to learn complex, curvy patterns.</p>
+                
+                <h3>1. ReLU (Rectified Linear Unit)</h3>
+                <div class="definition-box">
+                    <p><strong>Rule:</strong> `f(x) = max(0, x)`</p>
+                    <p><strong>In plain English:</strong> If the input is negative, the output is 0. If the input is positive, the output is the input itself. It's like a "one-way gate."</p>
+                    <p>This is the **most popular activation for hidden layers**. It's simple, fast, and prevents the "vanishing gradient" problem (a more advanced topic).</p>
+                </div>
+                
+                <h3>2. Softmax</h3>
+                <div class="definition-box">
+                    <p><strong>Rule:</strong> Converts a vector of raw scores (logits) into a probability distribution.</p>
+                    <p><strong>In plain English:</strong> Used **exclusively in the output layer** for multi-class classification. If your 10 output neurons have raw scores like `[1.2, 0.5, 8.7, ...]`, Softmax will convert them into probabilities: `[2%, 1%, 95%, ...]`, all adding up to 100%.</p>
+                    <p>The model's final prediction is simply the neuron with the highest probability (in this case, the 3rd neuron, representing the digit "2").</p>
+D           </div>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 5: How a Network "Learns" (Compile & Fit)</h2>
+                <p>This is the core of training. It's a three-step process.</p>
+                
+                <h3>Step 1: The Loss Function (The "Grade")</h3>
+                <p>This function measures how "wrong" the model's prediction is. Our goal is to minimize this loss.</p>
+                <ul>
+                    <li><strong>Analogy:</strong> A grade on a test. A high loss (high score) is bad. A low loss (low score) is good.</li>
+                    <li><strong>`sparse_categorical_crossentropy`</strong> is the standard loss function for multi-class classification when your true labels (`y_train`) are simple integers (0, 1, 2...) and not one-hot encoded.</li>
+                </ul>
+
+                <h3>Step 2: The Optimizer (The "Study Plan")</h3>
+                <p>This is the algorithm that *changes the weights* of the neurons to reduce the loss. It's the "study plan" the model uses to get a better grade.</p>
+                <ul>
+                    <li><strong>Analogy:</strong> After getting a bad grade, the optimizer tells the brain *how* to adjust its thinking (weights) to do better next time.</li>
+                    <li><strong>`adam`</strong> is the most popular, effective, and go-to optimizer. It "adapts" the learning rate and works well for most problems.</li>
+                </ul>
+
+                <h3>Step 3: Backpropagation & Epochs (The "Studying")</h3>
+                <p>This is the "how" of the study plan. **Backpropagation** is the process where the error from the loss function is "sent backward" through the network. Each neuron is told, "You contributed X% to the final error, so adjust your weights slightly."</p>
+                <p>An **Epoch** is one complete pass through the *entire* training dataset (one full "study session"). We usually train for multiple epochs (e.g., `epochs=5`).</p>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 6: The Overfitting Problem (Dropout)</h2>
+                <p>Just like Decision Trees, neural networks are *excellent* at memorizing the training data. This is called **overfitting**. You'll see this when your **training accuracy (`accuracy`)** is high (like 99%), but your **validation accuracy (`val_accuracy`)** is much lower (like 95%).</p>
+                
+                <h3>The Solution: Dropout</h3>
+                <p>Dropout is a simple but brilliant technique. During training, it **randomly "drops" (turns off) a fraction of neurons** (e.g., 20%) in a layer for each pass. </p>
+                
+                <div class="definition-box">
+                    <p><strong>Analogy: A Group Project</strong></p>
+                    <p>Imagine a group of 5 students (neurons). If all 5 are always present, one "smart" student might end up doing all the work, and the others learn nothing. The model becomes too reliant on that one neuron.</p>
+                    <p>With `Dropout(0.2)`, you randomly tell one student (20%) to "stay home" for each meeting. This forces the *other* 4 students to learn the material, making the whole team (the layer) more robust and less reliant on any single member.</p>
+                </div>
+                
+                <pre><code class="language-python">model.add(Dense(128, activation='relu'))
+# Add a Dropout layer. It will randomly drop 20% of the neurons 
+# from the layer above it during each training step.
+model.add(Dropout(0.2)) 
+model.add(Dense(10, activation='softmax'))
+</code></pre>
+            </div>
+
+        </div>
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">This lesson is optimized for the pre-loaded MNIST data. Uploading your own data is not recommended here.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3" disabled>
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `X_train`, `y_train`, `X_val`, `y_val`, etc.)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+
+<style>
+    /* (CSS Styles... No change needed) */
+    #theory-content h2 { font-size: 1.75rem; font-weight: 600; color: #1f2937; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #e5e7eb; }
+    #theory-content h3 { font-size: 1.25rem; font-weight: 600; color: #1f2937; margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    #theory-content p { font-size: 1rem; color: #374151; line-height: 1.7; margin-bottom: 1.25rem; }
+    #theory-content ul, #theory-content ol { margin-left: 1.5rem; margin-bottom: 1.25rem; color: #374151; list-style-position: outside; }
+    #theory-content li { padding-left: 0.5rem; margin-bottom: 0.5rem; }
+    #theory-content ul li { list-style-type: disc; }
+    #theory-content ol li { list-style-type: decimal; }
+    #theory-content .definition-box { background-color: #f9fafb; border-left: 5px solid #6366f1; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    #theory-content .definition-box p { color: #111827; margin-bottom: 0.75rem; }
+    #theory-content .definition-box > :last-child { margin-bottom: 0; }
+    #theory-content hr { border-top: 1px solid #e5e7eb; margin-top: 2.5rem; margin-bottom: 2.5rem; }
+    #theory-content pre[class*="language-"] { border-radius: 8px; margin: 1.5rem 0; padding: 1.25rem; overflow-x: auto; }
+</style>
+{{ super() }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <script>
+        let editorSetup, editorMain;
+        let currentQuestion = 1;
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false;
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+        let currentUserId = null;
+
+        const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Flatten, Dropout
+from tensorflow.keras.datasets import mnist
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# --- Set all random seeds for reproducibility ---
+np.random.seed(42)
+tf.random.set_seed(42)
+
+# --- Load and Prepare the MNIST Dataset ---
+(X_train_full, y_train_full), (X_test, y_test) = mnist.load_data()
+
+# Normalize pixel values to be between 0 and 1
+X_train_full = X_train_full / 255.0
+X_test = X_test / 255.0
+
+# Create a validation set from the training data
+X_train, X_val, y_train, y_val = train_test_split(
+    X_train_full, y_train_full, test_size=0.1, random_state=42
+)
+
+# Class names for plotting
+class_names = [str(i) for i in range(10)]
+`;
+
+        const TOPIC_ID = 'ml_deep_learning';
+        const practiceQuestions = [
+            // ----- Data Inspection -----
+            {
+                title: "Q1: Check Training Data Shape",
+                description: "The training features are loaded as `X_train`. Check the shape of this data.",
+                starterCode: "# Hint: Use the .shape attribute on X_train",
+                expectedOutput: "(54000, 28, 28)"
+            },
+            {
+                title: "Q2: Check Training Label Shape",
+                description: "Check the shape of the training labels, `y_train`.",
+                starterCode: "# Hint: Use the .shape attribute on y_train",
+                expectedOutput: "(54000,)"
+            },
+            {
+                title: "Q3: Check Validation Data Shape",
+                description: "Check the shape of the validation features, `X_val`.",
+                starterCode: "# Hint: Use the .shape attribute on X_val",
+                expectedOutput: "(6000, 28, 28)"
+            },
+            {
+                title: "Q4: Check Test Data Shape",
+                description: "Check the shape of the test features, `X_test`.",
+                starterCode: "# Hint: Use the .shape attribute on X_test",
+                expectedOutput: "(10000, 28, 28)"
+            },
+            {
+                title: "Q5: View a Training Image",
+                description: "Display the first image in `X_train` using Matplotlib. Use `cmap='binary'` to show it as a black-and-white image.",
+                starterCode: "# 1. Use plt.imshow() on the first image (X_train[0]).\n# 2. Add cmap='binary' inside plt.imshow().\n# 3. Call plt.show()",
+                type: "plot"
+            },
+            {
+                title: "Q6: Check the Image's Label",
+                description: "What is the label for the first image in `X_train`?",
+                starterCode: "# Hint: Print the first item in y_train (y_train[0]).",
+                expectedOutput: "5"
+            },
+            
+            // ----- Building the Model -----
+            {
+                title: "Q7: Create a Sequential Model",
+                description: "Initialize a new Keras `Sequential` model.",
+                starterCode: "# 1. Create the model: model = Sequential()\n# 2. Print 'Model created.' to match output.",
+                expectedOutput: "Model created."
+            },
+            {
+                title: "Q8: Add a Flatten Layer",
+                description: "Our images are 28x28. We need to 'unroll' them into a 1D vector of 784 pixels. Add a `Flatten` layer to your model. Specify `input_shape=[28, 28]`.",
+                starterCode: "# 1. Create the model: model = Sequential()\n# 2. Add the Flatten layer: model.add(Flatten(input_shape=[28, 28]))\n# 3. Print 'Flatten layer added.'",
+                expectedOutput: "Flatten layer added."
+            },
+            {
+                title: "Q9: Add a Hidden Layer",
+                description: "Add a `Dense` hidden layer with 128 neurons and a `'relu'` activation function.",
+                starterCode: "# 1. Create the model: model = Sequential()\n# 2. Add the Flatten layer (from Q8).\n# 3. Add the Dense layer: model.add(Dense(128, activation='relu'))\n# 4. Print 'Hidden layer added.'",
+                expectedOutput: "Hidden layer added."
+            },
+            {
+                title: "Q10: Add the Output Layer",
+                description: "Add the final `Dense` output layer. It must have 10 neurons (one for each digit 0-9) and a `'softmax'` activation function.",
+                starterCode: "# 1. Create model, add Flatten, add Dense(128, 'relu').\n# 2. Add the output layer: model.add(Dense(10, activation='softmax'))\n# 3. Print 'Output layer added.'",
+                expectedOutput: "Output layer added."
+            },
+            {
+                title: "Q11: View Model Summary",
+                description: "Display the summary of your complete model. This shows all layers and the total number of parameters.",
+                starterCode: "# 1. Build the full model (Flatten, Dense(128), Dense(10)).\n# 2. Call model.summary()",
+                expectedOutput: "Total params: 101770"
+            },
+
+            // ----- Compiling and Training -----
+            {
+                title: "Q12: Compile the Model",
+                description: "Compile the model. Use `'sparse_categorical_crossentropy'` as the loss, `'adam'` as the optimizer, and `['accuracy']` as the metrics.",
+                starterCode: "# 1. Build the full model.\n# 2. Call model.compile(loss=..., optimizer=..., metrics=...)\n# 3. Print 'Model compiled.'",
+                expectedOutput: "Model compiled."
+            },
+            {
+                title: "Q13: Train the Model",
+                description: "Train (fit) the model on `X_train` and `y_train`. Use `epochs=5` and pass in the validation data (`X_val`, `y_val`).",
+                starterCode: "# 1. Build and compile the full model.\n# 2. Call model.fit(X_train, y_train, epochs=5, validation_data=(X_val, y_val))\n# 3. Print 'Model trained.' (Note: Training output is hidden)",
+                expectedOutput: "Model trained."
+            },
+            {
+                title: "Q14: Evaluate on Test Data",
+                description: "Use the trained model to evaluate its performance on the unseen `X_test` and `y_test` data.",
+                starterCode: "# 1. Build, compile, and fit the model (epochs=5, validation_data=(X_val, y_val)).\n# 2. Evaluate: loss, accuracy = model.evaluate(X_test, y_test)\n# 3. Print the accuracy formatted to 4 decimal places.",
+                expectedOutput: "Test Accuracy: 0.9753"
+            },
+            {
+                title: "Q15: Check First 5 Predictions",
+                description: "Use the trained model to predict on the first 5 images of `X_test`. Show the predicted class (the index of the highest probability).",
+                starterCode: "# 1. Build, compile, and fit the model (epochs=5, validation_data=(X_val, y_val)).\n# 2. Get probabilities: probs = model.predict(X_test[:5])\n# 3. Get the class: np.argmax(probs, axis=1)",
+                expectedOutput: "[7 2 1 0 4]"
+            },
+            {
+                title: "Q16: Check First 5 True Labels",
+                description: "Display the *true* labels for the first 5 images of `y_test` to see if our predictions were correct.",
+                starterCode: "# Hint: Print y_test[:5]",
+                expectedOutput: "[7 2 1 0 4]"
+            },
+
+            // ----- Overfitting and Dropout -----
+            {
+                title: "Q17: Plot Learning Curves",
+                description: "Train the model for 10 epochs (not 5) and save the output in a `history` variable. Then, plot the `history.history` DataFrame.",
+               starterCode: "# 1. Build and compile the model.\n# 2. history = model.fit(X_train, y_train, epochs=10, validation_data=(X_val, y_val))\n# 3. Create a DataFrame: pd.DataFrame(history.history).plot(figsize=(10, 6))\n# 4. Call plt.show()",
+                type: "plot"
+            },
+            {
+                title: "Q18: Build Model with Dropout",
+                description: "Build a new model. This time, add a `Dropout(0.2)` layer *after* the `Dense(128, 'relu')` layer to reduce overfitting.",
+                starterCode: "# ",
+                expectedOutput: "Total params: 101770"
+            },
+            {
+                title: "Q19: Compile the Dropout Model",
+                description: "Compile the new dropout model with the same settings as before (loss, optimizer, metrics).",
+                starterCode: "# 1. Build the full Dropout model (from Q18).\n# 2. Compile the model.\n# 3. Print 'Dropout model compiled.'",
+                expectedOutput: "Dropout model compiled."
+            },
+            {
+                title: "Q20: Evaluate the Dropout Model",
+            description: "Fit the new dropout model (`epochs=5`, with validation data) and evaluate it on `X_test`. Its accuracy should be similar or even slightly better.",
+                starterCode: "# 1. Build and compile the Dropout model.\n# 2. Fit the model: model_do.fit(X_train, y_train, epochs=5, validation_data=(X_val, y_val))\n# 3. Evaluate on X_test, y_test.\n# 4. Print the accuracy formatted to 4 decimal places.",
+                expectedOutput: "Dropout Accuracy: 0.9760"
+            }
+        ];
+        
+        // --- All the JS functions (loadUserProgress, runCode, etc.) ---
+        // --- (They are unchanged from the master template) ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    initializePage();
+                }
+            });
+
+            // Disable file upload for this lesson
+            const fileInput = document.getElementById('csv-upload');
+            if (fileInput) {
+                fileInput.disabled = true;
+                fileInput.parentElement.style.opacity = 0.6;
+                fileInput.parentElement.style.cursor = 'not-allowed';
+            }
+        });
+
+        function loadUserProgress(uid) {
+            db.collection('users').doc(uid).get().then(doc => {
+                if (doc.exists) {
+                    const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentUserProgress = prog;
+                    currentQuestion = prog.currentQuestion || 1;
+                 isTopicCompleted = prog.completed || false;
+                     // Ensure total questions is up-to-date
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+                }
+                initializePage();
+            }).catch(() => initializePage());
+        }
+
+        function initializePage() {
+            showTab('theory');
+            Prism.highlightAll();
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+           document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+            document.getElementById(`${tab}-tab`).classList.add('active');
+            document.getElementById(`${tab}-content`).style.display = 'block';
+
+            if (tab === 'practice' && !practiceTabInitialized) {
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, readOnly: true // Make setup read-only
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                   extraKeys: { "Ctrl-Enter": () => runCode() }
+                });
+                editorSetup.setValue(defaultSetupCode);
+                
+                practiceTabInitialized = true;
+                updateQuestion(); 
+
+            } else if (tab === 'practice') {
+                setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+A       }
+            
+            if (tab === 'theory') {
+                Prism.highlightAll();
+            }
+        }
+
+        function updateQuestion() {
+            if (!practiceTabInitialized) return; 
+            const q = practiceQuestions[currentQuestion - 1];
+            if (!q) {
+                console.error("Question not found for index:", currentQuestion - 1);
+                return;
+            }
+            
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            document.getElementById('question-title').innerHTML = q.title;
+            let desc = q.description;
+            
+            if (q.expectedOutput && q.expectedOutput === "Upload CSV and modify column name.") {
+                 desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+            } else if (q.expectedOutput) {
+                // Keras model.summary() prints to stderr, but we will check stdout for a part of it.
+                if (q.title === "Q11: View Model Summary") {
+                     desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>A model summary will be printed. Check for the Total params.</code></pre>`;
+                } else {
+                     desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+                }
+            } else if (q.type === 'plot') {
+                desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+            }
+            
+            document.getElementById('question-description').innerHTML = desc;
+        editorMain?.setValue(q.starterCode);
+
+            const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+            document.getElementById('next-button').disabled = !solved;
+         document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+            if (currentQuestion === practiceQuestions.length) {
+                document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+                document.getElementById('next-button').disabled = !isTopicCompleted; 
+            } else {
+                document.getElementById('next-button').textContent = "Next Question";
+            }
+
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (isTopicCompleted) {
+                window.location.href = "/dashboard";
+            }
+        }
+
+        function prevQuestion() {
+     if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+
+               async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+         };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+            
+            const userRef = db.collection('users').doc(currentUserId);
+
+            try {
+                let progressUpdate = {};
+                // progress.ml_deep_learning = { ... }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+             let oldProgress = 0;
+          let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+              } else if (topicProg === true) {
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+             // .set({ merge: true }) బదులుగా .update() వాడండి
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam (THE FIX)
+        if (error.code === 'not-found' && currentUserId) {
+                    
+                    let newCompletedQs = (newProgressData.currentQuestion > practiceQuestions.length) ? practiceQuestions.length : (newProgressData.currentQuestion - 1);
+                    if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                   progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: newCompletedQs
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+       }
+            }
+        }
+
+                async function runCode() {
+            if (!editorSetup || !editorMain) return;
+            // Keras is verbose and prints to stderr. We need to combine stdout and stderr.
+            const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+            const output = document.getElementById('code-output');
+            const status = document.getElementById('execution-status');
+            const btn = document.getElementById('run-button');
+            const nextBtn = document.getElementById('next-button');
+            
+            btn.disabled = true;
+        status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+            output.innerHTML = '';
+
+            try {
+             const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+                if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+                const data = await res.json();
+          const q = practiceQuestions[currentQuestion - 1];
+
+                let isCorrect = false;
+                
+                // *** Keras prints a LOT to stderr, so we combine stdout and stderr for checking ***
+                const combinedOutput = (data.stdout || '') + (data.stderr || '');
+
+                const cleanStr = (s) => {
+                    if (typeof s !== 'string') return '';
+                    return s.trim().replace(/\.0/g, '').replace(/\s+/g, ' ').replace(/\[ /g, '[');
+                }
+                
+                const expected = cleanStr(q.expectedOutput || '');
+           const received = cleanStr(combinedOutput); // Check combined output
+
+                // Check for real errors (not Keras logs)
+                const isRealError = data.stderr && !data.stderr.includes("Total params") && !data.stderr.includes("Epoch");
+
+                if (isRealError) {
+                    // Real error occurred
+                    status.innerHTML = `<div class="execution-status error">Error</div>`;
+           showToast("Error in code. Check console.", "error");
+                } else if (q.type === 'plot') {
+                    if (data.images && data.images.length > 0) {
+              isCorrect = true;
+                        status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                     showToast("Correct! Plot shown.", "success");
+                    } else {
+                        status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                  showToast("Did you call plt.show()?", "warning");
+                    }
+                } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                    isCorrect = true; 
+                    status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+            showToast("Code ran successfully.", "success");
+                } else {
+                    
+                if (expected && received.includes(expected)) {
+              isCorrect = true;
+                        status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                        showToast("Correct!", "success");
+                    } else {
+                  status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+             showToast("Output doesn't match. Try again.", "warning");
+                    }
+                }
+
+                if (isCorrect) {
+                    nextBtn.disabled = false;
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete
+                        nextBtn.textContent = "Finish & Go to Dashboard";
+                     nextBtn.disabled = false;
+             } else {
+                        if (currentQuestion >= currentUserProgress.currentQuestion) {
+                             await saveProgress(currentQuestion + 1, false);
+                        }
+                    }
+                }
+
+                // Display output
+          if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                // Don't show stderr if it's just Keras noise
+                if (isRealError) {
+                    output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                } else if (data.stderr) {
+                     // Show model.summary() and Epoch logs in the main output
+                     output.innerHTML += `<div class="output-section-title">STDOUT (from Keras)</div><pre class="stdout-text">${escapeHtml(data.stderr)}</pre>`;
+           }
+                
+                if (data.images?.length) {
+                    output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                    data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+          }
+                if (!data.stdout && !data.stderr && !data.images?.length) {
+                    output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+
+            } catch (e) {
+                status.innerHTML = `<div class="execution-status error">Failed</div>`;
+          output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+                showToast("Failed to run code. Check connection.", "error");
+            } finally {
+                btn.disabled = false;
+         }
+        }
+
+        function escapeHtml(t) {
+            if (typeof t !== 'string') return t;
+          // Allow <table> and its components
+            if (t.includes('<table')) {
+                 return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+        }
+            return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+{% endblock %}

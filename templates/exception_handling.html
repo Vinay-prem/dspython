@@ -1,0 +1,908 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Exception Handling{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-10">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Exception Handling</h1>
+            <p>Gracefully handle errors in your code using try, except, and finally.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>Python Basics</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Beginner</span>
+                <span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>40 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+    <div id="theory-content" class="tab-content" style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 0px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    
+    <!-- Topic 1: What is an Exception? -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #4CAF50; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #2E7D32; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E8F5E8; padding-bottom: 10px;">⚠️ Topic 1: What is an Exception?</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">An <strong>exception</strong> is an error that occurs during the execution of a program. When an error occurs, Python stops and generates an exception message. If not handled, the program will crash.</p>
+        
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #FFCC80;">
+            <h4 style="color: #E65100; margin-bottom: 15px;">🚨 Common Python Exceptions:</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #FFECB3; padding: 15px; border-radius: 8px;">
+                    <code style="background: #FF9800; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">ZeroDivisionError</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Dividing by zero<br><code>10 / 0</code></p>
+                </div>
+                <div style="background: #FFECB3; padding: 15px; border-radius: 8px;">
+                    <code style="background: #FF9800; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">ValueError</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Invalid value conversion<br><code>int("abc")</code></p>
+                </div>
+                <div style="background: #FFECB3; padding: 15px; border-radius: 8px;">
+                    <code style="background: #FF9800; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">TypeError</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Wrong data type operation<br><code>"hello" + 5</code></p>
+                </div>
+                <div style="background: #FFECB3; padding: 15px; border-radius: 8px;">
+                    <code style="background: #FF9800; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">FileNotFoundError</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">File doesn't exist<br><code>open("nonexistent.txt")</code></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E8F5E8, #C8E6C9); padding: 20px; border-radius: 10px; border: 2px dashed #4CAF50; margin: 20px 0;">
+            <h4 style="color: #2E7D32; margin-bottom: 15px; font-size: 18px;">💡 Exception Handling:</h4>
+            <p style="color: #555; margin: 0;">The process of responding to errors gracefully (without crashing) using the <code class="highlight-word" style="background: #E8F5E8; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #2E7D32;">try...except</code> block.</p>
+        </div>
+
+        <div style="background: #FFEBEE; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #F44336;">
+            <h4 style="color: #C62828; margin-bottom: 10px;">💥 Without Exception Handling:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #6a9955;"># This will crash the program</div>
+                <div style="color: #9cdcfe;">result</span> = <span style="color: #b5cea8;">10</span> / <span style="color: #b5cea8;">0</span>  <span style="color: #6a9955;"># ZeroDivisionError</span>
+                </div>
+                <div style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"This line never runs"</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Output:</div>
+                <div style="color: #6a9955;"># ZeroDivisionError: division by zero</div>
+                <div style="color: #6a9955;"># Program crashes here!</div>
+            </div>
+        </div>
+
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Identify which exceptions these operations would raise:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #6a9955;"># What exceptions would these cause?</span><br>
+                <span style="color: #9cdcfe;">x</span> = <span style="color: #b5cea8;">5</span> + <span style="color: #ce9178;">"hello"</span>      <span style="color: #6a9955;"># ???</span><br>
+                <span style="color: #9cdcfe;">y</span> = <span style="color: #569cd6;">int</span>(<span style="color: #ce9178;">"123abc"</span>)      <span style="color: #6a9955;"># ???</span><br>
+                <span style="color: #9cdcfe;">z</span> = <span style="color: #b5cea8;">10</span> / <span style="color: #b5cea8;">0</span>           <span style="color: #6a9955;"># ???</span><br>
+                <span style="color: #9cdcfe;">f</span> = <span style="color: #569cd6;">open</span>(<span style="color: #ce9178;">"ghost.txt"</span>)   <span style="color: #6a9955;"># ???</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 2: The try...except Block -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #2196F3; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #1976D2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E3F2FD; padding-bottom: 10px;">🛡️ Topic 2: The <code style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; color: #1976D2;">try...except</code> Block</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">This is the most common way to handle errors gracefully in Python. It prevents your program from crashing when exceptions occur.</p>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #BBDEFB;">
+            <h4 style="color: #1565C0; margin-bottom: 15px;">📝 try-except Structure:</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #1976D2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">try</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Lets you test a block of code for errors</p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px; text-align: center;">
+                    <code style="background: #1976D2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">except</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Lets you handle the error if one occurs</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Handling ZeroDivisionError</h4>
+            <div style="color: #6a9955;"># Example: Handling ZeroDivisionError</div>
+            <div style="color: #569cd6;">try</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">result</span> = <span style="color: #b5cea8;">10</span> / <span style="color: #b5cea8;">0</span>  <span style="color: #6a9955;"># This line will fail</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"This will not be printed"</span>)
+            </div>
+            <div style="color: #569cd6;">except</span> <span style="color: #569cd6;">ZeroDivisionError</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Error: You cannot divide by zero!"</span>)
+            </div>
+            <br>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"The program continues..."</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># Error: You cannot divide by zero!</div>
+            <div style="color: #6a9955;"># The program continues...</div>
+        </div>
+        
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">💡 Key Points:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li>Code in <code>try</code> block runs normally until an error occurs</li>
+                <li>When error occurs, Python jumps to the <code>except</code> block</li>
+                <li>Code after the error in <code>try</code> block is <strong>skipped</strong></li>
+                <li>Program continues running after the <code>except</code> block</li>
+                <li>You can catch <strong>specific exceptions</strong> or <strong>all exceptions</strong></li>
+            </ul>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a safe division calculator with error handling:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">try</span>:<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">numerator</span> = <span style="color: #569cd6;">int</span>(<span style="color: #569cd6;">input</span>(<span style="color: #ce9178;">"Enter numerator: "</span>))<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">denominator</span> = <span style="color: #569cd6;">int</span>(<span style="color: #569cd6;">input</span>(<span style="color: #ce9178;">"Enter denominator: "</span>))<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">result</span> = <span style="color: #9cdcfe;">numerator</span> / <span style="color: #9cdcfe;">denominator</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Result: {result}"</span>)<br>
+                <span style="color: #569cd6;">except</span> <span style="color: #569cd6;">ZeroDivisionError</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Error: Cannot divide by zero!"</span>)<br>
+                <span style="color: #569cd6;">except</span> <span style="color: #569cd6;">ValueError</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Error: Please enter valid numbers!"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 3: Handling Specific Exceptions -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #FF9800; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #F57C00; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #FFF3E0; padding-bottom: 10px;">🎯 Topic 3: Handling Specific Exceptions</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">You can have multiple <code>except</code> blocks to handle different types of errors specifically. This allows you to provide customized error messages for each type of problem.</p>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Multiple Exception Handling</h4>
+            <div style="color: #569cd6;">try</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">num</span> = <span style="color: #569cd6;">int</span>(<span style="color: #569cd6;">input</span>(<span style="color: #ce9178;">"Enter a number: "</span>)) <span style="color: #6a9955;"># User enters "abc"</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">result</span> = <span style="color: #b5cea8;">10</span> / <span style="color: #9cdcfe;">num</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">result</span>)
+            </div>
+            <div style="color: #569cd6;">except</span> <span style="color: #569cd6;">ValueError</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"That was not a valid number!"</span>)
+            </div>
+            <div style="color: #569cd6;">except</span> <span style="color: #569cd6;">ZeroDivisionError</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"You can't divide by zero!"</span>)
+            </div>
+            <div style="color: #569cd6;">except</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"An unknown error occurred."</span>)
+            </div>
+        </div>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">💡 Exception Handling Order:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li>Python checks <code>except</code> blocks <strong>in order</strong> from top to bottom</li>
+                <li>Use <strong>specific exceptions first</strong>, then general ones</li>
+                <li>The bare <code>except:</code> (without exception type) catches <strong>all exceptions</strong></li>
+                <li>You can get the error message using <code>except Exception as e:</code></li>
+            </ul>
+            
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace; margin-top: 10px;">
+                <div style="color: #6a9955;"># Getting the actual error message</div>
+                <div style="color: #569cd6;">try</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">x</span> = <span style="color: #b5cea8;">10</span> / <span style="color: #b5cea8;">0</span>
+                </div>
+                <div style="color: #569cd6;">except</span> <span style="color: #569cd6;">ZeroDivisionError</span> <span style="color: #569cd6;">as</span> <span style="color: #9cdcfe;">e</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Error occurred: {e}"</span>)
+                </div>
+                <div style="color: #6a9955;"># Output: Error occurred: division by zero</div>
+            </div>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a robust file reader with multiple exception handling:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">filename</span> = <span style="color: #569cd6;">input</span>(<span style="color: #ce9178;">"Enter filename: "</span>)<br>
+                <br>
+                <span style="color: #569cd6;">try</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">with</span> <span style="color: #569cd6;">open</span>(<span style="color: #9cdcfe;">filename</span>, <span style="color: #ce9178;">"r"</span>) <span style="color: #569cd6;">as</span> <span style="color: #9cdcfe;">file</span>:<br>
+                <span style="margin-left: 40px; color: #9cdcfe;">content</span> = <span style="color: #9cdcfe;">file</span>.<span style="color: #dcdcaa;">read</span>()<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"File content:"</span>, <span style="color: #9cdcfe;">content</span>)<br>
+                <span style="color: #569cd6;">except</span> <span style="color: #569cd6;">FileNotFoundError</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Error: File not found!"</span>)<br>
+                <span style="color: #569cd6;">except</span> <span style="color: #569cd6;">PermissionError</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Error: No permission to read file!"</span>)<br>
+                <span style="color: #569cd6;">except</span> <span style="color: #569cd6;">Exception</span> <span style="color: #569cd6;">as</span> <span style="color: #9cdcfe;">e</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Unexpected error: {e}"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 4: The finally Statement -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #9C27B0; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #7B1FA2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #F3E5F5; padding-bottom: 10px;">🔒 Topic 4: The <code style="background: #F3E5F5; padding: 2px 8px; border-radius: 4px; color: #7B1FA2;">finally</code> Statement</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">The <code class="highlight-word" style="background: #F3E5F5; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #7B1FA2;">finally</code> block, if specified, will be executed <strong>regardless of whether an error occurred in the try block or not</strong>.</p>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">This is commonly used to clean up resources, such as closing a file or database connection, no matter what happens in the try block.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #F3E5F5, #E1BEE7); padding: 20px; border-radius: 10px; border: 2px dashed #9C27B0; margin: 20px 0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 15px; font-size: 18px;">💡 finally Block Guarantee:</h4>
+            <p style="color: #555; margin: 0;">The <code>finally</code> block <strong>always executes</strong> - whether there was an exception or not, and even if there's a <code>return</code> statement in the try block!</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Using finally for Cleanup</h4>
+            <div style="color: #569cd6;">try</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">f</span> = <span style="color: #569cd6;">open</span>(<span style="color: #ce9178;">"demofile.txt"</span>, <span style="color: #ce9178;">"w"</span>) <span style="color: #6a9955;"># This is just an example</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">f</span>.<span style="color: #dcdcaa;">write</span>(<span style="color: #ce9178;">"Test"</span>)
+            </div>
+            <div style="color: #569cd6;">except</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Something went wrong when writing"</span>)
+            </div>
+            <div style="color: #569cd6;">finally</span>:
+            </div>
+            <div style="margin-left: 20px; color: #6a9955;"># This block runs NO MATTER WHAT</div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Closing the file resource."</span>)
+            </div>
+            <div style="margin-left: 20px; color: #6a9955;"># f.close() # You would normally close the file here</div>
+        </div>
+        
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">💡 Common finally Use Cases:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><strong>File operations:</strong> Ensure files are closed properly</li>
+                <li><strong>Database connections:</strong> Always close connections</li>
+                <strong>Network resources:</strong> Clean up network sockets</li>
+                <li><strong>Resource cleanup:</strong> Release any acquired resources</li>
+                <li><strong>Logging:</strong> Always log operation completion</li>
+            </ul>
+            
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace; margin-top: 10px;">
+                <div style="color: #6a9955;"># Real-world file handling with finally</div>
+                <div style="color: #9cdcfe;">file</span> = <span style="color: #569cd6;">None</span>
+                </div>
+                <div style="color: #569cd6;">try</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">file</span> = <span style="color: #569cd6;">open</span>(<span style="color: #ce9178;">"data.txt"</span>, <span style="color: #ce9178;">"r"</span>)
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">content</span> = <span style="color: #9cdcfe;">file</span>.<span style="color: #dcdcaa;">read</span>()
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">content</span>)
+                </div>
+                <div style="color: #569cd6;">except</span> <span style="color: #569cd6;">FileNotFoundError</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"File not found!"</span>)
+                </div>
+                <div style="color: #569cd6;">finally</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">file</span>:
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #9cdcfe;">file</span>.<span style="color: #dcdcaa;">close</span>()
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"File closed successfully"</span>)
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a function that always logs its completion:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">process_data</span>(<span style="color: #9cdcfe;">data</span>):<br>
+                <span style="margin-left: 20px; color: #569cd6;">try</span>:<br>
+                <span style="margin-left: 40px; color: #569cd6;">if</span> <span style="color: #569cd6;">not</span> <span style="color: #9cdcfe;">data</span>:<br>
+                <span style="margin-left: 60px; color: #569cd6;">raise</span> <span style="color: #569cd6;">ValueError</span>(<span style="color: #ce9178;">"Empty data provided"</span>)<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Processing: {data}"</span>)<br>
+                <span style="margin-left: 40px; color: #569cd6;">return</span> <span style="color: #ce9178;">"Success"</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">except</span> <span style="color: #569cd6;">ValueError</span> <span style="color: #569cd6;">as</span> <span style="color: #9cdcfe;">e</span>:<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Error: {e}"</span>)<br>
+                <span style="margin-left: 40px; color: #569cd6;">return</span> <span style="color: #ce9178;">"Failed"</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">finally</span>:<br>
+                <span style="margin-left: 40px; color: #569cd6;">print</span>(<span style="color: #ce9178;">"Data processing completed"</span>)<br>
+                <br>
+                <span style="color: #6a9955;"># Test the function</span><br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #dcdcaa;">process_data</span>(<span style="color: #ce9178;">"Hello"</span>))<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"---"</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #dcdcaa;">process_data</span>(<span style="color: #ce9178;">""</span>))
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <!-- MARPU: Okka editor matrame -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">Practice Editor</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorMain;
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'exception_handling'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (STARTER CODE CORRECTED) ----------
+            {
+                title: "Question 1: Basic <code>try...except</code>",
+                description: "The code tries to divide 10 by 0. Wrap it in a <code>try...except</code> block to catch the <code>ZeroDivisionError</code> and print 'Cannot divide by zero!'.",
+                starterCode: "# Add try...except blocks\ntry:\n    x = 10 / 0\nexcept \n    print(\"Cannot divide by zero!\")",
+                expectedOutput: "Cannot divide by zero!"
+            },
+            {
+                title: "Question 2: Handling <code>ValueError</code>",
+                description: "The code tries to convert 'abc' to an integer. Wrap it in a <code>try...except</code> block to catch the <code>ValueError</code> and print 'Invalid number'.",
+                starterCode: "try:\n    num = int(\"abc\")\nexcept \n    print(\"Invalid number\")",
+                expectedOutput: "Invalid number"
+            },
+            {
+                title: "Question 3: Handling <code>IndexError</code>",
+                description: "<code>my_list = [1, 2, 3]</code>. The code tries to access <code>my_list[5]</code>, which doesn't exist. Catch the <code>IndexError</code> and print 'Index is out of range'.",
+                starterCode: "my_list = [1, 2, 3]\ntry:\n    print(my_list[5])\nexcept \n    print(\"Index is out of range\")",
+                expectedOutput: "Index is out of range"
+            },
+            {
+                title: "Question 4: Handling <code>KeyError</code>",
+                description: "<code>my_dict = {\"name\": \"Vinay\"}</code>. The code tries to access <code>my_dict['age']</code>. Catch the <code>KeyError</code> and print 'Key not found'.",
+                starterCode: "my_dict = {\"name\": \"Vinay\"}\ntry:\n    print(my_dict['age'])\nexcept \n    print(\"Key not found\")",
+                expectedOutput: "Key not found"
+            },
+            {
+                title: "Question 5: The <code>finally</code> block",
+                description: "Complete this code. The <code>try</code> block will succeed. The <code>finally</code> block should *always* run. What is the output?",
+                starterCode: "try:\n    print(\"Inside try\")\nexcept:\n    print(\"Inside except\")\nfinally:\n    print(\"Inside finally\")",
+                expectedOutput: "Inside try\nInside finally"
+            },
+            {
+                title: "Question 6: <code>finally</code> with an Error",
+                description: "Now, an error occurs in the <code>try</code> block. What is the output? (The <code>finally</code> block still runs).",
+                starterCode: "try:\n    print(\"Inside try\")\n    x = 10 / 0\nexcept ZeroDivisionError:\n    print(\"Caught divide by zero\")\nfinally:\n    print(\"Inside finally\")",
+                expectedOutput: "Inside try\nCaught divide by zero\nInside finally"
+            },
+            {
+                title: "Question 7: Generic <code>except</code>",
+                description: "You can use a generic <code>except:</code> to catch *any* error. Use this to catch the <code>TypeError</code> from adding a string to an integer.",
+                starterCode: "try:\n    result = \"Hello\" + 5\nexcept:\n    print(\"An error occurred!\")",
+                expectedOutput: "An error occurred!"
+            },
+            {
+                title: "Question 8: <code>try...except...else</code>",
+                description: "An <code>else</code> block runs *only if no errors* occurred in the <code>try</code> block. Since this code is safe, what is the output?",
+                starterCode: "try:\n    result = 10 / 2\nexcept:\n    print(\"Error\")\nelse:\n    print(f\"Result is {result}\")",
+                expectedOutput: "Result is 5.0"
+            },
+            {
+                title: "Question 9: <code>try...except...else</code> (with error)",
+                description: "Now, let's trigger the <code>except</code> block. What is the output? (The <code>else</code> block will be skipped).",
+                starterCode: "try:\n    result = 10 / 0\nexcept:\n    print(\"Error\")\nelse:\n    print(f\"Result is {result}\")",
+                expectedOutput: "Error"
+            },
+            {
+                title: "Question 10: Multiple <code>except</code> blocks",
+                description: "Write code that handles both <code>ValueError</code> and <code>ZeroDivisionError</code> separately.",
+                starterCode: "num_str = \"0\"\n\ntry:\n    num = int(num_str)\n    result = 10 / num\n    print(result)\nexcept ValueError:\n    print(\"Invalid number\")\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")",
+                expectedOutput: "Cannot divide by zero"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: <code>raise</code> an Exception",
+                description: "Use the <code>raise</code> keyword to manually trigger a <code>ValueError</code> with the message 'Age must be positive'. Catch it and print the error message.",
+                starterCode: "try:\n    age = -5\n    if age < 0:\n        # Raise a ValueError here\n        \n    print(age)\nexcept ValueError as e:\n    print(e)",
+                expectedOutput: "Age must be positive"
+            },
+            {
+                title: "Question 12: Catching the Exception Object",
+                description: "Catch the <code>ZeroDivisionError</code> as an object <code>e</code>. Then, print the object <code>e</code> to see the official error message.",
+                starterCode: "try:\n    x = 10 / 0\nexcept ZeroDivisionError as e:\n    print(f\"Caught error: {e}\")",
+                expectedOutput: "Caught error: division by zero"
+            },
+            {
+                title: "Question 13: <code>else</code> and <code>finally</code>",
+                description: "What is the full output of this code when no error occurs?",
+                starterCode: "try:\n    print(1)\nexcept:\n    print(2)\nelse:\n    print(3)\nfinally:\n    print(4)",
+                expectedOutput: "1\n3\n4"
+            },
+            {
+                title: "Question 14: <code>else</code> and <code>finally</code> (with error)",
+                description: "What is the full output of this code when an error *does* occur?",
+                starterCode: "try:\n    print(1)\n    x = 1 / 0\nexcept:\n    print(2)\nelse:\n    print(3)\nfinally:\n    print(4)",
+                expectedOutput: "1\n2\n4"
+            },
+            {
+                title: "Question 15: Handling Multiple Exception Types",
+                description: "You can catch multiple exception types in one block using a tuple. Catch both <code>ValueError</code> and <code>TypeError</code> in one <code>except</code> block.",
+                starterCode: "try:\n    # This will raise a TypeError\n    result = '2' + 2\nexcept (ValueError, TypeError) as e:\n    print(\"Error: Invalid type or value\")",
+                expectedOutput: "Error: Invalid type or value"
+            },
+            {
+                title: "Question 16: Function that handles error",
+                description: "Define a function <code>safe_divide(a, b)</code>. Inside, use <code>try...except</code> to return <code>a / b</code>. If a <code>ZeroDivisionError</code> happens, return <code>None</code>. Print the result of <code>safe_divide(10, 0)</code>.",
+                starterCode: "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n\nprint(safe_divide(10, 0))",
+                expectedOutput: "None"
+            },
+            {
+                title: "Question 17: Successful <code>safe_divide</code>",
+                description: "Using the same <code>safe_divide(a, b)</code> function, print the result of <code>safe_divide(10, 2)</code>.",
+                starterCode: "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n\nprint(safe_divide(10, 2))",
+                expectedOutput: "5.0"
+            },
+            {
+                title: "Question 18: Re-raising an Exception",
+                description: "Sometimes you want to catch an error, log it, and then *re-raise* it to stop the program. Use <code>raise</code> inside the <code>except</code> block.",
+                starterCode: "try:\n    x = 1 / 0\nexcept ZeroDivisionError as e:\n    print(\"Logging error...\")\n    raise  # This re-raises the original error\n\nprint(\"This will not print\")\n# The final output is just the log line",
+                expectedOutput: "Logging error..."
+            },
+            {
+                title: "Question 19: <code>try</code> in a <code>for</code> loop",
+                description: "Loop through <code>data = [1, 0, 2, 'a']</code>. Try to print <code>10 / item</code>. If an error occurs, print 'Error' and continue the loop.",
+                starterCode: "data = [1, 0, 2, 'a']\n\nfor item in data:\n    try:\n        print(10 / item)\n    except:\n        print(\"Error\")\n        continue",
+                expectedOutput: "10.0\nError\n5.0\nError"
+            },
+            {
+                title: "Question 20: <code>assert</code> Statement",
+                description: "<code>assert</code> checks if a condition is true. If not, it raises an <code>AssertionError</code>. Catch this error.",
+                starterCode: "x = -1\ntry:\n    assert x > 0, \"x must be positive\"\nexcept AssertionError as e:\n    print(e)",
+                expectedOutput: "x must be positive"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    matchBrackets: true,
+                    autoCloseBrackets: true,
+                    keyMap: "sublime",
+                    extraKeys: {
+                        "Ctrl-Enter": function(cm) { runCode(); }
+                    }
+                });
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                // Ee call ippudu loadUserProgress nunchi vastundi.
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            // User progress lo unna highest question kanna ee question number takkuva ayithe,
+            // "Next" button ni enable chey (ante, ee question already solve chesaru)
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.exception_handling = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            if (!editorMain) { return; }
+            
+            const code = editorMain.getValue(); 
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const expected = practiceQuestions[questionIndex].expectedOutput.trim();
+                const received = data.stdout ? data.stdout.trim() : "";
+                
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                        <span>Execution completed with errors</span>
+                    </div>`;
+                    showToast("Error! Check the console output.", "error"); // KOTTA: Toast
+                
+                } else if (expected && received.endsWith(expected)) { // MARPU: .endsWith() tho check
+                    // KOTTA: Correct Answer
+                    statusDiv.innerHTML = `<div class="execution-status success">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>Correct Answer! Output matches.</span>
+                    </div>`;
+                    
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    showToast("Correct! Progress saved.", "success"); // KOTTA: Toast
+                    
+                    // KOTTA: Progress ni save chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+
+                } else {
+                    // KOTTA: Output doesn't match
+                    statusDiv.innerHTML = `<div class="execution-status running"> <!-- Yellow color -->
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15h.506a1.75 1.75 0 001.74-1.13l-.46-2.065a.25.25 0 01.244-.304H13a.75.75 0 000-1.5H9z" clip-rule="evenodd" /></svg>
+                        <span>Execution successful, but output does not match expected answer.</span>
+                    </div>`;
+                    showToast("Output does not match. Try again!", "warning"); // KOTTA: Toast
+                }
+                
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                    <span>Failed to execute code</span>
+                </div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (typeof text === 'string' && (text.startsWith('<table') || text.includes('...'))) {
+                return text;
+            }
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

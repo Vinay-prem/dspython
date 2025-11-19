@@ -1,0 +1,805 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Linear Regression{% endblock %}
+
+{% block styles %}
+{{ super() }}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-dracula.min.css" rel="stylesheet">
+
+<style>
+    /* Theory Content Styling */
+    #theory-content h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+    #theory-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content p {
+        font-size: 1rem;
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #374151;
+        list-style-position: outside;
+    }
+    #theory-content li {
+        padding-left: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    #theory-content ul li { list-style-type: disc; }
+    #theory-content ol li { list-style-type: decimal; }
+    #theory-content .definition-box {
+        background-color: #f9fafb;
+        border-left: 5px solid #6366f1;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    #theory-content .definition-box p {
+        color: #111827;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb;
+        margin: 2.5rem 0;
+    }
+    #theory-content pre[class*="language-"] {
+        background: #282a36 !important;
+        color: #f8f8f2;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        overflow-x: auto;
+        font-size: 0.95rem;
+    }
+    #theory-content code {
+        font-family: 'Fira Code', 'Courier New', monospace;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Linear Regression</h1>
+            <p>Learn to predict continuous values by fitting the 'line of best fit' to your data.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Machine Learning
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Fundamental
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    60 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What is Linear Regression?</h2>
+                <p><strong>Linear Regression</strong> is a <strong>supervised learning</strong> algorithm used to predict a <strong>continuous</strong> value (like a price, temperature, or score). It's one of the simplest and most interpretable models in machine learning.</p>
+               <br>  <center><img src="{{ url_for('static', filename='lr.png') }}" width="50%" height="30%"></center>
+                    <br>
+                <p>It works by finding a linear relationship between one or more input features (X) and a single output target (Y). In its simplest form with one feature, this is the classic "line of best fit" from algebra.</p>
+                
+                                    <div class="definition-box" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; 
+                                                    background:#f7f7fb; border-left:4px solid #ff7b00; 
+                                                    padding:16px; border-radius:6px; margin:12px 0;">
+                    <p><strong>The Equation of a Line:</strong></p>
+                    <p>For a single feature (Simple Linear Regression), the formula is:</p>
+
+                    <p style="font-size:16px; background:#ffffff; display:inline-block; padding:8px 12px; 
+                                border-radius:6px; border:1px solid #ddd; margin:8px 0;">
+                        Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub>
+                    </p>
+
+                    <ul style="margin-top:10px;">
+                        <li><strong>Y</strong> is the value we want to predict (the target).</li>
+                        <li><strong>X<sub>1</sub></strong> is our input feature.</li>
+                        <li><strong>β<sub>0</sub></strong> is the <strong>intercept</strong>: the value of Y when X = 0.</li>
+                        <li><strong>β<sub>1</sub></strong> is the <strong>coefficient</strong> (or slope): how much Y changes for a one-unit change in X.</li>
+                    </ul>
+                    </div>
+
+                
+                <h3>Multiple Linear Regression</h3>
+               <p class="formula" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; 
+                          font-size:16px; background:#f7f7fb; padding:8px 12px; 
+                          border-radius:6px; display:inline-block; margin:0;">
+  Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> + &hellip; + β<sub>n</sub>X<sub>n</sub>
+</p>
+ </div>
+
+            <hr>
+
+            <div class="content-section" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; line-height:1.6; margin:20px 0;">
+  <h2 style="color:#ff7b00;">Topic 2: How Does it "Learn"? (The Cost Function)</h2>
+
+  <p>How does the model "know" what the "best" coefficients are? It tries to find the line that minimizes the total error.</p>
+
+  <p>The "error" for a single data point is called the <strong>residual</strong>. 
+  It's the vertical distance between the actual data point (y<sub>i</sub>) and the model's predicted line (<span style="text-decoration:overline;">y</span><sub>i</sub>).</p>
+
+  <br>
+  <center><img src="{{ url_for('static', filename='lr1.webp') }}" width="50%" height="30%" alt="Linear Regression Residuals"></center>
+  <br>
+
+  <h3 style="color:#333;">Cost Function: Mean Squared Error (MSE)</h3>
+
+  <p>The model's goal is to minimize a "cost function." For linear regression, this is almost always the 
+  <strong>Mean Squared Error (MSE)</strong>. The model:</p>
+
+  <ol>
+    <li>Calculates the residual (error) for every single point in the data.</li>
+    <li><strong>Squares</strong> each error (to make them all positive and to heavily penalize large errors).</li>
+    <li>Calculates the <strong>Mean</strong> (average) of all these squared errors.</li>
+  </ol>
+
+  <p style="font-size:16px; background:#f7f7fb; display:inline-block; padding:10px 14px; 
+            border-radius:6px; border:1px solid #ddd; margin:8px 0;">
+    MSE = (1 / n) Σ<sub>i=1</sub><sup>n</sup>(y<sub>i</sub> − <span style="text-decoration:overline;">y</span><sub>i</sub>)<sup>2</sup>
+  </p>
+
+  <p>The "learning" process, called <strong>Ordinary Least Squares (OLS)</strong>, is a mathematical method that finds the 
+  <em>exact</em> coefficient values (β<sub>0</sub>, β<sub>1</sub>, …) that result in the lowest possible MSE.</p>
+</div>
+
+            
+            <hr>
+<div class="content-section" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; line-height:1.6; margin:20px 0;">
+
+  <h2 style="color:#ff7b00;">Topic 3: Evaluating Your Model (Metrics)</h2>
+  <p>After you've trained your model, how do you know if it's any good? There are two key metrics you <em>must</em> know.</p>
+  
+  <h3 style="color:#333;">1. Root Mean Squared Error (RMSE)</h3>
+  <p>The MSE is great for training, but its units are squared (e.g., "squared dollars"), which is hard to interpret. 
+  To fix this, we just take its square root to get the <strong>RMSE</strong>.</p>
+
+  <p style="font-size:16px; background:#f7f7fb; display:inline-block; padding:10px 14px; 
+            border-radius:6px; border:1px solid #ddd; margin:8px 0;">
+    RMSE = √(MSE)
+  </p>
+
+  <div class="definition-box" style="background:#f7f7fb; border-left:4px solid #ff7b00; 
+                                    padding:14px 18px; border-radius:6px; margin:12px 0;">
+    <p><strong>Interpretation:</strong> The RMSE is the average "distance" (error) of your model's predictions 
+    from the actual values, in the original units of your target.</p>
+    <p>An RMSE of 50,000 for house prices means your model is, on average, "off" by about 50,000.</p>
+  </div>
+
+  <h3 style="color:#333;">2. R-Squared (R²) — The "Coefficient of Determination"</h3>
+  <p>This is the most popular metric for regression. R² tells you 
+  <strong>what percentage of the variance in the target variable (Y) is explained by your input features (X).</strong></p>
+
+  <div class="definition-box" style="background:#f7f7fb; border-left:4px solid #ff7b00; 
+                                    padding:14px 18px; border-radius:6px; margin:12px 0;">
+    <p><strong>Interpretation:</strong></p>
+    <ul>
+      <li><strong>R² = 1.0:</strong> A perfect model — your features explain 100% of the change in the target.</li>
+      <li><strong>R² = 0.65:</strong> “Our model explains 65% of the variance in house prices using the features we provided.”</li>
+      <li><strong>R² = 0.0:</strong> Your model is no better than simply predicting the average Y value for every point.</li>
+      <li><strong>R² &lt; 0.0:</strong> Your model is actively worse than just guessing the average.</li>
+    </ul>
+  </div>
+</div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: Assumptions and Feature Scaling</h2>
+                <p>Linear Regression is powerful, but it relies on a few key assumptions. The most important one is that **the relationship between your features and your target is linear** (i.e., a straight line, not a curve).</p>
+
+                <h3>Why Feature Scaling Matters</h3>
+                <p>While a simple linear regression will work *without* scaling, it's a critical best practice.
+                <ol>
+                    <li><strong>Interpretation:</strong> When you use <code>StandardScaler</code> (to give all features a mean of 0 and std dev of 1), you can directly compare the coefficients. The feature with the largest *absolute* coefficient (e.g., -0.8) is the most "important" in the model's decision-making, as all features are on the same scale.</li>
+                    <li><strong>Compatibility:</strong> Many other models (like SVMs, Neural Networks, PCA) or advanced regression types (Ridge, Lasso) *require* scaling to work correctly. It's a good habit to always scale your data.</li>
+                </ol>
+                <pre><code class="language-python">from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+
+# 1. Split your data FIRST (to prevent data leakage)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# 2. Create the scaler
+scaler = StandardScaler()
+
+# 3. Fit the scaler ONLY on X_train
+X_train_scaled = scaler.fit_transform(X_train)
+
+# 4. Use that scaler to transform X_test
+X_test_scaled = scaler.transform(X_test)
+
+# 5. Now, train your model on X_train_scaled
+</code></pre>
+            </div>
+        </div>
+
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Upload your own regression dataset to practice.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`, `X_train`, `X_test`, `y_train`, `y_test`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>
+    let editorSetup, editorMain;
+    let currentQuestion = 1;
+    let practiceTabInitialized = false;
+    let isTopicCompleted = false;
+    let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+    let currentUserId = null;
+
+    const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Import
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# --- Load the California Housing Dataset ---
+housing = fetch_california_housing()
+df = pd.DataFrame(housing.data, columns=housing.feature_names)
+df['MedHouseVal'] = housing.target # Target: Median House Value (in 100k)
+
+# --- Create Scaled Data ---
+X = df.drop('MedHouseVal', axis=1)
+y = df['MedHouseVal']
+
+# Linear models benefit from scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# --- Create Training and Test Sets ---
+# We use the SCALED data for training
+X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.3, random_state=42)
+`;
+
+    const TOPIC_ID = 'ml_linear_regression';
+    const practiceQuestions = [
+        {
+            title: "Q1: Inspect the Full Dataset",
+            description: "The full dataset is loaded as `df`. Display the first 5 rows.",
+            starterCode: "# Hint: Use .head() on the 'df' DataFrame.",
+            expectedOutput: "MedInc HouseAge AveRooms AveBedrms Population AveOccup Latitude Longitude MedHouseVal"
+        },
+        {
+            title: "Q2: Inspect Data Types",
+            description: "Use `df.info()` to confirm all our features are numeric (float64).",
+            starterCode: "df.info()",
+            expectedOutput: "All 8 feature columns are float64"
+        },
+        {
+            title: "Q3: Check Target Variable",
+            description: "Use `df['MedHouseVal'].describe()` to see the stats for our target variable.",
+            starterCode: "# Our target is Median House Value, in 100k.\nprint(df['MedHouseVal'].describe())",
+            expectedOutput: "mean 2.068558\nstd 1.153956\nmin 0.149990\nmax 5.000010"
+        },
+        {
+            title: "Q4: Check Training Data Shape",
+            description: "Print the `.shape` of `X_train` and `y_train`.",
+            starterCode: "print(f\"X_train shape: {X_train.shape}\")\nprint(f\"y_train shape: {y_train.shape}\")",
+            expectedOutput: "X_train shape: (14448, 8)\ny_train shape: (14448,)"
+        },
+        {
+            title: "Q5: Inspect Scaled Features",
+            description: "The *scaled* training features are loaded as `X_train`. Display the first 2 rows.",
+            starterCode: "# Notice the values are centered around 0.\nprint(X_train[:2].round(2))",
+            expectedOutput: "[[ 0.72 -0.96 -0.19 -0.32 -0.83 -0.05 -1.02  0.78]\n [-0.79  0.86 -0.04 -0.06  1.32 -0.03  1.18 -1.2 ]]"
+        },
+        {
+            title: "Q6: Instantiate Linear Regression",
+            description: "Create an instance of the `LinearRegression` model.",
+            starterCode: "",
+            expectedOutput: "Model instantiated."
+        },
+        {
+            title: "Q7: Fit the Model",
+            description: "Fit the `model` on the training data (`X_train`, `y_train`).",
+            starterCode: "model = ",
+            expectedOutput: "Model fitted."
+        },
+        {
+            title: "Q8: Make Predictions",
+            description: "Use the fitted `model` to `predict` values for `X_test`. Store the result in `y_pred`.",
+            starterCode: "model = ",
+            expectedOutput: "Predictions made."
+        },
+        {
+            title: "Q9: Inspect Predictions",
+            description: "Print the first 5 predictions from `y_pred`.",
+            starterCode: "model = ",
+            expectedOutput: "[0.67 1.96 3.03 2.64 3.01]"
+        },
+        {
+            title: "Q10: Calculate Mean Squared Error (MSE)",
+            description: "Use `mean_squared_error()` to compare `y_test` and `y_pred`.",
+            starterCode: "",
+            expectedOutput: "MSE: 0.5332"
+        },
+        {
+            title: "Q11: Calculate Root Mean Squared Error (RMSE)",
+            description: "Get the $RMSE$ by taking the square root of the $MSE$ (`np.sqrt(mse)`). This is in the original units (100k $).",
+            starterCode: "",
+            expectedOutput: "RMSE: 0.7302"
+        },
+        {
+            title: "Q12: Calculate R-Squared (R²)",
+            description: "Use `r2_score()` to compare `y_test` and `y_pred`. This is our main performance metric.",
+            starterCode: "",
+            expectedOutput: "R-Squared: 0.5983"
+        },
+        {
+            title: "Q13: Get the Intercept",
+            description: "Get the model's intercept (`model.intercept_`). This is the base price $\beta_0$.",
+            starterCode: "",
+            expectedOutput: "Intercept: 2.0720"
+        },
+        {
+            title: "Q14: Get the Coefficients",
+            description: "Get the model's coefficients (`model.coef_`). These are the $\beta_1, \beta_2, ...$ values.",
+            starterCode: "",
+            expectedOutput: "[ 0.8252  0.1191 -0.2644  0.2763 -0.0003 -0.0038 -0.9022 -0.871 ]"
+        },
+        {
+            title: "Q15: Create Coefficient DataFrame",
+            description: "Create a `pd.DataFrame` to see which feature has which coefficient. Use `model.coef_` as data and `housing.feature_names` as the index.",
+            starterCode: "",
+            expectedOutput: "Coefficient\nMedInc 0.83\nHouseAge 0.12\nAveRooms -0.26\nAveBedrms 0.28\nPopulation -0.00\nAveOccup -0.00\nLatitude -0.90\nLongitude -0.87"
+        },
+        {
+            title: "Q16: Plot: Actual vs. Predicted",
+            description: "A common way to visualize performance is to plot `y_test` (actual) vs. `y_pred` (predicted). Use `sns.scatterplot()`.",
+            starterCode: "",
+            type: "plot"
+        },
+        {
+            title: "Q17: Plot: Residuals",
+            description: "A good model has 'residuals' (errors) that are normally distributed around 0. Plot a histogram of `y_test - y_pred`.",
+            starterCode: "",
+            type: "plot"
+        },
+        {
+            title: "Q18: Predict on New Data (Raw)",
+            description: "Let's create a new house. First, define the raw, unscaled data.",
+            starterCode: "# This is one row of raw data\n",
+            expectedOutput: "Raw data created."
+        },
+        {
+            title: "Q19: Scale the New Data",
+            description: "You cannot predict on raw data! You *must* transform it with the *same* `scaler` that was `fit` on the training data.",
+            starterCode: "",
+            expectedOutput: "[[ 2.3  0.98  2.1  -0.16 -0.83 -0.05  1.6  -1.31]]"
+        },
+        {
+            title: "Q20: Predict on Scaled Data",
+            description: "Now, use the `model` to predict the value of the `new_house_scaled` data.",
+            starterCode: "",
+            expectedOutput: "Predicted Value (in 100k): 4.14"
+        }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) {
+                currentUserId = user.uid;
+                loadUserProgress(user.uid);
+            } else {
+                initializePage();
+            }
+        });
+
+        const fileInput = document.getElementById('csv-upload');
+        fileInput?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const csv = ev.target.result;
+                    const newCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# --- User Uploaded CSV ---
+csv_data = """${csv}"""
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    
+    # Clear other vars
+    X_train, X_test, y_train, y_test, scaler = None, None, None, None, StandardScaler()
+    housing = {'feature_names': list(df.columns[:-1])} # Mock housing object
+
+    print("CSV loaded successfully. 'df' is ready.")
+    print(df.head())
+except Exception as e:
+    print(f"Error loading CSV: {e}")
+`;
+                    editorSetup?.setValue(newCode);
+                    showToast("CSV loaded into Data Loader!", "success");
+                };
+                reader.readAsText(file);
+            } else if (file) {
+                showToast("Please upload a .csv file.", "error");
+            }
+        });
+    });
+
+    function loadUserProgress(uid) {
+        db.collection('users').doc(uid).get().then(doc => {
+            if (doc.exists) {
+                const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                currentUserProgress = prog;
+                currentQuestion = prog.currentQuestion || 1;
+                isTopicCompleted = prog.completed || false;
+                currentUserProgress.totalQuestions = practiceQuestions.length;
+            }
+            initializePage();
+        }).catch(() => initializePage());
+    }
+
+    function initializePage() {
+        showTab('theory');
+        Prism.highlightAll();
+    }
+
+    function showTab(tab) {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+        document.getElementById(`${tab}-tab`).classList.add('active');
+        document.getElementById(`${tab}-content`).style.display = 'block';
+
+        if (tab === 'practice' && !practiceTabInitialized) {
+            editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true
+            });
+            editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                extraKeys: { "Ctrl-Enter": () => runCode() }
+            });
+            editorSetup.setValue(defaultSetupCode);
+            practiceTabInitialized = true;
+            updateQuestion();
+        } else if (tab === 'practice') {
+            setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+        }
+        
+        if (tab === 'theory') {
+            Prism.highlightAll();
+        }
+    }
+
+    function updateQuestion() {
+        if (!practiceTabInitialized) return;
+        const q = practiceQuestions[currentQuestion - 1];
+        if (!q) {
+            console.error("Question not found for index:", currentQuestion - 1);
+            return;
+        }
+        
+        document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+        document.getElementById('question-title').innerHTML = q.title;
+        let desc = q.description;
+        
+        if (q.expectedOutput && q.expectedOutput === "Upload CSV and modify column name.") {
+             desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+        } else if (q.expectedOutput) {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+        } else if (q.type === 'plot') {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+        }
+        
+        document.getElementById('question-description').innerHTML = desc;
+        editorMain?.setValue(q.starterCode);
+
+        const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+        document.getElementById('next-button').disabled = !solved;
+        document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+        if (currentQuestion === practiceQuestions.length) {
+            document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+            document.getElementById('next-button').disabled = !isTopicCompleted;
+        } else {
+            document.getElementById('next-button').textContent = "Next Question";
+        }
+
+        document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+        document.getElementById('execution-status').innerHTML = '';
+        Prism.highlightAll();
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < practiceQuestions.length) {
+            currentQuestion++;
+            updateQuestion();
+        } else if (isTopicCompleted) {
+            window.location.href = "/dashboard";
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 1) {
+            currentQuestion--;
+            updateQuestion();
+        }
+    }
+
+    async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+        if (!currentUserId) {
+            console.log("User not logged in. Cannot save progress.");
+            return;
+        }
+        
+        const newProgressData = {
+            currentQuestion: questionNumToSave,
+            completed: isCompletingTopic,
+            totalQuestions: practiceQuestions.length
+        };
+        
+        currentUserProgress = newProgressData;
+        if (isCompletingTopic) isTopicCompleted = true;
+        
+        const userRef = db.collection('users').doc(currentUserId);
+
+        try {
+            let progressUpdate = {};
+            progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+            const doc = await userRef.get();
+            let oldProgress = 0;
+            let currentTotalScore = 0;
+
+            if (doc.exists) {
+                const userData = doc.data();
+                currentTotalScore = userData.totalQuestionsCompleted || 0;
+                
+                const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                if (topicProg && typeof topicProg === 'object') {
+                    oldProgress = topicProg.currentQuestion - 1 || 0;
+                } else if (topicProg === true) {
+                    oldProgress = practiceQuestions.length;
+                }
+            }
+            
+            let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+            if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+            if (newCompletedQuestions > oldProgress) {
+                 let diff = newCompletedQuestions - oldProgress;
+                 progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                 console.log(`Incrementing total score by: ${diff}`);
+            }
+
+            await userRef.update(progressUpdate);
+            console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+            if (isCompletingTopic) {
+                const nextBtn = document.getElementById('next-button');
+                nextBtn.textContent = "Finish & Go to Dashboard";
+                nextBtn.disabled = false;
+                nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+            }
+
+        } catch (error) {
+            if (error.code === 'not-found' && currentUserId) {
+                let newCompletedQs = (newProgressData.currentQuestion > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                await userRef.set({
+                    name: firebase.auth().currentUser.displayName,
+                    email: firebase.auth().currentUser.email,
+                    photoURL: firebase.auth().currentUser.photoURL,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    progress: { [TOPIC_ID]: newProgressData },
+                    totalQuestionsCompleted: newCompletedQs
+                });
+                console.log("User doc created and progress saved.");
+            } else {
+                console.error("Error saving progress: ", error);
+            }
+        }
+    }
+
+    async function runCode() {
+        if (!editorSetup || !editorMain) return;
+        const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+        const output = document.getElementById('code-output');
+        const status = document.getElementById('execution-status');
+        const btn = document.getElementById('run-button');
+        const nextBtn = document.getElementById('next-button');
+        
+        btn.disabled = true;
+        status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+        output.innerHTML = '';
+
+        try {
+            const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+            if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+            const data = await res.json();
+            const q = practiceQuestions[currentQuestion - 1];
+
+            let isCorrect = false;
+            
+            const cleanStr = (s) => {
+                if (typeof s !== 'string') return '';
+                // Standardize floats to 4 decimals for comparison
+                s = s.replace(/(\.\d{4})\d+/g, '$1');
+                return s.trim().replace(/\.0/g, '').replace(/\s+/g, ' ').replace(/\[ /g, '[');
+            }
+
+            const expected = cleanStr(q.expectedOutput || '');
+            const received = cleanStr(data.stdout || '');
+
+            if (data.stderr) {
+                status.innerHTML = `<div class="execution-status error">Error</div>`;
+                showToast("Error in code. Check console.", "error");
+            } else if (q.type === 'plot') {
+                if (data.images && data.images.length > 0) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                    showToast("Correct! Plot shown.", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                    showToast("Did you call plt.show()?", "warning");
+                }
+            } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                isCorrect = true;
+                status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+                showToast("Code ran successfully.", "success");
+            } else {
+                if (expected && received.includes(expected)) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                    showToast("Correct!", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                    showToast("Output doesn't match. Try again.", "warning");
+                }
+            }
+
+            if (isCorrect) {
+                nextBtn.disabled = false;
+                if (currentQuestion === practiceQuestions.length) {
+                    await saveProgress(currentQuestion, true);
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    if (currentQuestion >= currentUserProgress.currentQuestion) {
+                        await saveProgress(currentQuestion + 1, false);
+                    }
+                }
+            }
+
+            if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+            if (data.stderr) output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+            if (data.images?.length) {
+                output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+            }
+            if (!data.stdout && !data.stderr && !data.images?.length) {
+                output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+            }
+
+        } catch (e) {
+            status.innerHTML = `<div class="execution-status error">Failed</div>`;
+            output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+            showToast("Failed to run code. Check connection.", "error");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function escapeHtml(t) {
+        if (typeof t !== 'string') return t;
+        if (t.includes('<table')) {
+             return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+        }
+        return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+</script>
+{% endblock %}

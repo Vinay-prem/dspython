@@ -1,0 +1,769 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Handling Duplicates{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Handling Duplicates & Inconsistency</h1>
+            <p>Learn to find and remove duplicate data and clean messy text values.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" /></svg>Data Science</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Beginner</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>45 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: Duplicate Data</h2>
+                <p>Duplicate data entries can skew your analysis, leading to incorrect counts, averages, and model predictions. Identifying and removing them is a critical step.</p>
+            </div>
+
+            <div class="content-section">
+                <h2>Topic 2: Detecting Duplicates: <code>.duplicated()</code></h2>
+                <div class="definition-box">
+                    <p>The <code class="highlight-word">.duplicated()</code> method returns a boolean Series indicating whether each row is a duplicate of a *previous* row.</p>
+                </div>
+                
+                <pre><code class="language-python">import pandas as pd
+data = {'col1': ['A', 'B', 'A', 'C', 'B'], 'col2': [1, 2, 1, 3, 2]}
+df = pd.DataFrame(data)
+
+print("--- Original DataFrame ---")
+print(df)
+
+print("\n--- .duplicated() ---")
+print(df.duplicated())
+</code></pre>
+            </div>
+            
+            <div class="content-section">
+                <h2>Topic 3: Removing Duplicates: <code>.drop_duplicates()</code></h2>
+                <div class="definition-box">
+                    <p>The <code class="highlight-word">.drop_duplicates()</code> method returns a new DataFrame with all duplicate rows removed.</p>
+                </div>
+                <p>By default, it keeps the **first** occurrence of a duplicate row and removes the rest. You can change this with the <code>keep</code> parameter:</p>
+                <ul>
+                    <li><code>keep='first'</code>: (Default) Keep the first duplicate, drop others.</li>
+                    <li><code>keep='last'</code>: Keep the last duplicate, drop others.</li>
+                    <li><code>keep=False</code>: Drop *all* rows that are duplicated (even the original).</li>
+                </ul>
+                <pre><code class="language-python"># (using the same 'df' from above)
+
+# Keep the first occurrence (default)
+df_first = df.drop_duplicates(keep='first')
+print("--- keep='first' ---")
+print(df_first)
+</code></pre>
+            </div>
+
+            <div class="content-section">
+                <h2>Topic 4: Handling Inconsistent Data (String Cleaning)</h2>
+                <p>Often, the same data is entered in different ways. For example, "New York", " new york ", and "NY" might all mean the same thing. We must standardize these values.</p>
+                <p>Pandas' <code>.str</code> accessor lets you apply string methods to entire columns.</p>
+                
+                <h3>1. <code>.str.lower()</code> or <code>.str.upper()</code></h3>
+                <p>Converts all text in a column to lowercase or uppercase. This is the first step to fixing inconsistent capitalization (e.g., "chicago" vs "Chicago").</p>
+
+                <h3>2. <code>.str.strip()</code></h3>
+                <p>Removes any leading or trailing whitespace (spaces, newlines). This fixes " New York " so it becomes "New York".</p>
+
+                <h3>3. <code>.str.replace()</code></h3>
+                <p>Replaces a specific substring with another. This is great for fixing things like "U.S.A" -> "USA".</p>
+                
+                <pre><code class="language-python">data = {'city': ['  New York ', 'chicago', ' Los Angeles', 'Chicago']}
+df = pd.DataFrame(data)
+
+# You can chain methods!
+df['city_cleaned'] = df['city'].str.strip().str.lower()
+print(df)
+</code></pre>
+            </div>
+        </div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: File Upload Box (Re-added) -->
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Want to practice on your own data? Upload a CSV file here. It will replace the data in the top editor.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    
+                    <!-- KOTTA: TOP EDITOR (Data Loader) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <!-- KOTTA: BOTTOM EDITOR (Practice) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorSetup; // KOTTA: Top editor
+        let editorMain;  // KOTTA: Bottom editor
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // KOTTA: Default data lo ippudu DUPLICATES mariyu MESSY STRINGS unnayi
+        const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Default data (or use Upload CSV)
+csv_data = """id,name,category,price
+1,Apple,Fruit,1.2
+2,Banana,Fruit,0.5
+3,Carrot,Vegetable,0.8
+4,Apple,Fruit,1.2
+5, BANANA ,Fruit,0.5
+6,Broccoli,Vegetable,1.5
+7,banana,Fruit,0.5
+8,Carrot,Vegetable,0.8
+"""
+
+df = pd.read_csv(StringIO(csv_data))
+`;
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'handling_duplicates_and_inconsistency'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (KOTTA STARTER CODE) ----------
+            {
+                title: "Question 1: Find Duplicates",
+                description: "The DataFrame <code>df</code> is loaded. First, find all rows that are duplicates of a *previous* row. This will return a boolean Series.<br><br><b>Hint:</b> Use <code>.duplicated()</code>.",
+                starterCode: "# Find duplicate rows\n",
+                expectedOutput: "0    False\n1    False\n2    False\n3     True\n4    False\n5    False\n6    False\n7     True\ndtype: bool"
+            },
+            {
+                title: "Question 2: Count Duplicates",
+                description: "Find the *total number* of duplicate rows in <code>df</code>.<br><br><b>Hint:</b> You can use <code>.sum()</code> on the result of <code>.duplicated()</code>.",
+                starterCode: "# Count the total number of duplicate rows\n",
+                expectedOutput: "2"
+            },
+            {
+                title: "Question 3: See Duplicate Rows",
+                description: "Using boolean filtering, show all the rows that were identified as duplicates.",
+                starterCode: "# Filter and show the duplicate rows\n",
+                expectedOutput: "   id    name   category  price\n3   4   Apple      Fruit    1.2\n7   8  Carrot  Vegetable    0.8"
+            },
+            {
+                title: "Question 4: Drop Duplicates (Default)",
+                description: "Create a new DataFrame <code>df_cleaned</code> by dropping all duplicate rows. Use the default setting (<code>keep='first'</code>). Show <code>df_cleaned</code>.",
+                starterCode: "# Drop duplicates, keeping the first instance\ndf_cleaned = \n\nprint(df_cleaned)",
+                expectedOutput: "   id      name   category  price\n0   1     Apple      Fruit    1.2\n1   2    Banana      Fruit    0.5\n2   3    Carrot  Vegetable    0.8\n4   5   BANANA      Fruit    0.5\n5   6  Broccoli  Vegetable    1.5\n6   7    banana      Fruit    0.5"
+            },
+            {
+                title: "Question 5: Drop Duplicates (Keep Last)",
+                description: "Create a new DataFrame <code>df_cleaned_last</code> by dropping duplicates, but this time, <code>keep='last'</code>. Show the result.",
+                starterCode: "# Drop duplicates, keeping the last instance\ndf_cleaned_last = \n\nprint(df_cleaned_last)",
+                expectedOutput: "   id      name   category  price\n0   1     Apple      Fruit    1.2\n1   2    Banana      Fruit    0.5\n4   5   BANANA      Fruit    0.5\n5   6  Broccoli  Vegetable    1.5\n6   7    banana      Fruit    0.5\n7   8    Carrot  Vegetable    0.8"
+            },
+            {
+                title: "Question 6: String Cleaning (.str.lower)",
+                description: "The 'name' column is messy ('Banana', ' BANANA ', 'banana'). First, let's fix capitalization. Create a new column <code>name_clean</code> by converting the 'name' column to all lowercase.",
+                starterCode: "df['name_clean'] = \n\nprint(df[['name', 'name_clean']])",
+                expectedOutput: "       name name_clean\n0     Apple      apple\n1    Banana     banana\n2    Carrot     carrot\n3     Apple      apple\n4    BANANA     banana \n5  Broccoli   broccoli\n6    banana     banana\n7    Carrot     carrot"
+            },
+            {
+                title: "Question 7: String Cleaning (.str.strip)",
+                description: "The 'name' column also has extra spaces. Create a new column <code>name_clean</code> by removing leading/trailing whitespace from the 'name' column.",
+                starterCode: "df['name_clean'] = \n\nprint(df[['name', 'name_clean']])",
+                expectedOutput: "       name name_clean\n0     Apple      Apple\n1    Banana     Banana\n2    Carrot     Carrot\n3     Apple      Apple\n4    BANANA     BANANA\n5  Broccoli   Broccoli\n6    banana     banana\n7    Carrot     Carrot"
+            },
+            {
+                title: "Question 8: Chaining String Methods",
+                description: "The best way is to *chain* methods. Create a <code>name_clean</code> column by first stripping whitespace, *then* converting to lowercase, all in one line.",
+                starterCode: "# Chain .str.strip() and .str.lower()\ndf['name_clean'] = \n\nprint(df[['name', 'name_clean']])",
+                expectedOutput: "       name name_clean\n0     Apple      apple\n1    Banana     banana\n2    Carrot     carrot\n3     Apple      apple\n4    BANANA     banana\n5  Broccoli   broccoli\n6    banana     banana\n7    Carrot     carrot"
+            },
+            {
+                title: "Question 9: Cleaning and Dropping Duplicates",
+                description: "Now, let's combine everything. First, create a <code>name_clean</code> column that is stripped and lowercased. Then, drop duplicates *based on* this <code>name_clean</code> column. Show the result.",
+                starterCode: "df['name_clean'] = df['name'].str.strip().str.lower()\n\n# Drop duplicates based on the 'name_clean' column\ndf_final = \n\nprint(df_final)",
+                expectedOutput: "   id      name   category  price name_clean\n0   1     Apple      Fruit    1.2      apple\n1   2    Banana      Fruit    0.5     banana\n2   3    Carrot  Vegetable    0.8     carrot\n5   6  Broccoli  Vegetable    1.5   broccoli"
+            },
+            {
+                title: "Question 10: String Replace",
+                description: "Let's use a new DataFrame. The 'country' column has 'USA' and 'U.S.A.'. Use <code>.str.replace()</code> to replace all instances of 'U.S.A.' with 'USA' in the 'country' column. Show the modified 'country' column.",
+                starterCode: "data = {'country': ['USA', 'U.S.A.', 'CAN']}\ndf_country = pd.DataFrame(data)\n\n# Replace 'U.S.A.' with 'USA'\ndf_country['country'] = \n\nprint(df_country['country'])",
+                expectedOutput: "0    USA\n1    USA\n2    CAN\nName: country, dtype: object"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: <code>.drop_duplicates(subset=[...])</code>",
+                description: "Given <code>df</code>, drop rows that are duplicates based *only* on the 'category' and 'price' columns. Print the result.",
+                starterCode: "# Drop duplicates based on 'category' and 'price'\ndf_subset = \n\nprint(df_subset)",
+                expectedOutput: "   id      name   category  price\n0   1     Apple      Fruit    1.2\n1   2    Banana      Fruit    0.5\n2   3    Carrot  Vegetable    0.8\n5   6  Broccoli  Vegetable    1.5"
+            },
+            {
+                title: "Question 12: <code>.drop_duplicates(keep=False)</code>",
+                description: "<code>keep=False</code> drops *all* rows that have a duplicate. Use this on the original <code>df</code> to see which rows are *truly* unique (not just the first instance).",
+                starterCode: "# Keep only rows that are NOT duplicated at all\ndf_truly_unique = \n\nprint(df_truly_unique)",
+                expectedOutput: "   id      name   category  price\n0   1     Apple      Fruit    1.2\n1   2    Banana      Fruit    0.5\n4   5   BANANA      Fruit    0.5\n5   6  Broccoli  Vegetable    1.5\n6   7    banana      Fruit    0.5"
+            },
+            {
+                title: "Question 13: <code>.str.strip()</code> and Check Duplicates",
+                description: "The 'name' column has ' BANANA ' (with spaces). First, strip whitespace from the 'name' column. *Then*, print the <code>.duplicated()</code> series. (You'll see ' BANANA ' is no longer unique).",
+                starterCode: "df['name'] = df['name'].str.strip()\n\n# Now check for duplicates\nprint(df.duplicated())",
+                expectedOutput: "0    False\n1    False\n2    False\n3     True\n4    False\n5    False\n6    False\n7     True\ndtype: bool"
+            },
+            {
+                title: "Question 14: <code>.str.lower()</code> and Check Duplicates",
+                description: "Now, chain <code>.str.strip().str.lower()</code> to clean the 'name' column. Check <code>.duplicated()</code> again. (Now 'Banana', ' BANANA ', and 'banana' are all seen as duplicates).",
+                starterCode: "df['name'] = df['name'].str.strip().str.lower()\n\n# Now check for duplicates\nprint(df.duplicated())",
+                expectedOutput: "0    False\n1    False\n2    False\n3     True\n4     True\n5    False\n6     True\n7     True\ndtype: bool"
+            },
+            {
+                title: "Question 15: Clean and Drop Duplicates",
+                description: "Clean the 'name' column (strip and lower). Then, <code>.drop_duplicates()</code> based *only* on the cleaned 'name' column. Print the result.",
+                starterCode: "df['name'] = df['name'].str.strip().str.lower()\n\n# Drop duplicates based on the cleaned 'name' column\ndf_cleaned = \n\nprint(df_cleaned)",
+                expectedOutput: "   id      name   category  price\n0   1     apple      Fruit    1.2\n1   2    banana      Fruit    0.5\n2   3    carrot  Vegetable    0.8\n5   6  broccoli  Vegetable    1.5"
+            },
+            {
+                title: "Question 16: <code>.str.replace()</code> with <code>regex=True</code>",
+                description: "<code>data = {'col': ['A-1', 'A-2', 'B-1']}</code>. Use <code>.str.replace()</code> with <code>regex=True</code> to replace the pattern '-\\d' (a dash followed by any digit) with an empty string ''.",
+                starterCode: "data = {'col': ['A-1', 'A-2', 'B-1']}\ndf_regex = pd.DataFrame(data)\n\n# Use regex to remove '-[digit]'\ndf_regex['col'] = \n\nprint(df_regex)",
+                expectedOutput: "  col\n0   A\n1   A\n2   B"
+            },
+            {
+                title: "Question 17: <code>.str.contains()</code>",
+                description: "Use <code>.str.contains()</code> on the 'name' column to find all rows that contain the letter 'p'. Print the boolean Series.",
+                starterCode: "# Find rows where 'name' contains 'p'\n",
+                expectedOutput: "0     True\n1    False\n2    False\n3     True\n4    False\n5    False\n6    False\n7    False\nName: name, dtype: bool"
+            },
+            {
+                title: "Question 18: Filter with <code>.str.contains()</code>",
+                description: "Using the logic from Q17, filter the DataFrame <code>df</code> to show *only* the rows where the 'name' column contains 'Apple'.",
+                starterCode: "# Filter the DataFrame\napple_df = \n\nprint(apple_df)",
+                expectedOutput: "   id     name category  price\n0   1    Apple    Fruit    1.2\n3   4    Apple    Fruit    1.2\n8   9    Apple    Fruit    1.2"
+            },
+            {
+                title: "Question 19: <code>.replace()</code> with Dictionary",
+                description: "You can replace multiple values at once. Use <code>.replace()</code> with a dictionary to change 'Fruit' to 'F' and 'Vegetable' to 'V' in the 'category' column.",
+                starterCode: "mapping = {'Fruit': 'F', 'Vegetable': 'V'}\n\n# Use .replace() with the mapping dictionary\ndf['category'] = \n\nprint(df)",
+                expectedOutput: "   id      name category  price\n0   1     Apple        F    1.2\n1   2    Banana        F    0.5\n2   3    Carrot        V    0.8\n3   4     Apple        F    1.2\n4   5    BANANA        F    0.5\n5   6  Broccoli        V    1.5\n6   7    banana        F    0.5\n7   8    Carrot        V    0.8"
+            },
+            {
+                title: "Question 20: <code>.str.strip()</code> on specific row",
+                description: "The 'name' at index 8 has spaces. Fix *only* this row. (Note: This is not the best way, but good practice). Set <code>df.loc[8, 'name']</code> to its stripped version.",
+                starterCode: "print(f\"Before: '{df.loc[8, 'name']}'\")\n\n# Fix the value at index 8\ndf.loc[8, 'name'] = \n\nprint(f\"After:  '{df.loc[8, 'name']}'\")",
+                expectedOutput: "Before: '   Apple '\nAfter:  'Apple'"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+
+            // KOTTA: CSV UPLOAD LOGIC
+            const fileInput = document.getElementById('csv-upload');
+            if (fileInput) {
+                fileInput.addEventListener('change', (event) => {
+                    const file = event.target.files[0];
+                    if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = (e) => {
+                            const csvContent = e.target.result;
+                            
+                            // KOTTA: Create the new setup code string
+                            const newSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# --- User Uploaded CSV Data ---
+csv_data = """${csvContent}"""
+# --- End of User Data ---
+
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    print("Successfully loaded user CSV into 'df'.")
+except Exception as e:
+    print(f"Error loading user CSV: {e}")
+    # Fallback to default data just in case
+    csv_data = """${defaultSetupCode.split('"""')[1]}"""
+    df = pd.read_csv(StringIO(csv_data))
+    print("Reverted to default data.")
+`;
+                            
+                            // Top editor (editorSetup) lo ee kotta code ni pettu
+                            if (editorSetup) {
+                                editorSetup.setValue(newSetupCode);
+                                showToast("CSV file loaded into Data Loader!", "success");
+                            }
+                        };
+                        
+                        reader.onerror = () => {
+                            console.error("Error reading file");
+                            showToast("Could not read the file.", "error");
+                        };
+                        
+                        reader.readAsText(file);
+                    } else if (file) {
+                        showToast("Invalid file type. Please upload a .csv file.", "error");
+                    }
+                });
+            }
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                
+                // KOTTA: Rendu editorlani initialize cheyali
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, readOnly: false // User ee editor ni kooda edit cheyavachu
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                    extraKeys: { "Ctrl-Enter": function(cm) { runCode(); } }
+                });
+                
+                editorSetup.setValue(defaultSetupCode); // Top editor lo default data pettu
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorSetup) setTimeout(() => { editorSetup.refresh(); }, 1); 
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            } else if (question.type === 'plot') {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A graph/plot should appear in the output console.</p>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.handling_duplicates_and_inconsistency = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            // KOTTA: Rendu editorla nunchi code teesukovali
+            if (!editorSetup || !editorMain) { 
+                console.error("Editors are not initialized."); 
+                return; 
+            }
+            const setupCode = editorSetup.getValue();
+            const mainCode = editorMain.getValue();
+            const code = setupCode + "\n\n# --- Your Practice Code Below ---\n" + mainCode; // Rendu kalupali
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const question = practiceQuestions[questionIndex];
+                
+                // MARPU: .replace(/\s+/g, ' ') replaces multiple spaces/newlines with one space for easier matching
+                let expected = "";
+                if (question.expectedOutput) {
+                    expected = question.expectedOutput.trim().replace(/\s+/g, ' ');
+                }
+                const received = data.stdout ? data.stdout.trim().replace(/\s+/g, ' ') : "";
+                
+                let isCorrect = false;
+
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">...</div>`;
+                    showToast("Error! Check the console output.", "error");
+                
+                } else if (question.type === 'plot') {
+                    // KOTTA: PLOT CHECK
+                    if (data.images && data.images.length > 0) {
+                        isCorrect = true;
+                        statusDiv.innerHTML = `<div class="execution-status success">...<span>Plot generated successfully!</span></div>`;
+                        showToast("Correct! Plot generated.", "success");
+                    } else {
+                        statusDiv.innerHTML = `<div class="execution-status running">...<span>Code ran, but no plot was generated.</span></div>`;
+                        showToast("No plot found. Did you forget `plt.show()`?", "warning");
+                    }
+                } else if (expected && received.endsWith(expected)) {
+                    // STANDARD TEXT CHECK
+                    isCorrect = true;
+                    statusDiv.innerHTML = `<div class="execution-status success">...<span>Correct Answer! Output matches.</span></div>`;
+                    showToast("Correct! Progress saved.", "success");
+                
+                } else {
+                    // WRONG ANSWER
+                    statusDiv.innerHTML = `<div class="execution-status running">...<span>Execution successful, but output does not match.</span></div>`;
+                    showToast("Output does not match. Try again!", "warning");
+                }
+                
+                // Handle success
+                if (isCorrect) {
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+                }
+                
+                // ALWAYS show output
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+
+                if (data.stderr) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDERR ===</div>`;
+                    outputDiv.innerHTML += `<pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot" style="background: white; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px;">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">...<span>Failed to execute code</span></div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            // Pandas DataFrame HTML (DataFrame.to_html()) vasthe, daanini escape cheyodu
+            if (typeof text === 'string' && text.includes('<table')) {
+                return text;
+            }
+            // Standard text ni escape chey
+            if (typeof text === 'string') {
+                return text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+            return text;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

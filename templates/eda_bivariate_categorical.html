@@ -1,0 +1,732 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Bivariate (Categorical) Analysis{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+          <b>  <h1>Bivariate Analysis (Categorical vs. Numeric)</h1> </b>
+            <p>Compare numerical values across different categories.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span" style="background-color: #d1fae5; color: #059669;">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" /><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" /></svg>
+                    Data Visualization
+                </span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Beginner</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>45 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What is Cat-Num Analysis?</h2>
+                <p>This is the analysis of one **Categorical variable** (like 'Sex' or 'Pclass') and one **Numerical variable** (like 'Age' or 'Fare') at the same time.</p>
+                <p>The goal is to *compare* the numerical value *across* the different categories. We ask questions like:</p>
+                <ul>
+                    <li>Do men or women pay a higher average <code>Fare</code>?</li>
+                    <li>What is the *distribution* of <code>Age</code> for 1st Class vs. 3rd Class passengers?</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h2>Topic 2: <code>sns.barplot()</code></h2>
+                <div class="definition-box">
+                    <p>A <code class="highlight-word">barplot</code> is the best way to compare the **average (mean)** of a numerical variable across different categories.</p>
+                </div>
+                <p>Seaborn automatically calculates the mean and shows it as the height of the bar. (Note: A <code>countplot</code> just counts rows; a <code>barplot</code> calculates a mean).</p>
+                <pre><code class="language-python"># Example: Plot average Age for each Sex
+# x='Sex' (Categorical), y='Age' (Numerical)
+sns.barplot(x='Sex', y='Age', data=df)
+plt.title("Average Age by Sex")
+plt.show()
+</code></pre>
+            </div>
+            
+            <div class="content-section">
+                <h2>Topic 3: <code>sns.boxplot()</code> (Grouped)</h2>
+                <div class="definition-box">
+                    <p>A **grouped boxplot** is more powerful than a barplot. Instead of just showing the mean, it shows the *entire distribution* (median, quartiles, and outliers) for each category, side-by-side.</p>
+                </div>
+                <p>This is excellent for comparing both the central tendency *and* the spread.</p>
+                <pre><code class="language-python"># Example: Plot Age distribution for each Pclass
+# x='Pclass' (Categorical), y='Age' (Numerical)
+sns.boxplot(x='Pclass', y='Age', data=df)
+plt.title("Age Distribution by Passenger Class")
+plt.show()
+</code></pre>
+                <div class="concept-image" style="text-align: left; font-size: 1em; line-height: 1.8;">
+(Age) ^
+      |
+      |   +---+     +---+
+      |   |   |     |   |
+      |   |---|     |---|
+      |   |   |     |   |
+      |   +---+     +---+
+      |     |         |
+      |
+      +--------------------->
+           (Pclass 1)  (Pclass 2) ...
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Topic 4: <code>.groupby()</code> (The "Pandas Way")</h2>
+                <p>You can also get the exact numbers by using <code>.groupby()</code>. This is the same logic we learned in the Data Transformation lesson.</p>
+                <pre><code class="language-python"># Get the mean 'Age' for each 'Sex'
+mean_age_by_sex = df.groupby('Sex')['Age'].mean()
+print(mean_age_by_sex)
+
+# Get the full summary for 'Age' for each 'Pclass'
+age_summary_by_class = df.groupby('Pclass')['Age'].describe()
+print(age_summary_by_class)
+</code></pre>
+            </div>
+        </div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    
+                    <!-- KOTTA: TOP EDITOR (Data Loader) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df` - The Titanic Dataset)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <!-- KOTTA: BOTTOM EDITOR (Practice) -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorSetup; // KOTTA: Top editor
+        let editorMain;  // KOTTA: Bottom editor
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // KOTTA: Kotta dataset tho kotta setup code
+        const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# --- Dataset: Titanic ---
+# A classic dataset for EDA
+csv_data = """PassengerId,Survived,Pclass,Name,Sex,Age,SibSp,Parch,Ticket,Fare,Cabin,Embarked
+1,0,3,"Braund, Mr. Owen Harris",male,22,1,0,A/5 21171,7.25,,S
+2,1,1,"Cumings, Mrs. John Bradley (Florence Briggs Thayer)",female,38,1,0,PC 17599,71.2833,C85,C
+3,1,3,"Heikkinen, Miss. Laina",female,26,0,0,STON/O2. 3101282,7.925,,S
+4,1,1,"Futrelle, Mrs. Jacques Heath (Lily May Peel)",female,35,1,0,113803,53.1,C123,S
+5,0,3,"Allen, Mr. William Henry",male,35,0,0,373450,8.05,,S
+6,0,3,"Moran, Mr. James",male,NaN,0,0,330877,8.4583,,Q
+7,0,1,"McCarthy, Mr. Timothy J",male,54,0,0,17463,51.8625,E46,S
+8,0,3,"Palsson, Master. Gosta Leonard",male,2,3,1,349909,21.075,,S
+9,1,3,"Johnson, Mrs. Oscar W (Elisabeth Vilhelmina Berg)",female,27,0,2,347742,11.1333,,S
+10,1,2,"Nasser, Mrs. Nicholas (Adele Achem)",female,14,1,0,237736,30.0708,,C
+11,1,3,"Sandstrom, Miss. Marguerite Rut",female,4,1,1,PP 9549,16.7,G6,S
+12,1,1,"Bonnell, Miss. Elizabeth",female,58,0,0,113783,26.55,C103,S
+13,0,3,"Saundercock, Mr. William Henry",male,20,0,0,A/5. 2151,8.05,,S
+14,0,3,"Andersson, Mr. Anders Johan",male,39,1,5,347082,31.275,,S
+15,0,3,"Vestrom, Miss. Hulda Amanda Adolfina",female,14,0,0,350406,7.8542,,S
+16,1,2,"Hewlett, Mrs. (Mary D Kingcome) ",female,55,0,0,248706,16,,S
+"""
+
+df = pd.read_csv(StringIO(csv_data))
+# KOTTA: Fill missing Age with the mean for better plots
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+`;
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'eda_bivariate_categorical'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (KOTTA STARTER CODE) ----------
+            {
+                title: "Question 1: <code>.groupby()</code> (Categorical)",
+                description: "This is the 'Pandas way'. Group <code>df</code> by 'Sex' and find the *mean* 'Age' for each.",
+                starterCode: "# Group by 'Sex' and get the mean of 'Age'\nmean_age_by_sex = \n\nprint(mean_age_by_sex)",
+                expectedOutput: "Sex\nfemale    32.615385\nmale      32.274359\nName: Age, dtype: float64"
+            },
+            {
+                title: "Question 2: <code>sns.barplot()</code>",
+                description: "This is a **Plot Question**. Do the same as Q1, but with a visualization. Create a <code>barplot</code> comparing <code>'Sex'</code> (x-axis) vs. <code>'Age'</code> (y-axis).",
+                starterCode: "# Create a barplot of Sex vs. Age\n# x='Sex', y='Age', data=df\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 3: <code>.groupby()</code> (Survival Rate)",
+                description: "Group <code>df</code> by 'Sex' and find the *mean* 'Survived' rate. (Since Survived is 0 or 1, the mean is the survival rate!).",
+                starterCode: "# Group by 'Sex' and get the mean of 'Survived'\nsurvival_rate = \n\nprint(survival_rate)",
+                expectedOutput: "Sex\nfemale    0.857143\nmale      0.000000\nName: Survived, dtype: float64"
+            },
+            {
+                title: "Question 4: <code>sns.barplot()</code> (Survival Rate)",
+                description: "This is a **Plot Question**. Visualize the result from Q3. Create a <code>barplot</code> comparing <code>'Sex'</code> (x-axis) vs. <code>'Survived'</code> (y-axis).",
+                starterCode: "# Create a barplot of Sex vs. Survived\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 5: <code>.groupby()</code> (Class vs. Fare)",
+                description: "Group <code>df</code> by 'Pclass' (Passenger Class) and find the *mean* 'Fare' for each class.",
+                starterCode: "# Group by 'Pclass' and get the mean of 'Fare'\nfare_by_class = \n\nprint(fare_by_class)",
+                expectedOutput: "Pclass\n1    59.665267\n2    23.035400\n3    14.664811\nName: Fare, dtype: float64"
+            },
+            {
+                title: "Question 6: <code>sns.barplot()</code> (Class vs. Fare)",
+                description: "This is a **Plot Question**. Visualize the result from Q5. Create a <code>barplot</code> comparing <code>'Pclass'</code> (x-axis) vs. <code>'Fare'</code> (y-axis).",
+                starterCode: "# Create a barplot of Pclass vs. Fare\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 7: Grouped <code>boxplot()</code>",
+                description: "This is a **Plot Question**. A barplot only shows the mean. A <code>boxplot</code> shows the *full distribution*. Create a <code>boxplot</code> comparing <code>'Pclass'</code> (x-axis) vs. <code>'Age'</code> (y-axis).",
+                starterCode: "# Create a boxplot of Pclass vs. Age\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 8: Grouped <code>boxplot()</code> (Fare)",
+                description: "This is a **Plot Question**. Create a <code>boxplot</code> comparing <code>'Pclass'</code> (x-axis) vs. <code>'Fare'</code> (y-axis). Notice the outliers in Pclass 1.",
+                starterCode: "# Create a boxplot of Pclass vs. Fare\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 9: <code>.groupby()</code> (Embarked vs. Age)",
+                description: "Group <code>df</code> by 'Embarked' (the port they left from) and find the *mean* 'Age' for each port.",
+                starterCode: "# Group by 'Embarked' and get the mean of 'Age'\nage_by_port = \n\nprint(age_by_port)",
+                expectedOutput: "Embarked\nC    27.357692\nQ    31.461538\nS    30.640385\nName: Age, dtype: float64"
+            },
+            {
+                title: "Question 10: <code>sns.countplot()</code> with <code>hue</code>",
+                description: "This is a **Plot Question**. Create a <code>countplot</code> of 'Pclass'. Add <code>hue='Survived'</code> to see *how many* survived vs. died *within* each class.",
+                starterCode: "# Create a countplot of 'Pclass' with a 'Survived' hue\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: <code>.groupby()</code> with <code>.describe()</code>",
+                description: "Get a *full statistical summary* of 'Age' for each 'Pclass'. (Hint: <code>.groupby('Pclass')['Age'].describe()</code>).",
+                starterCode: "# Get the full description of 'Age' grouped by 'Pclass'\n",
+                expectedOutput: "count mean std min 25% 50% 75% max\nPclass \n1 3.0 43.666667 12.013881 35.0 36.5 38.0 49.5 58.0\n2 2.0 34.500000 28.991378 14.0 24.25 34.5 44.75 55.0\n3 11.0 23.496503 13.061704 2.0 14.0 26.0 35.0 54.0"
+            },
+            {
+                title: "Question 12: <code>.groupby()</code> with Multiple Aggregations",
+                description: "Group by 'Sex' and use <code>.agg()</code> to find the <code>'mean'</code> 'Age' and the <code>'sum'</code> 'Survived'.",
+                starterCode: "# Group by 'Sex' and aggregate 'Age' (mean) and 'Survived' (sum)\nagg_stats = \n\nprint(agg_stats)",
+                expectedOutput: "              Age  Survived\nSex                        \nfemale  32.615385         6\nmale    32.274359         0"
+            },
+            {
+                title: "Question 13: <code>sns.barplot()</code> with <code>hue</code>",
+                description: "This is a **Plot Question**. Create a <code>barplot</code> showing the average 'Fare' (y-axis) for each 'Pclass' (x-axis), but also add <code>hue='Sex'</code> to split the bars.",
+                starterCode: "# Create a barplot of Pclass vs. Fare with a 'Sex' hue\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 14: <code>sns.boxplot()</code> with <code>hue</code>",
+                description: "This is a **Plot Question**. Create a <code>boxplot</code> to see the distribution of 'Age' (y-axis) for each 'Pclass' (x-axis), split by <code>hue='Survived'</code>.",
+                starterCode: "# Create a boxplot of Pclass vs. Age with a 'Survived' hue\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 15: <code>sns.violinplot()</code>",
+                description: "This is a **Plot Question**. A <code>violinplot</code> is like a boxplot but also shows the data density. Create a <code>violinplot</code> for <code>x='Sex'</code> and <code>y='Age'</code>.",
+                starterCode: "# Create a violinplot of Sex vs. Age\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 16: <code>sns.violinplot()</code> with <code>hue</code>",
+                description: "This is a **Plot Question**. Create the same <code>violinplot</code> (<code>x='Sex'</code>, <code>y='Age'</code>), but add <code>hue='Survived'</code> and <code>split=True</code> to see both outcomes in one violin.",
+                starterCode: "# Create a split violinplot\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            },
+            {
+                title: "Question 17: Multi-Column GroupBy",
+                description: "Group by both 'Pclass' AND 'Sex'. Then find the mean 'Survived' rate for each combination.",
+                starterCode: "# Group by 'Pclass' and 'Sex', get mean 'Survived'\nmulti_group = \n\nprint(multi_group)",
+                expectedOutput: "Pclass  Sex   \n1       female    1.000000\n        male      0.000000\n2       female    1.000000\n3       female    0.800000\n        male      0.000000\nName: Survived, dtype: float64"
+            },
+            {
+                title: "Question 18: Unstack the Multi-GroupBy",
+                description: "Take the result from Q17 (<code>multi_group</code>) and use <code>.unstack()</code> to pivot 'Sex' into columns, showing a nice table of survival rates.",
+                starterCode: "multi_group = df.groupby(['Pclass', 'Sex'])['Survived'].mean()\n\n# Unstack the result\n\n\nprint(unstacked)",
+                expectedOutput: "Sex     female  male\nPclass              \n1          1.0   0.0\n2          1.0   NaN\n3          0.8   0.0"
+            },
+            {
+                title: "Question 19: <code>.pivot_table()</code> (Categorical)",
+                description: "Create the exact same table as Q18, but use <code>pd.pivot_table()</code>. Use <code>index='Pclass'</code>, <code>columns='Sex'</code>, and <code>values='Survived'</code>.",
+                starterCode: "# Create a pivot table for survival rate\npivot = \n\nprint(pivot)",
+                expectedOutput: "Sex     female  male\nPclass              \n1          1.0   0.0\n2          1.0   NaN\n3          0.8   0.0"
+            },
+            {
+                title: "Question 20: <code>sns.heatmap()</code> of Pivot Table",
+                description: "This is a **Plot Question**. Visualize the <code>pivot</code> table from Q19 using <code>sns.heatmap()</code>. Add <code>annot=True</code> to see the percentages.",
+                starterCode: "pivot = pd.pivot_table(df, values='Survived', index='Pclass', columns='Sex')\n\n# Create a heatmap of the pivot table\n\n\nplt.show()",
+                expectedOutput: "", // This is a plot question
+                type: "plot"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                
+                // KOTTA: Rendu editorlani initialize cheyali
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, readOnly: false // User ee editor ni kooda edit cheyavachu
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                    matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                    extraKeys: { "Ctrl-Enter": function(cm) { runCode(); } }
+                });
+                
+                editorSetup.setValue(defaultSetupCode); // Top editor lo default data pettu
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorSetup) setTimeout(() => { editorSetup.refresh(); }, 1); 
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            } else if (question.type === 'plot') {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A graph/plot should appear in the output console.</p>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.eda_bivariate_categorical = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            // KOTTA: Rendu editorla nunchi code teesukovali
+            if (!editorSetup || !editorMain) { 
+                console.error("Editors are not initialized."); 
+                return; 
+            }
+            const setupCode = editorSetup.getValue();
+            const mainCode = editorMain.getValue();
+            const code = setupCode + "\n\n# --- Your Practice Code Below ---\n" + mainCode; // Rendu kalupali
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const question = practiceQuestions[questionIndex];
+                
+                // MARPU: .replace(/\s+/g, ' ') replaces multiple spaces/newlines with one space for easier matching
+                let expected = "";
+                if (question.expectedOutput) {
+                    expected = question.expectedOutput.trim().replace(/\s+/g, ' ');
+                }
+                const received = data.stdout ? data.stdout.trim().replace(/\s+/g, ' ') : "";
+                
+                let isCorrect = false;
+
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">...</div>`;
+                    showToast("Error! Check the console output.", "error");
+                
+                } else if (question.type === 'plot') {
+                    // KOTTA: PLOT CHECK
+                    if (data.images && data.images.length > 0) {
+                        isCorrect = true;
+                        statusDiv.innerHTML = `<div class="execution-status success">...<span>Plot generated successfully!</span></div>`;
+                        showToast("Correct! Plot generated.", "success");
+                    } else {
+                        statusDiv.innerHTML = `<div class="execution-status running">...<span>Code ran, but no plot was generated.</span></div>`;
+                        showToast("No plot found. Did you forget `plt.show()`?", "warning");
+                    }
+                } else if (expected && received.endsWith(expected)) {
+                    // STANDARD TEXT CHECK
+                    isCorrect = true;
+                    statusDiv.innerHTML = `<div class="execution-status success">...<span>Correct Answer! Output matches.</span></div>`;
+                    showToast("Correct! Progress saved.", "success");
+                
+                } else {
+                    // WRONG ANSWER
+                    statusDiv.innerHTML = `<div class="execution-status running">...<span>Execution successful, but output does not match.</span></div>`;
+                    showToast("Output does not match. Try again!", "warning");
+                }
+                
+                // Handle success
+                if (isCorrect) {
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+                }
+                
+                // ALWAYS show output
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+
+                if (data.stderr) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDERR ===</div>`;
+                    outputDiv.innerHTML += `<pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot" style="background: white; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px;">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">...<span>Failed to execute code</span></div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            // Pandas DataFrame HTML (DataFrame.to_html()) vasthe, daanini escape cheyodu
+            if (typeof text === 'string' && text.includes('<table')) {
+                return text;
+            }
+            // Standard text ni escape chey
+            if (typeof text === 'string') {
+                return text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+            return text;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}

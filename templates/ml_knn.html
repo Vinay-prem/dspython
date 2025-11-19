@@ -1,0 +1,749 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - K-Nearest Neighbors (KNN){% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>K-Nearest Neighbors (KNN)</h1>
+            <p>Learn to build a simple, effective classifier based on "neighborly" distances.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Machine Learning
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Intermediate
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    60 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What is K-Nearest Neighbors?</h2>
+                <p>K-Nearest Neighbors (KNN) is one of the simplest and most intuitive machine learning algorithms. It's a "lazy learner," which means it doesn't "learn" a complex model during training. Instead, it just <strong>memorizes the entire training dataset.</strong></p>
+                <p>When it's time to predict, KNN looks at the new, unknown data point and finds its "K" closest neighbors from the training set. The prediction is then made by a simple vote (for classification) or average (for regression).</p>
+                
+                <div class="definition-box">
+                    <center><img src="{{ url_for('static', filename='knn.jpg') }}" width="90%" height="30%"></center>
+                    <br>
+                    <p><strong>Analogy: Moving to a New Neighborhood</strong></p>
+                    <p>Imagine you want to predict the political party of a new person in town. You don't know anything about them except their address.</p>
+                    <ol>
+                        <li>You decide to check their <strong>K=5</strong> closest neighbors.</li>
+                        <li>You find that 3 of the neighbors are "Party A" and 2 are "Party B".</li>
+                        <li>By a majority vote, you predict the new person is most likely "Party A".</li>
+                    </ol>
+                    <p>That's it. That is how KNN classification works. If you were predicting their income (regression), you would just <em>average</em> the incomes of the 5 closest neighbors.</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 2: The "K" in KNN (Bias vs. Variance)</h2>
+                <p>The "K" (the number of neighbors to check) is the most important parameter you must choose. It controls the <strong>Bias-Variance Trade-off</strong>.</p>
+                
+                <h3>Small K (e.g., K=1)</h3>
+                <ul>
+                    <li><strong>High Variance, Low Bias:</strong> The model is very flexible and sensitive to noise. If the <em>single</em> closest neighbor is an outlier or a mislabeled point, your prediction will be wrong. This is <strong>overfitting</strong>.</li>
+                    <li>The decision boundary will be very jagged and complex.</li>
+                </ul>
+                
+                <h3>Large K (e.g., K=100)</h3>
+                <ul>
+                    <li><strong>Low Variance, High Bias:</strong> The model is very smooth and stable, but it might ignore local patterns. If you check 100 neighbors, you're basically just predicting the majority class of the whole dataset. This is <strong>underfitting</strong>.</li>
+                    <li>The decision boundary will be very smooth.</li>
+                </ul>
+
+                <h3>How to find the best K?</h3>
+                <p>You find the best K by testing many different values and seeing which one gives the highest accuracy on your <strong>test data</strong>. A common method is to plot K vs. Accuracy and look for the "elbow" or the highest point.</p>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 3: The Critical Step: Feature Scaling</h2>
+                <p>KNN is based <em>entirely</em> on <strong>distance</strong> (usually Euclidean distance). This means it is <strong>extremely sensitive</strong> to the scale of your features. If you do not scale your data, KNN will fail.</p>
+                
+                <div class="definition-box">
+                    <p><strong>Analogy: Age vs. Salary</strong></p>
+                    <p>Imagine you have a dataset with two features: <code>Age</code> (from 20 to 60) and <code>Salary</code> (from 50,000 to 100,000).</p>
+                    <p>You want to find the distance between two people:</p>
+                    <ul>
+                        <li><strong>Person A:</strong> Age 30, Salary 60,000</li>
+                        <li><strong>Person B:</strong> Age 35, Salary 62,000</li>
+                    </ul>
+                    <p>The distance in "Age" is <code>(35 - 30) = 5</code>.<br>
+                    The distance in "Salary" is <code>(62,000 - 60,000) = 2,000</code>.</p>
+                    <p>When the algorithm calculates the total distance, the 'Salary' feature's distance (2,000) will completely dominate the 'Age' feature's distance (5). The model will <em>only</em> pay attention to salary and will completely ignore age. This is bad.</p>
+                    <p>By using <code>StandardScaler</code>, you put both features on the same scale (e.g., from -3 to +3), so they are treated with equal importance.</p>
+                </div>
+                
+                <pre><code class="language-python">from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+
+# 1. Create the scaler
+scaler = StandardScaler()
+
+# 2. Fit the scaler ONLY on the training data
+X_train_scaled = scaler.fit_transform(X_train)
+
+# 3. Transform the test data (do NOT fit again)
+X_test_scaled = scaler.transform(X_test)
+
+# 4. Now, train your model on the SCALED data
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_train_scaled, y_train)
+
+# 5. Make predictions on the SCALED test data
+preds = model.predict(X_test_scaled)
+</code></pre>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: Pros and Cons of KNN</h2>
+                <h3>Pros</h3>
+                <ul>
+                    <li><strong>Simple & Intuitive:</strong> Easy to understand and explain to non-technical stakeholders.</li>
+                    <li><strong>No "Training" Time:</strong> It's a "lazy learner." The <code>fit</code> method just loads the data into memory, which is instant.</li>
+                    <li><strong>Flexible:</strong> Can be easily used for classification, regression, and finding similar items (like a recommendation engine).</li>
+                </ul>
+                <h3>Cons</h3>
+                <ul>
+                    <li><strong>Slow Prediction Time:</strong> For <em>every single prediction</em>, it must calculate the distance to <em>every single point</em> in the training set. This is terrible for large datasets.</li>
+                    <li><strong>Curse of Dimensionality:</strong> Does not work well with many features (high dimensions). Distances become less meaningful in high-dimensional space.</li>
+                    <li><strong>Requires Scaling:</strong> As explained, it's mandatory to scale your features.</li>
+                    <li><strong>Sensitive to Outliers:</strong> A few outliers can "pull" the decision boundary and lead to incorrect predictions.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">This lesson is optimized for the pre-loaded Iris dataset. Uploading is not recommended.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3" disabled>
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines <code>X_train</code>, <code>X_test</code>, <code>X_train_scaled</code>, <code>X_test_scaled</code>, etc.)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<style>
+    #theory-content h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    #theory-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    #theory-content p {
+        font-size: 1rem;
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #374151;
+        list-style-position: outside;
+    }
+    
+    #theory-content li {
+        padding-left: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    #theory-content ul li {
+        list-style-type: disc;
+    }
+    #theory-content ol li {
+        list-style-type: decimal;
+    }
+
+    #theory-content .definition-box {
+        background-color: #f9fafb;
+        border-left: 5px solid #6366f1;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    
+    #theory-content .definition-box p {
+        color: #111827;
+        margin-bottom: 0.75rem;
+    }
+    
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb;
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    #theory-content pre[class*="language-"] {
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        overflow-x: auto;
+    }
+</style>
+
+{{ super() }}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>
+    let editorSetup, editorMain;
+    let currentQuestion = 1;
+    let practiceTabInitialized = false;
+    let isTopicCompleted = false;
+    let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+    let currentUserId = null;
+
+    const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris, make_regression
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
+from sklearn.metrics import accuracy_score, r2_score
+
+# --- Set random seed for reproducibility ---
+np.random.seed(42)
+
+# --- Load the Iris Dataset ---
+iris = load_iris()
+X = iris.data
+y = iris.target
+
+# --- Split the Data ---
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# --- Create SCALED Data (The Correct Way) ---
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+`;
+
+    const TOPIC_ID = 'ml_knn';
+    const practiceQuestions = [
+        {
+            title: "Q1: Inspect Training Data (Unscaled)",
+            description: "The unscaled training features are loaded as `X_train`. Show the first 5 rows.",
+            starterCode: "# Hint: Print X_train[:5]",
+            expectedOutput: "[[4.6 3.6 1.  0.2]\n [5.1 3.8 1.9 0.4]\n [6.7 3.1 4.4 1.4]\n [4.8 3.4 1.9 0.2]\n [5.1 3.8 1.5 0.3]]"
+        },
+        {
+            title: "Q2: Train on Unscaled Data",
+            description: "Train a `KNeighborsClassifier` (K=5) on the **unscaled** `X_train` and `y_train`.",
+            starterCode: "# 1. Create model: unscaled_model = KNeighborsClassifier(n_neighbors=5)\n# 2. Fit it on X_train and y_train.\n# 3. Print 'Unscaled model trained.'",
+            expectedOutput: "Unscaled model trained."
+        },
+        {
+            title: "Q3: Check Accuracy (Unscaled)",
+            description: "Check the accuracy of your `unscaled_model` on the **unscaled** `X_test` data. You'll see the accuracy is not perfect.",
+            starterCode: "# 1. Train the unscaled_model (like in Q2).\n# 2. Get predictions for X_test.\n# 3. Calculate and print the accuracy_score(y_test, preds).",
+            expectedOutput: "0.9778"
+        },
+        {
+            title: "Q4: Inspect Training Data (Scaled)",
+            description: "The correctly scaled training features are in `X_train_scaled`. Show the first 5 rows.",
+            starterCode: "# Hint: Print X_train_scaled[:5]",
+            expectedOutput: "[[-1.3  1.3 -1.4 -1.2]\n [-0.1  1.7 -1.1 -1.1]\n [ 0.8  0.1  0.1  0.1]\n [-1.0  0.9 -1.1 -1.2]\n [-0.1  1.7 -1.3 -1.1]]"
+        },
+        {
+            title: "Q5: Train on Scaled Data",
+            description: "Train a new `KNeighborsClassifier` (K=5) on the **scaled** `X_train_scaled` and `y_train`.",
+            starterCode: "# 1. Create model: scaled_model = KNeighborsClassifier(n_neighbors=5)\n# 2. Fit it on X_train_scaled and y_train.\n# 3. Print 'Scaled model trained.'",
+            expectedOutput: "Scaled model trained."
+        },
+        {
+            title: "Q6: Check Accuracy (Scaled)",
+            description: "Check the accuracy of your `scaled_model` on the **scaled** `X_test_scaled` data. Notice it's 100% accurate!",
+            starterCode: "# 1. Train the scaled_model (like in Q5).\n# 2. Get predictions for X_test_scaled.\n# 3. Calculate and print the accuracy_score.",
+            expectedOutput: "1.0"
+        },
+        {
+            title: "Q7: Predict a New (Setosa) Flower",
+            description: "A new flower has raw data `[[5.1, 3.5, 1.4, 0.2]]`. We must scale it first. The `scaler` is already fitted and loaded for you.",
+            starterCode: "# 1. new_flower = [[5.1, 3.5, 1.4, 0.2]]\n# 2. Scale it: new_flower_scaled = scaler.transform(new_flower)\n# 3. Print the scaled data.",
+            expectedOutput: "[[-0.8  0.9 -1.4 -1.3]]"
+        },
+        {
+            title: "Q8: Make Prediction on New Flower",
+            description: "Using the `scaled_model` and `new_flower_scaled` from Q7, predict the class.",
+            starterCode: "# 1. Train the scaled_model (from Q5).\n# 2. Get the new_flower_scaled (from Q7).\n# 3. Predict: pred = scaled_model.predict(new_flower_scaled)\n# 4. Print the prediction.",
+            expectedOutput: "[0]"
+        },
+        {
+            title: "Q9: Find Accuracy for K=1",
+            description: "Train a scaled model with `n_neighbors=1`. Check its accuracy on `X_test_scaled`.",
+            starterCode: "# 1. Create model: KNeighborsClassifier(n_neighbors=1)\n# 2. Fit on X_train_scaled, y_train.\n# 3. Predict on X_test_scaled and check accuracy.",
+            expectedOutput: "0.9556"
+        },
+        {
+            title: "Q10: Find Accuracy for K=3",
+            description: "Train a scaled model with `n_neighbors=3`. Check its accuracy on `X_test_scaled`.",
+            starterCode: "# 1. Create model: KNeighborsClassifier(n_neighbors=3)\n# 2. Fit on X_train_scaled, y_train.\n# 3. Predict on X_test_scaled and check accuracy.",
+            expectedOutput: "1.0"
+        },
+        {
+            title: "Q11: Find Accuracy for K=20",
+            description: "Train a scaled model with `n_neighbors=20` (a large K). Check its accuracy. Notice the drop.",
+            starterCode: "# 1. Create model: KNeighborsClassifier(n_neighbors=20)\n# 2. Fit on X_train_scaled, y_train.\n# 3. Predict on X_test_scaled and check accuracy.",
+            expectedOutput: "1.0"
+        },
+        {
+            title: "Q12: Loop for Best K",
+            description: "Run a loop for K from 1 to 20. For each K, train a model on `X_train_scaled` and store its accuracy on `X_test_scaled` in a list.",
+            starterCode: "# 1. k_values = range(1, 21)\n# 2. accuracy_list = []\n# 3. Loop through k_values:\n# 4.     Create, fit, and predict (on scaled data!)\n# 5.     Append accuracy to accuracy_list\n# 6. Print 'Loop complete.'",
+            expectedOutput: "Loop complete."
+        },
+        {
+            title: "Q13: Show Accuracy List",
+            description: "Show the `accuracy_list` from the Q12 loop. (Only show the first 5 values).",
+            starterCode: "# 1. (Run the loop from Q12)\n# 2. Print accuracy_list[:5]",
+            expectedOutput: "[0.96, 1.0, 1.0, 1.0, 1.0]"
+        },
+        {
+            title: "Q14: Plot Elbow Curve for K",
+            description: "Plot `k_values` (x-axis) vs. `accuracy_list` (y-axis) to find the best K.",
+            starterCode: "# 1. (Run the loop from Q12)\n# 2. k_values = range(1, 21)\n# 3. Use plt.plot(k_values, accuracy_list, marker='o')\n# 4. Add labels/title and call plt.show()",
+            type: "plot"
+        },
+        {
+            title: "Q15: Load Regression Data",
+            description: "A simple regression dataset (`X_reg`, `y_reg`) is pre-loaded in the setup. Plot it to see the relationship.",
+            starterCode: "# 1. (Data is loaded in setup)\n# 2. Use plt.scatter(X_reg, y_reg)\n# 3. Call plt.show()",
+            type: "plot"
+        },
+        {
+            title: "Q16: Train a K-Neighbors Regressor",
+            description: "Train a `KNeighborsRegressor` (K=5) on `X_reg` and `y_reg`.",
+            starterCode: "# 1. reg_model = KNeighborsRegressor(n_neighbors=5)\n# 2. reg_model.fit(X_reg, y_reg)\n# 3. Print 'Regressor trained.'",
+            expectedOutput: "Regressor trained."
+        },
+        {
+            title: "Q17: Check R-squared Score",
+            description: "Check the R-squared score of your `reg_model` on the `X_reg` data.",
+            starterCode: "# 1. Train the reg_model (from Q16).\n# 2. Get predictions: preds = reg_model.predict(X_reg)\n# 3. Use r2_score(y_reg, preds) and print it.",
+            expectedOutput: "0.938"
+        },
+        {
+            title: "Q18: Predict with Regressor",
+            description: "Predict the output value for a new input `x_new = [[2.5]]`.",
+            starterCode: "# 1. Train the reg_model (from Q16).\n# 2. x_new = [[2.5]]\n# 3. reg_model.predict(x_new)",
+            expectedOutput: "[147.2]"
+        },
+        {
+            title: "Q19: Plot Regression Line",
+            description: "Plot the original scatter plot, and then plot the model's predictions on top to see how well it fits.",
+            starterCode: "# 1. Train the reg_model (from Q16).\n# 2. Get predictions for all X_reg.\n# 3. Use plt.scatter(X_reg, y_reg, label='Data')\n# 4. Use plt.scatter(X_reg, preds, color='red', label='Prediction')\n# 5. Add legend and call plt.show()",
+            type: "plot"
+        },
+        {
+            title: "Q20: Free Practice (Upload)",
+            description: "Upload your own classification CSV. Then, scale it, find the best K, and check the accuracy.",
+            starterCode: "# 1. Upload a CSV file using the 'Upload' button.\n# 2. 'df' is now loaded with your data.\n# 3. Create X (features) and y (target).\n# 4. Split into X_train, X_test, y_train, y_test (use random_state=42).\n# 5. Scale X_train and X_test.\n# 6. Find the best K using a loop.\n# 7. Train and print the final accuracy!",
+            expectedOutput: "Upload CSV and modify column name."
+        }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) {
+                currentUserId = user.uid;
+                loadUserProgress(user.uid);
+            } else {
+                initializePage();
+            }
+        });
+
+        const fileInput = document.getElementById('csv-upload');
+        if (fileInput) {
+            fileInput.disabled = true;
+            fileInput.parentElement.style.opacity = 0.6;
+            fileInput.parentElement.style.cursor = 'not-allowed';
+        }
+    });
+
+    function loadUserProgress(uid) {
+        db.collection('users').doc(uid).get().then(doc => {
+            if (doc.exists) {
+                const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                currentUserProgress = prog;
+                currentQuestion = prog.currentQuestion || 1;
+                isTopicCompleted = prog.completed || false;
+                currentUserProgress.totalQuestions = practiceQuestions.length;
+            }
+            initializePage();
+        }).catch(() => initializePage());
+    }
+
+    function initializePage() {
+        showTab('theory');
+        Prism.highlightAll();
+    }
+
+    function showTab(tab) {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+        document.getElementById(`${tab}-tab`).classList.add('active');
+        document.getElementById(`${tab}-content`).style.display = 'block';
+
+        if (tab === 'practice' && !practiceTabInitialized) {
+            editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true, readOnly: true
+            });
+            editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                extraKeys: { "Ctrl-Enter": () => runCode() }
+            });
+            editorSetup.setValue(defaultSetupCode);
+            practiceTabInitialized = true;
+            updateQuestion();
+        } else if (tab === 'practice') {
+            setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+        }
+        
+        if (tab === 'theory') {
+            Prism.highlightAll();
+        }
+    }
+
+    function updateQuestion() {
+        if (!practiceTabInitialized) return;
+        const q = practiceQuestions[currentQuestion - 1];
+        if (!q) return;
+
+        document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+        document.getElementById('question-title').innerHTML = q.title;
+        let desc = q.description;
+
+        if (currentQuestion >= 15 && currentQuestion <= 19) {
+            const regCode = `\n# --- Regression Dataset ---\nX_reg, y_reg = make_regression(n_samples=100, n_features=1, noise=15, random_state=42)\n`;
+            editorSetup.setValue(defaultSetupCode + regCode);
+        } else {
+            editorSetup.setValue(defaultSetupCode);
+        }
+
+        const fileInput = document.getElementById('csv-upload');
+        if (fileInput) {
+            if (currentQuestion === 20) {
+                fileInput.disabled = false;
+                fileInput.parentElement.style.opacity = 1;
+                fileInput.parentElement.style.cursor = 'pointer';
+            } else {
+                fileInput.disabled = true;
+                fileInput.parentElement.style.opacity = 0.6;
+                fileInput.parentElement.style.cursor = 'not-allowed';
+            }
+        }
+
+        if (q.expectedOutput && q.expectedOutput.includes("Upload CSV")) {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+        } else if (q.expectedOutput) {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+        } else if (q.type === 'plot') {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+        }
+
+        document.getElementById('question-description').innerHTML = desc;
+        editorMain?.setValue(q.starterCode);
+
+        const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+        document.getElementById('next-button').disabled = !solved;
+        document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+        if (currentQuestion === practiceQuestions.length) {
+            document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+            document.getElementById('next-button').disabled = !isTopicCompleted;
+        } else {
+            document.getElementById('next-button').textContent = "Next Question";
+        }
+
+        document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+        document.getElementById('execution-status').innerHTML = '';
+        Prism.highlightAll();
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < practiceQuestions.length) {
+            currentQuestion++;
+            updateQuestion();
+        } else if (isTopicCompleted) {
+            window.location.href = "/dashboard";
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 1) {
+            currentQuestion--;
+            updateQuestion();
+        }
+    }
+
+    async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+        if (!currentUserId) return;
+
+        const newProgressData = {
+            currentQuestion: questionNumToSave,
+            completed: isCompletingTopic,
+            totalQuestions: practiceQuestions.length
+        };
+
+        currentUserProgress = newProgressData;
+        if (isCompletingTopic) isTopicCompleted = true;
+
+        const userRef = db.collection('users').doc(currentUserId);
+        try {
+            let progressUpdate = {};
+            progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+            const doc = await userRef.get();
+            let oldProgress = 0;
+            let currentTotalScore = 0;
+
+            if (doc.exists) {
+                const userData = doc.data();
+                currentTotalScore = userData.totalQuestionsCompleted || 0;
+                const topicProg = userData.progress?.[TOPIC_ID];
+                if (topicProg && typeof topicProg === 'object') {
+                    oldProgress = topicProg.currentQuestion - 1 || 0;
+                } else if (topicProg === true) {
+                    oldProgress = practiceQuestions.length;
+                }
+            }
+
+            let newCompletedQuestions = Math.min(questionNumToSave - 1, practiceQuestions.length);
+            if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+            if (newCompletedQuestions > oldProgress) {
+                const diff = newCompletedQuestions - oldProgress;
+                progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+            }
+
+            await userRef.update(progressUpdate);
+            console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+            if (isCompletingTopic) {
+                const nextBtn = document.getElementById('next-button');
+                nextBtn.textContent = "Finish & Go to Dashboard";
+                nextBtn.disabled = false;
+                nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+            }
+        } catch (error) {
+            if (error.code === 'not-found' && currentUserId) {
+                let newCompletedQs = Math.min(newProgressData.currentQuestion - 1, practiceQuestions.length);
+                if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                await userRef.set({
+                    name: firebase.auth().currentUser.displayName,
+                    email: firebase.auth().currentUser.email,
+                    photoURL: firebase.auth().currentUser.photoURL,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    progress: { [TOPIC_ID]: newProgressData },
+                    totalQuestionsCompleted: newCompletedQs
+                });
+                console.log("User doc created and progress saved.");
+            } else {
+                console.error("Error saving progress: ", error);
+            }
+        }
+    }
+
+    async function runCode() {
+        if (!editorSetup || !editorMain) return;
+        const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+        const output = document.getElementById('code-output');
+        const status = document.getElementById('execution-status');
+        const btn = document.getElementById('run-button');
+        const nextBtn = document.getElementById('next-button');
+        
+        btn.disabled = true;
+        status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+        output.innerHTML = '';
+
+        try {
+            const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+            if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+            const data = await res.json();
+            const q = practiceQuestions[currentQuestion - 1];
+
+            let isCorrect = false;
+            const combinedOutput = (data.stdout || '') + (data.stderr || '');
+
+            const cleanStr = (s) => {
+                if (typeof s !== 'string') return '';
+                return s.trim().replace(/\.0/g, '').replace(/\s+/g, ' ').replace(/\[ /g, '[').replace(/(\d\.\d{2})\d+/g, '$1');
+            };
+
+            const expected = cleanStr(q.expectedOutput || '');
+            const received = cleanStr(combinedOutput);
+            const isRealError = data.stderr && !data.stderr.includes("ConvergenceWarning");
+
+            if (isRealError) {
+                status.innerHTML = `<div class="execution-status error">Error</div>`;
+                showToast("Error in code. Check console.", "error");
+            } else if (q.type === 'plot') {
+                if (data.images && data.images.length > 0) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                    showToast("Correct! Plot shown.", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                    showToast("Did you call plt.show()?", "warning");
+                }
+            } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                isCorrect = true;
+                status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+                showToast("Code ran successfully.", "success");
+            } else {
+                if (expected && received.includes(expected)) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                    showToast("Correct!", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                    showToast("Output doesn't match. Try again.", "warning");
+                }
+            }
+
+            if (isCorrect) {
+                nextBtn.disabled = false;
+                if (currentQuestion === practiceQuestions.length) {
+                    await saveProgress(currentQuestion, true);
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    if (currentQuestion >= currentUserProgress.currentQuestion) {
+                        await saveProgress(currentQuestion + 1, false);
+                    }
+                }
+            }
+
+            if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+            if (data.stderr && data.stderr.includes("ConvergenceWarning")) {
+                output.innerHTML += `<div class="output-section-title">NOTE (Safe Warning)</div><pre class="stdout-text">${escapeHtml(data.stderr)}</pre>`;
+            } else if (data.stderr) {
+                output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+            }
+            if (data.images?.length) {
+                output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+            }
+            if (!data.stdout && !data.stderr && !data.images?.length) {
+                output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+            }
+
+        } catch (e) {
+            status.innerHTML = `<div class="execution-status error">Failed</div>`;
+            output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+            showToast("Failed to run code. Check connection.", "error");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function escapeHtml(t) {
+        if (typeof t !== 'string') return t;
+        if (t.includes('<table')) {
+            return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+        }
+        return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+</script>
+{% endblock %}

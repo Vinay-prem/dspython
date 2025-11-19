@@ -1,0 +1,730 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Supervised Learning Intro{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Supervised Learning - Introduction</h1>
+            <p>Understand fundamentals of supervised machine learning and algorithm categories.</p>
+
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">ML Basics</span>
+                <span class="lesson-stats span">Beginner</span>
+                <span class="lesson-stats span">40 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+<div id="theory-content" class="tab-content">
+
+    <!-- ✅ TOPIC 1 -->
+    <div class="content-section">
+        <h2>Topic 1: What is Supervised Learning?</h2>
+
+        <p>
+            Supervised Learning is a Machine Learning technique where the model learns patterns 
+            from labeled data. Labeled data means the input (X) and the correct output (y) 
+            are provided during training.
+        </p>
+
+        <div class="definition-box">
+            <p>
+                Goal: <code class="highlight-word">Learn mapping function f(X) → y</code>
+            </p>
+        </div>
+
+        <p>
+            In simple words → whenever you provide input and the correct answer during training,
+            the algorithm studies them and learns how to predict output for future unseen input.
+        </p>
+
+<pre><code class="language-python">
+from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+print(X.shape, y.shape)
+</code></pre>
+
+        <h3>🧠 Real-life examples</h3>
+        <ul>
+            <li>Email → Spam or Not Spam</li>
+            <li>House type → Price prediction</li>
+            <li>Loan → Approve or Reject</li>
+            <li>Photo → Cat or Dog</li>
+        </ul>
+
+        <h3>📌 Training vs Prediction</h3>
+        <pre>
+Training:
+   Input (X) + Output (y) → Model learns
+
+Prediction:
+   Input (X_new) → Model predicts y
+        </pre>
+
+        <h3>🧠 Key mindset</h3>
+        <p>You show the machine enough examples, it learns by itself.</p>
+    </div>
+
+
+    <!-- ✅ TOPIC 2 -->
+    <div class="content-section">
+        <h2>Topic 2: Types of Supervised Learning</h2>
+
+        <p>Supervised learning is divided into two categories:</p>
+
+        <ol>
+            <li><b>Regression → Predict continuous values</b></li>
+            <li><b>Classification → Predict classes (categories)</b></li>
+        </ol>
+
+        <hr class="my-4"/>
+
+        <h3>1️⃣ Regression</h3>
+        <p>
+            Regression models predict numeric/continuous output.
+            Example → Predicting:
+        </p>
+        <ul>
+            <li>House price</li>
+            <li>Temperature</li>
+            <li>Salary</li>
+        </ul>
+
+        <div class="definition-box">
+            <p>
+                Example: <code>Price = f(size, location, bedrooms, ...)</code>
+            </p>
+        </div>
+
+<pre><code class="language-python">
+# Example: Regression
+y = [100, 110, 200, 130, 120]   # continuous output
+</code></pre>
+
+        <h4>📈 Regression visualization</h4>
+        <pre>
+X ------------------------------→ 
+         *
+      *     *
+   *           *
+y ------------------------------
+        </pre>
+
+        <hr class="my-4"/>
+
+        <h3>2️⃣ Classification</h3>
+        <p>
+            Classification models predict classes or categories.
+            Example → Predicting:
+        </p>
+        <ul>
+            <li>Spam / Not Spam</li>
+            <li>Male / Female</li>
+            <li>Pass / Fail</li>
+        </ul>
+
+        <div class="definition-box">
+            <p>
+                Example: <code>y ∈ {0,1}</code> or <code>{Cat, Dog}</code>
+            </p>
+        </div>
+
+<pre><code class="language-python">
+# Example: Classification
+y = [0, 1, 1, 0, 1, 2]   # class labels
+</code></pre>
+
+        <h4>📊 Classification visualization</h4>
+        <pre>
+         ● ● ●          (Class A)
+                ■ ■ ■   (Class B)
+        </pre>
+    </div>
+
+
+
+    <!-- ✅ TOPIC 3 -->
+    <div class="content-section">
+        <h2>Topic 3: Basic Flow of Supervised ML</h2>
+
+        <h3>🔁 Steps:</h3>
+        <ol>
+            <li>Collect Data</li>
+            <li>Split into Train/Test</li>
+            <li>Train the Model</li>
+            <li>Predict</li>
+            <li>Evaluate Performance</li>
+        </ol>
+
+<pre><code class="language-python">
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.datasets import load_iris
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+pred = model.predict(X_test)
+print(pred[:5])
+</code></pre>
+
+        <h3>⚙️ Train-test split</h3>
+        <p>We cannot train using all data — we need some to test the model.</p>
+        <pre>
+Train : Learn Pattern
+Test  : Check Accuracy
+        </pre>
+    </div>
+
+
+
+    <!-- ✅ TOPIC 4 -->
+    <div class="content-section">
+        <h2>Topic 4: Evaluation Metrics</h2>
+
+        <h3>✅ Regression Metrics</h3>
+        <ul>
+            <li>MAE (Mean Absolute Error)</li>
+            <li>MSE (Mean Squared Error)</li>
+            <li>RMSE</li>
+            <li>R² score</li>
+        </ul>
+
+        <h3>✅ Classification Metrics</h3>
+        <ul>
+            <li>Accuracy</li>
+            <li>Precision</li>
+            <li>Recall</li>
+            <li>F1 Score</li>
+            <li>Confusion Matrix</li>
+        </ul>
+    </div>
+
+
+
+    <!-- ✅ TOPIC 5 -->
+    <div class="content-section">
+        <h2>Topic 5: When to use supervised learning?</h2>
+
+        <p>Use supervised learning when:</p>
+        <ul>
+            <li>You have labeled data</li>
+            <li>You know expected output</li>
+            <li>You want prediction or classification</li>
+        </ul>
+    </div>
+
+</div>
+
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+
+                <!-- KOTTA: QUESTION BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+
+                    <div class="question-counter">
+                        Question <span id="current-question">1</span> of 20
+                    </div>
+
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+
+                <!-- KOTTA: EDITOR + OUTPUT -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg"
+                         style="background-color:#282a36;border:1px solid #44475a;border-bottom:none;border-radius:6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">Practice Editor</span>
+
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                      d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"/>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+
+                    <textarea id="code-input-main"></textarea>
+
+                    <div id="execution-status" class="mt-4 px-4"></div>
+
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>
+                            Previous
+                        </button>
+
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">
+                            Next Question
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+
+    </div>
+</main>
+{% endblock %}
+
+
+
+<!-- ========================================================= -->
+<!-- PAGE-SPECIFIC SCRIPTS -->
+<!-- ========================================================= -->
+{% block scripts %}
+{{ super() }}
+
+<!-- CodeMirror -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+
+<!-- Prism -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+
+<script>
+/* ==========================================================
+    ✅ VARIABLES
+========================================================== */
+let editorMain;
+let currentQuestion = 1;
+let practiceTabInitialized = false;
+let isTopicCompleted = false;
+let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+let currentUserId = null;
+
+const TOPIC_ID = "ml_supervised_intro";
+
+/* ==========================================================
+    ✅ PRACTICE QUESTIONS
+========================================================== */
+const practiceQuestions = [
+    {
+        title: "Q1: Load iris dataset",
+        description: "Load iris dataset from sklearn and print shapes of X & y",
+        starterCode:`from sklearn.datasets import load_iris
+
+X, y =______   # write code
+print(X.shape, y.shape)`,
+        expectedOutput:"(150, 4) (150,)"
+    },
+
+    {
+        title: "Q2: supervised learning definition variable",
+        description: "Store string 'Supervised Learning' in variable and print",
+        starterCode:`txt =
+print(txt)`,
+        expectedOutput:"Supervised Learning"
+    },
+
+    {
+        title: "Q3: Train-test split",
+        description: "Split iris dataset into train,test size=0.2 and print len(X_train)",
+        starterCode:`from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+
+X, y = load_iris(return_X_y=True)
+# Write code
+`,
+        expectedOutput:"120"
+    },
+
+    {
+        title: "Q4: What is Regression?",
+        description: "Print 'Predict continuous values'",
+        starterCode:`# Write code`,
+        expectedOutput:"Predict continuous values"
+    },
+
+    {
+        title: "Q5: What is Classification?",
+        description: "Print 'Predict categories/classes'",
+        starterCode:`# Write code`,
+        expectedOutput:"Predict categories/classes"
+    },
+
+    {
+        title: "Q6: Create simple Linear Regression model",
+        description: "Import LinearRegression class (no training needed)",
+        starterCode:`from sklearn.linear_model import
+`,
+        expectedOutput:""
+    },
+
+    {
+        title: "Q7: Fit sklearn model",
+        description: "Train LinearRegression on iris X,y",
+        starterCode:`from sklearn.datasets import load_iris
+from sklearn.linear_model import LinearRegression
+
+X,y = load_iris(return_X_y=True)
+`,
+        expectedOutput:""
+    },
+
+    {
+        title: "Q8: Print unique classes",
+        description: "Print unique y labels from iris",
+        starterCode:`from sklearn.datasets import load_iris
+import numpy as np
+
+X,y = load_iris(return_X_y=True)
+`,
+        expectedOutput:"[0 1 2]"
+    },
+
+    {
+        title: "Q9: Print first 3 rows",
+        description: "Print X[:3]",
+        starterCode:`from sklearn.datasets import load_iris
+
+X,y = load_iris(return_X_y=True)
+`,
+        expectedOutput:""
+    },
+
+    {
+        title: "Q10: Print first y value",
+        description: "Print y[0]",
+        starterCode:`from sklearn.datasets import load_iris
+
+X,y = load_iris(return_X_y=True)
+`,
+        expectedOutput:"0"
+    },
+
+    /* HARD QUESTIONS */
+    {
+        title:"Q11: Label counts",
+        description:"Count labels using numpy",
+        starterCode:`from sklearn.datasets                  etc...`,
+        expectedOutput:""
+    },
+    {
+        title:"Q12: dict summary",
+        description:`Create dict with {"type":"supervised"}`,
+        starterCode:`# write code`,
+        expectedOutput:`{'type': 'supervised'}`
+    },
+    {
+        title:"Q13: classification meaning",
+        description:`Print "Classification identifies discrete output"`,
+        starterCode:``,
+        expectedOutput:`Classification identifies discrete output`
+    },
+    {
+        title:"Q14: regression meaning",
+        description:`Print "Regression predicts continuous output"`,
+        starterCode:``,
+        expectedOutput:`Regression predicts continuous output`
+    },
+    {
+        title:"Q15: shape check",
+        description:`Print dimension of X`,
+        starterCode:`from sklearn.datasets import load_iris
+X,y=load_iris(return_X_y=True)
+`,
+        expectedOutput:`(150, 4)`
+    },
+    {
+        title:"Q16: model import",
+        description:`Import LogisticRegression`,
+        starterCode:`from sklearn.linear_model import`,
+        expectedOutput:``
+    },
+    {
+        title:"Q17: accuracy usage",
+        description:`Import accuracy_score`,
+        starterCode:`from sklearn.metrics import`,
+        expectedOutput:``
+    },
+    {
+        title:"Q18: KNN import",
+        description:`Import KNeighborsClassifier`,
+        starterCode:`from sklearn.neighbors import`,
+        expectedOutput:``
+    },
+    {
+        title:"Q19: print yes",
+        description:`Print "Yes"`,
+        starterCode:``,
+        expectedOutput:`Yes`
+    },
+    {
+        title:"Q20: pass example",
+        description:`Write function with pass`,
+        starterCode:`def sample():
+    pass
+print("done")
+`,
+        expectedOutput:`done`
+    }
+];
+
+/* ==========================================================
+    ✅ FIREBASE AUTH INIT
+========================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+            currentUserId = user.uid;
+            loadUserProgress(user.uid);
+        } else {
+            initializePage();
+        }
+    });
+});
+
+
+function loadUserProgress(uid){
+    const userRef = db.collection("users").doc(uid);
+    userRef.get().then(doc=>{
+        if(doc.exists){
+            const pg =(doc.data().progress || {})[TOPIC_ID];
+            if(pg){
+                currentUserProgress = pg;
+                currentQuestion = pg.currentQuestion;
+                isTopicCompleted = pg.completed;
+            }
+        }
+        initializePage();
+    }).catch(()=>{
+        initializePage();
+    });
+}
+
+
+function initializePage(){
+    showTab("theory");
+    Prism.highlightAll();
+}
+
+
+/* ==========================================================
+    ✅ TAB SWITCH
+========================================================== */
+
+function showTab(tabName){
+    document.querySelectorAll(".tab-button").forEach(btn=>btn.classList.remove("active"));
+    document.querySelectorAll(".tab-content").forEach(c=>c.style.display="none");
+
+    document.getElementById(`${tabName}-tab`).classList.add("active");
+    document.getElementById(`${tabName}-content`).style.display="block";
+
+    if(tabName==="practice" && !practiceTabInitialized){
+        buildEditor();
+        updateQuestion();
+        practiceTabInitialized=true;
+    } else if(tabName==="practice"){
+        setTimeout(()=>editorMain.refresh(),1);
+    }
+}
+
+
+/* ==========================================================
+    ✅ CODE EDITOR
+========================================================== */
+function buildEditor(){
+    editorMain = CodeMirror.fromTextArea(document.getElementById("code-input-main"),{
+        mode:"python",
+        theme:"dracula",
+        lineNumbers:true,
+        indentUnit:4,
+        matchBrackets:true,
+        autoCloseBrackets:true,
+        keyMap:"sublime",
+        extraKeys:{
+            "Ctrl-Enter":()=>runCode()
+        }
+    });
+}
+
+
+/* ==========================================================
+    ✅ QUESTION DISPLAY
+========================================================== */
+function updateQuestion(){
+    const idx = currentQuestion-1;
+    const q = practiceQuestions[idx];
+    if(!q){return;}
+    
+    document.querySelector(".question-counter").innerHTML =
+        `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+
+    document.getElementById("question-title").innerHTML=q.title;
+
+    let desc = q.description;
+    if(q.expectedOutput){
+        desc+=`<br><br><b>Expected Output:</b><pre>${q.expectedOutput}</pre>`;
+    }
+    document.getElementById("question-description").innerHTML=desc;
+
+    editorMain.setValue(q.starterCode);
+
+    document.getElementById("prev-button").disabled = currentQuestion===1;
+
+    const nextBtn = document.getElementById("next-button");
+    nextBtn.textContent = (currentQuestion===practiceQuestions.length)
+            ? (isTopicCompleted? "Finish & Go To Dashboard":"Finish")
+            : "Next Question";
+
+    nextBtn.disabled = currentQuestion < currentUserProgress.currentQuestion
+            ? false
+            : !isTopicCompleted && currentQuestion===practiceQuestions.length;
+}
+
+
+/* ==========================================================
+    ✅ NEXT / PREV
+========================================================== */
+function nextQuestion(){
+    if(currentQuestion < practiceQuestions.length){
+        currentQuestion++;
+        updateQuestion();
+    } else {
+        if(isTopicCompleted){
+            window.location.href="/dashboard";
+        }
+    }
+}
+
+function prevQuestion(){
+    if(currentQuestion>1){
+        currentQuestion--;
+        updateQuestion();
+    }
+}
+
+
+/* ==========================================================
+    ✅ SAVE PROGRESS
+========================================================== */
+async function saveProgress(q,complete){
+    if(!currentUserId){return}
+    const userRef = db.collection("users").doc(currentUserId);
+
+    const newObj={
+        currentQuestion:q,
+        completed:complete,
+        totalQuestions:practiceQuestions.length
+    }
+
+    currentUserProgress=newObj;
+    if(complete) isTopicCompleted=true;
+
+    let updateObj={}
+    updateObj[`progress.${TOPIC_ID}`]=newObj;
+
+    await userRef.set(updateObj,{merge:true});
+}
+
+
+/* ==========================================================
+    ✅ RUNCODE
+========================================================== */
+async function runCode() {
+    const code = editorMain.getValue();
+    const outDiv = document.getElementById("code-output");
+    const status = document.getElementById("execution-status");
+    const runBtn = document.getElementById("run-button");
+
+    runBtn.disabled = true;
+    status.innerHTML = "";
+    outDiv.innerHTML = `<div class="text-gray-300">Running...</div>`;
+
+    try {
+        const res = await fetch("/run", {
+            method: "POST",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code })
+        });
+        const data = await res.json();
+
+        let idx = currentQuestion - 1;
+        let expected = (practiceQuestions[idx].expectedOutput || "").trim();
+        let received = (data.stdout || "").trim();
+
+        /* === ERROR CASE === */
+        if (data.stderr && data.stderr.trim() !== "") {
+            outDiv.innerHTML = `
+                <pre class="bg-black text-red-400 p-3 rounded">${data.stderr}</pre>
+            `;
+            showToast("Error occurred!", "error");
+        } else {
+            /* === SUCCESS / WRONG OUTPUT === */
+            if (expected && received.endsWith(expected)) {
+                status.innerHTML = "";
+                showToast("✅ Correct Answer!", "success");
+
+                if (currentQuestion === practiceQuestions.length) {
+                    await saveProgress(currentQuestion, true);
+                } else {
+                    await saveProgress(currentQuestion + 1, false);
+                }
+
+            } else {
+                showToast("⚠ Output mismatch", "error");
+            }
+
+            outDiv.innerHTML = `
+                <pre class="bg-black text-green-400 p-3 rounded">${data.stdout || "No output"}</pre>
+            `;
+        }
+
+    } catch (e) {
+        outDiv.innerHTML = `
+            <pre class="bg-black text-red-400 p-3 rounded">${e.message}</pre>
+        `;
+        showToast("Network Error!", "error");
+    }
+
+    /* ✅ auto scroll to output */
+    document.getElementById("code-output")
+        .scrollIntoView({ behavior: "smooth", block: "center" });
+
+    runBtn.disabled = false;
+}
+
+</script>
+
+{% endblock %}

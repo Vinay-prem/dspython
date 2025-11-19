@@ -1,0 +1,760 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Time Series Analysis{% endblock %}
+
+{% block styles %}
+{{ super() }}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-dracula.min.css" rel="stylesheet">
+
+<style>
+    /* Theory Content Styling */
+    #theory-content h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+    #theory-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content p {
+        font-size: 1rem;
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #374151;
+        list-style-position: outside;
+    }
+    #theory-content li {
+        padding-left: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    #theory-content ul li { list-style-type: disc; }
+    #theory-content ol li { list-style-type: decimal; }
+    #theory-content .definition-box {
+        background-color: #f9fafb;
+        border-left: 5px solid #6366f1;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    #theory-content .definition-box p {
+        color: #111827;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb;
+        margin: 2.5rem 0;
+    }
+    #theory-content pre[class*="language-"] {
+        background: #282a36 !important;
+        color: #f8f8f2;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        overflow-x: auto;
+        font-size: 0.95rem;
+    }
+    #theory-content code {
+        font-family: 'Fira Code', 'Courier New', monospace;
+    }
+
+    /* --- New class for highlighted text --- */
+    .text-highlight {
+        color: #E53E3E; /* Red color */
+        font-weight: 600; /* Bold */
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Time Series Forecasting</h1>
+            <p>Learn to analyze and forecast data points indexed in time, like stock prices or weather.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Time Series
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Advanced
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    90 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What is Time Series Data?</h2>
+                <p><strong>Time Series Data</strong> is a set of data points collected sequentially over a period of time. Unlike other datasets where the order of rows doesn't matter, in a time series, the **order is everything**.</p>
+                <p>This <strong class="text-highlight">temporal dependence</strong> means that a value at one point in time is often related to the values that came before it. This property is what we try to model.</p>
+                                <center><img src="{{ url_for('static', filename='tsd.avif') }}" width="70%" alt="Time Series Decomposition Diagram"></center>
+
+                <div class="definition-box">
+                    <p><strong>Key Examples:</strong></p>
+                    <ul>
+                        <li><strong>Finance:</strong> Daily stock prices or exchange rates.</li>
+                        <li><strong>Weather:</strong> Hourly temperature or daily rainfall.</li>
+                        <li><strong>Business:</strong> Monthly sales or daily website traffic.</li>
+                        <li><strong>IoT:</strong> Sensor readings taken every second.</li>
+                    </ul>
+                    <p>The goal is usually **forecasting**: predicting future values based on past patterns.</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 2: Components of a Time Series</h2>
+                <p>To understand a time series, we often "decompose" it into its core components. Any time series can be thought of as a combination of these three parts:</p>
+                
+                <center><img src="{{ url_for('static', filename='tsd2.png') }}" width="70%" alt="Time Series Decomposition Diagram"></center>
+              <br>  
+                <ul>
+                    <li><strong>1. Trend:</strong> The long-term, underlying upward or downward movement in the data. (e.g., a company's sales slowly growing over several years).</li>
+                    <li><strong>2. Seasonality:</strong> Predictable, fixed, and repeating patterns at specific intervals (e.g., ice cream sales are high every summer, or website traffic is high every weekday morning).</li>
+                    <li><strong>3. Noise (or Residual):</strong> The random, unpredictable, and irregular component of the data that is left over after removing the Trend and Seasonality.</li>
+                </ul>
+                <p>A model's job is to learn the <strong>Trend</strong> and <strong>Seasonality</strong> so it can forecast them, while acknowledging the <strong>Noise</strong> as random error.</p>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 3: Stationarity</h2>
+                <p>This is the <strong class="text-highlight">most important concept</strong> in classical time series analysis. A time series is **stationary** if its statistical properties do not change over time.</p>
+                <p>Specifically, a stationary series has a constant <strong class="text-highlight">mean and variance</strong> over time. It does not have a trend or seasonality.</p>
+                
+                <div class="definition-box">
+                    <p><strong>Why does this matter?</strong></p>
+                    <p>Most forecasting models (like ARIMA) are "dumb." They *assume* the data is stationary. If you feed them a non-stationary series (one with a clear upward trend), the model will make terrible forecasts.</p>
+                   <br> <p><strong>Our job:</strong> We must first transform our data to *make it* stationary.
+                    <br><br><strong>The Fix:</strong> The most common method is **Differencing**. To remove a trend, we subtract the previous value from the current value. This new series of "changes" is often stationary.</p>
+                    <pre><code class="language-python"># Make data stationary by differencing
+df['sales_diff'] = df['sales'].diff(1)
+</code></pre>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: The ARIMA Model</h2>
+                <p><strong>ARIMA</strong> is the most famous classical forecasting model. It's an acronym that combines three concepts:</p>
+                <br>
+                <ul>
+                    <li><strong>AR (AutoRegressive):</strong> This part of the model assumes that the current value is dependent on its own past values. The parameter `p` defines how many "lag" values to use (e.g., `p=2` means $Y_t$ depends on $Y_{t-1}$ and $Y_{t-2}$).</li>
+                    <li><strong>I (Integrated):</strong> This is the differencing part. The parameter `d` tells the model how many times the data had to be differenced to become stationary. (e.g., `d=1` means we used first-order differencing).</li>
+                    <li><strong>MA (Moving Average):</strong> This part assumes the current value is dependent on the *errors* from past predictions. The parameter `q` defines how many past errors to use.</li>
+                </ul>
+                
+                <p>By combining these, we create an <strong class="text-highlight">ARIMA(p, d, q)</strong> model. Finding the right values for p, d, and q is the key to building a good ARIMA model.</p>
+                
+                <pre><code class="language-python">from statsmodels.tsa.arima.model import ARIMA
+
+# We found p=1, d=1, q=1
+model = ARIMA(train_data['sales'], order=(1,1,1))
+model_fit = model.fit()
+
+# Get a forecast for the next 3 periods
+forecast = model_fit.forecast(steps=3)
+</code></pre>
+            </div>
+        </div>
+
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Upload your own time series CSV (must have a date column and a value column).</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>
+    let editorSetup, editorMain;
+    let currentQuestion = 1;
+    let practiceTabInitialized = false;
+    let isTopicCompleted = false;
+    let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+    let currentUserId = null;
+
+    const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Import Time Series tools
+from statsmodels.tsa.seasonal import seasonal_decompose
+from statsmodels.tsa.stattools import adfuller
+from statsmodels.tsa.arima.model import ARIMA
+from sklearn.metrics import mean_squared_error
+
+# --- Load Sample Time Series Data ---
+# A simple dataset of monthly sales
+csv_data = """date,sales
+2023-01-01,200
+2023-02-01,210
+2023-03-01,225
+2023-04-01,250
+2023-05-01,245
+2023-06-01,260
+2023-07-01,270
+2023-08-01,280
+2023-09-01,300
+2023-10-01,320
+2023-11-01,350
+2023-12-01,400
+"""
+
+df = pd.read_csv(StringIO(csv_data))
+# --- CRITICAL: Convert 'date' to datetime and set as index ---
+df['date'] = pd.to_datetime(df['date'])
+df = df.set_index('date')
+df = df.asfreq('MS') # Ensure it's monthly start frequency
+`;
+
+    const TOPIC_ID = 'ml_time_series';
+    const practiceQuestions = [
+        {
+            title: "Q1: Inspect the Data",
+            description: "The time series is loaded as `df`. Display the first 5 rows.",
+            starterCode: "# Hint: Use .head() on the 'df' DataFrame.",
+            expectedOutput: "sales\ndate \n2023-01-01 200\n2023-02-01 210\n2023-03-01 225\n2023-04-01 250\n2023-05-01 245"
+        },
+        {
+            title: "Q2: Check Index Type",
+            description: "Use `df.info()` to confirm that our index is a `DatetimeIndex`.",
+            starterCode: "# Hint: df.info()",
+            expectedOutput: "DatetimeIndex: 12 entries, 2023-01-01 to 2023-12-01"
+        },
+        {
+            title: "Q3: Plot the Time Series",
+            description: "Use pandas plotting to visualize the 'sales' column. Call `plt.show()`.",
+            starterCode: "# Hint: df['sales'].plot(figsize=(10,4))\n# ... call plt.show() ...\n",
+            type: "plot"
+        },
+        {
+            title: "Q4: Decompose the Series",
+            description: "Use `seasonal_decompose()` on `df['sales']` to see its components. (Set `model='additive'` and `period=6` for this data).",
+            starterCode: "# This dataset is too short for seasonality, but we practice the code\n# result = seasonal_decompose(df['sales'], model='additive', period=6)\n# print('Decomposition complete.')\n",
+            expectedOutput: "Decomposition complete."
+        },
+        {
+            title: "Q5: Plot the Trend",
+            description: "Decompose the series (as in Q4) and then plot the `result.trend`. Call `plt.show()`.",
+            starterCode: "# 1. Decompose the series\nresult = seasonal_decompose(df['sales'], model='additive', period=6)\n# 2. Plot the trend component: result.trend.plot()\n# 3. Call plt.show()\n",
+            type: "plot"
+        },
+        {
+            title: "Q6: Plot the Seasonality",
+            description: "Decompose the series (as in Q4) and then plot the `result.seasonal`. Call `plt.show()`.",
+            starterCode: "# 1. Decompose the series\nresult = seasonal_decompose(df['sales'], model='additive', period=6)\n# 2. Plot the seasonal component: result.seasonal.plot()\n# 3. Call plt.show()\n",
+            type: "plot"
+        },
+        {
+            title: "Q7: Plot the Residual",
+            description: "Decompose the series (as in Q4) and then plot the `result.resid`. Call `plt.show()`.",
+            starterCode: "# 1. Decompose the series\nresult = seasonal_decompose(df['sales'], model='additive', period=6)\n# 2. Plot the residual component: result.resid.plot()\n# 3. Call plt.show()\n",
+            type: "plot"
+        },
+        {
+            title: "Q8: Test for Stationarity (ADF Test)",
+            description: "Run the Augmented Dickey-Fuller (`adfuller`) test on `df['sales']`. Print the p-value (the 2nd item in the result, index 1).",
+            starterCode: "# 1. Run the test: adf_result = adfuller(df['sales'])\n# 2. Get the p-value: p_value = adf_result[1]\n# 3. Print the p-value\n",
+            expectedOutput: "p-value: 0.98"
+        },
+        {
+            title: "Q9: Interpret ADF Test",
+            description: "The p-value (0.98) is > 0.05. This means we *fail to reject* the null hypothesis. What is the null hypothesis?",
+            starterCode: "print('The null hypothesis is that the data IS non-stationary.')",
+            expectedOutput: "The null hypothesis is that the data IS non-stationary."
+        },
+        {
+            title: "Q10: Make Data Stationary (Differencing)",
+            description: "Our data is non-stationary. Create a new column `sales_diff` by 'differencing' the 'sales' column once with `.diff(1)`.",
+            starterCode: "# 1. Use df['sales'].diff(1)\n# 2. Drop the one NaN value that this creates: .dropna()\n# 3. Store in a new variable 'sales_diff'\n",
+            expectedOutput: "Series is differenced."
+        },
+        {
+            title: "Q11: Plot Differenced Data",
+            description: "Create the `sales_diff` (as in Q10) and plot it. Notice it no longer has a trend. Call `plt.show()`.",
+            starterCode: "sales_diff = df['sales'].diff(1).dropna()\n# 1. Plot sales_diff\n# 2. Call plt.show()\n",
+            type: "plot"
+        },
+        {
+            title: "Q12: Re-run ADF Test",
+            description: "Run the `adfuller` test on your new `sales_diff` series. Print the p-value.",
+            starterCode: "sales_diff = df['sales'].diff(1).dropna()\n# 1. Run adfuller() on sales_diff\n# 2. Get the p-value (index 1)\n# 3. Print the p-value\n",
+            expectedOutput: "p-value: 0.02"
+        },
+        {
+            title: "Q13: Interpret New ADF Test",
+            description: "The new p-value (0.02) is < 0.05. What does this mean?",
+            starterCode: "print('We reject the null hypothesis. The differenced data IS stationary.')",
+            expectedOutput: "We reject the null hypothesis. The differenced data IS stationary."
+        },
+        {
+            title: "Q14: Split Train/Test Data",
+            description: "Let's build a model. Split the data. Use the first 9 rows for `train` and the last 3 for `test`.",
+            starterCode: "# 1. train = df.iloc[:9]\n# 2. test = df.iloc[9:]\n# 3. Print the length of train and test\n",
+            expectedOutput: "Train: 9, Test: 3"
+        },
+        {
+            title: "Q15: Instantiate ARIMA Model",
+            description: "Instantiate an `ARIMA` model. Use the `train['sales']` data. We know `d=1` (from differencing), so use `order=(1, 1, 1)`.",
+            starterCode: "# 1. train = df.iloc[:9]\n# 2. model = ARIMA(train['sales'], order=(1,1,1))\n# 3. Print 'Model instantiated.'\n",
+            expectedOutput: "Model instantiated."
+        },
+        {
+            title: "Q16: Fit ARIMA Model",
+            description: "Fit the `ARIMA` model from Q15. Store the result in `model_fit`.",
+            starterCode: "train = df.iloc[:9]\nmodel = ARIMA(train['sales'], order=(1,1,1))\n# 1. Call model.fit()\n# 2. Print 'Model fitted.'\n",
+            expectedOutput: "Model fitted."
+        },
+        {
+            title: "Q17: Get Predictions",
+            description: "Get predictions for the test set. Use `model_fit.predict()`. The `start` is 9 and `end` is 11 (the index positions).",
+            starterCode: "train = df.iloc[:9]\ntest = df.iloc[9:]\nmodel = ARIMA(train['sales'], order=(1,1,1))\nmodel_fit = model.fit()\n\n# 1. Get predictions: preds = model_fit.predict(start=9, end=11)\n# 2. Print the predictions\n",
+            expectedOutput: "2023-10-01 319.45\n2023-11-01 337.89\n2023-12-01 355.77"
+        },
+        {
+            title: "Q18: Evaluate Model (RMSE)",
+            description: "Calculate the $RMSE$ between your `preds` and `test['sales']`.",
+            starterCode: "train = df.iloc[:9]\ntest = df.iloc[9:]\nmodel = ARIMA(train['sales'], order=(1,1,1))\nmodel_fit = model.fit()\npreds = model_fit.predict(start=9, end=11)\n\n# 1. Use mean_squared_error(test['sales'], preds)\n# 2. Get the square root: np.sqrt(mse)\n# 3. Print the RMSE\n",
+            expectedOutput: "RMSE: 26.69"
+        },
+        {
+            title: "Q19: Forecast the Future",
+            description: "Now, train the model on ALL data (`df['sales']`). Then use `.forecast(steps=3)` to predict the *next* 3 months.",
+            starterCode: "# 1. Instantiate ARIMA on all of df['sales'], order=(1,1,1)\n# 2. Fit the model\n# 3. Get forecast: forecast = model_fit.forecast(steps=3)\n# 4. Print the forecast\n",
+            expectedOutput: "2024-01-01 427.67\n2024-02-01 454.00\n2024-03-01 479.24"
+        },
+        {
+            title: "Q20: Free Practice (Upload)",
+            description: "Upload your own CSV. Then, 1) Convert date col to DatetimeIndex, 2) Plot it, 3) Check `adfuller`, 4) Difference if needed, 5) Build an ARIMA model.",
+            starterCode: "# 1. Upload a CSV (must have date and value cols).\n# 2. 'df' is now loaded. Convert date to pd.to_datetime and set_index.\n# 3. Plot the data.\n# 4. Run adfuller() to check for stationarity.\n# 5. If p > 0.05, difference the data: .diff(1).dropna()\n# 6. Build and fit an ARIMA(1,1,1) model.\n# 7. Print a 3-step forecast: .forecast(steps=3)\n",
+            expectedOutput: "Upload CSV and modify column name."
+        }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) {
+                currentUserId = user.uid;
+                loadUserProgress(user.uid);
+            } else {
+                initializePage();
+            }
+        });
+
+        const fileInput = document.getElementById('csv-upload');
+        fileInput?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const csv = ev.target.result;
+                    const newCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from statsmodels.tsa.seasonal import seasonal_decompose
+from statsmodels.tsa.stattools import adfuller
+from statsmodels.tsa.arima.model import ARIMA
+from sklearn.metrics import mean_squared_error
+
+# --- User Uploaded CSV ---
+csv_data = """${csv}"""
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    
+    print("CSV loaded successfully. 'df' is ready.")
+    print("NOTE: You must manually clean, convert date, and set index.")
+    print(df.head())
+except Exception as e:
+    print(f"Error loading CSV: {e}")
+`;
+                    editorSetup?.setValue(newCode);
+                    showToast("CSV loaded. You must set date index.", "success");
+                };
+                reader.readAsText(file);
+            } else if (file) {
+                showToast("Please upload a .csv file.", "error");
+            }
+        });
+    });
+
+    function loadUserProgress(uid) {
+        db.collection('users').doc(uid).get().then(doc => {
+            if (doc.exists) {
+                const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                currentUserProgress = prog;
+                currentQuestion = prog.currentQuestion || 1;
+                isTopicCompleted = prog.completed || false;
+                currentUserProgress.totalQuestions = practiceQuestions.length;
+            }
+            initializePage();
+        }).catch(() => initializePage());
+    }
+
+    function initializePage() {
+        showTab('theory');
+        Prism.highlightAll();
+    }
+
+    function showTab(tab) {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+        document.getElementById(`${tab}-tab`).classList.add('active');
+        document.getElementById(`${tab}-content`).style.display = 'block';
+
+        if (tab === 'practice' && !practiceTabInitialized) {
+            editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true
+            });
+            editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                extraKeys: { "Ctrl-Enter": () => runCode() }
+            });
+            editorSetup.setValue(defaultSetupCode);
+            practiceTabInitialized = true;
+            updateQuestion();
+        } else if (tab === 'practice') {
+            setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+        }
+        
+        if (tab === 'theory') {
+            Prism.highlightAll();
+        }
+    }
+
+    function updateQuestion() {
+        if (!practiceTabInitialized) return;
+        const q = practiceQuestions[currentQuestion - 1];
+        if (!q) {
+            console.error("Question not found for index:", currentQuestion - 1);
+            return;
+        }
+        
+        document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+        document.getElementById('question-title').innerHTML = q.title;
+        let desc = q.description;
+        
+        if (q.expectedOutput && q.expectedOutput === "Upload CSV and modify column name.") {
+             desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+        } else if (q.expectedOutput) {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+        } else if (q.type === 'plot') {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+        }
+        
+        document.getElementById('question-description').innerHTML = desc;
+        editorMain?.setValue(q.starterCode);
+
+        const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+        document.getElementById('next-button').disabled = !solved;
+        document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+        if (currentQuestion === practiceQuestions.length) {
+            document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+            document.getElementById('next-button').disabled = !isTopicCompleted;
+        } else {
+            document.getElementById('next-button').textContent = "Next Question";
+        }
+
+        document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+        document.getElementById('execution-status').innerHTML = '';
+        Prism.highlightAll();
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < practiceQuestions.length) {
+            currentQuestion++;
+            updateQuestion();
+        } else if (isTopicCompleted) {
+            window.location.href = "/dashboard";
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 1) {
+            currentQuestion--;
+            updateQuestion();
+        }
+    }
+
+    async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+        if (!currentUserId) {
+            console.log("User not logged in. Cannot save progress.");
+            return;
+        }
+        
+        const newProgressData = {
+            currentQuestion: questionNumToSave,
+            completed: isCompletingTopic,
+            totalQuestions: practiceQuestions.length
+        };
+        
+        currentUserProgress = newProgressData;
+        if (isCompletingTopic) isTopicCompleted = true;
+        
+        const userRef = db.collection('users').doc(currentUserId);
+
+        try {
+            let progressUpdate = {};
+            progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+            const doc = await userRef.get();
+            let oldProgress = 0;
+            let currentTotalScore = 0;
+
+            if (doc.exists) {
+                const userData = doc.data();
+                currentTotalScore = userData.totalQuestionsCompleted || 0;
+                
+                const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                if (topicProg && typeof topicProg === 'object') {
+                    oldProgress = topicProg.currentQuestion - 1 || 0;
+                } else if (topicProg === true) {
+                    oldProgress = practiceQuestions.length;
+                }
+            }
+            
+            let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+            if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+            if (newCompletedQuestions > oldProgress) {
+                 let diff = newCompletedQuestions - oldProgress;
+                 progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                 console.log(`Incrementing total score by: ${diff}`);
+            }
+
+            await userRef.update(progressUpdate);
+            console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+            if (isCompletingTopic) {
+                const nextBtn = document.getElementById('next-button');
+                nextBtn.textContent = "Finish & Go to Dashboard";
+                nextBtn.disabled = false;
+                nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+            }
+
+        } catch (error) {
+            if (error.code === 'not-found' && currentUserId) {
+                let newCompletedQs = (newCompletedQuestions > practiceQuestions.length) ? practiceQuestions.length : (newCompletedQuestions - 1);
+                if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                await userRef.set({
+                    name: firebase.auth().currentUser.displayName,
+                    email: firebase.auth().currentUser.email,
+                    photoURL: firebase.auth().currentUser.photoURL,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    progress: { [TOPIC_ID]: newProgressData },
+                    totalQuestionsCompleted: newCompletedQs
+                });
+                console.log("User doc created and progress saved.");
+            } else {
+                console.error("Error saving progress: ", error);
+            }
+        }
+    }
+
+    async function runCode() {
+        if (!editorSetup || !editorMain) return;
+        const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+        const output = document.getElementById('code-output');
+        const status = document.getElementById('execution-status');
+        const btn = document.getElementById('run-button');
+        const nextBtn = document.getElementById('next-button');
+        
+        btn.disabled = true;
+        status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+        output.innerHTML = '';
+
+        try {
+            const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+            if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+            const data = await res.json();
+            const q = practiceQuestions[currentQuestion - 1];
+
+            let isCorrect = false;
+            
+            const cleanStr = (s) => {
+                if (typeof s !== 'string') return '';
+                // Standardize floats to 2 decimals for comparison
+                s = s.replace(/(\.\d{2})\d+/g, '$1');
+                return s.trim().replace(/\.0/g, '').replace(/\s+/g, ' ').replace(/\[ /g, '[');
+            }
+
+            const expected = cleanStr(q.expectedOutput || '');
+            const received = cleanStr(data.stdout || '');
+
+            if (data.stderr) {
+                // Ignore common statsmodels warnings
+                if (data.stderr.includes('ValueWarning') || data.stderr.includes('FutureWarning') || data.stderr.includes('UserWarning')) {
+                   // This is a warning, not an error. Check output.
+                } else {
+                    status.innerHTML = `<div class="execution-status error">Error</div>`;
+                    showToast("Error in code. Check console.", "error");
+                }
+            }
+            
+            if (q.type === 'plot') {
+                if (data.images && data.images.length > 0) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                    showToast("Correct! Plot shown.", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                    showToast("Did you call plt.show()?", "warning");
+                }
+            } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                isCorrect = true;
+                status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+                showToast("Code ran successfully.", "success");
+            } else {
+                if (expected && received.includes(expected)) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                    showToast("Correct!", "success");
+                } else {
+                    if (!status.innerHTML.includes('error')) { // Don't override an error
+                        status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                        showToast("Output doesn't match. Try again.", "warning");
+                    }
+                }
+            }
+
+            if (isCorrect) {
+                nextBtn.disabled = false;
+                if (currentQuestion === practiceQuestions.length) {
+                    await saveProgress(currentQuestion, true);
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    if (currentQuestion >= currentUserProgress.currentQuestion) {
+                        await saveProgress(currentQuestion + 1, false);
+                    }
+                }
+            }
+
+            if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+            if (data.stderr) output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+            if (data.images?.length) {
+                output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+            }
+            if (!data.stdout && !data.stderr && !data.images?.length) {
+                output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+            }
+
+        } catch (e) {
+            status.innerHTML = `<div class="execution-status error">Failed</div>`;
+            output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+            showToast("Failed to run code. Check connection.", "error");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function escapeHtml(t) {
+        if (typeof t !== 'string') return t;
+        if (t.includes('<table')) {
+             return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+        }
+        return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+</script>
+{% endblock %}

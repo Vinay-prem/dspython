@@ -1,0 +1,754 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Introduction to Deep Learning{% endblock %}
+
+{% block styles %}
+{{ super() }}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-dracula.min.css" rel="stylesheet">
+
+<style>
+    /* Theory Content Styling */
+    #theory-content h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+    #theory-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content p {
+        font-size: 1rem;
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #374151;
+        list-style-position: outside;
+    }
+    #theory-content li {
+        padding-left: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    #theory-content ul li { list-style-type: disc; }
+    #theory-content ol li { list-style-type: decimal; }
+    #theory-content .definition-box {
+        background-color: #f9fafb;
+        border-left: 5px solid #6366f1;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    #theory-content .definition-box p {
+        color: #111827;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb;
+        margin: 2.5rem 0;
+    }
+    #theory-content pre[class*="language-"] {
+        background: #282a36 !important;
+        color: #f8f8f2;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        overflow-x: auto;
+        font-size: 0.95rem;
+    }
+    #theory-content code {
+        font-family: 'Fira Code', 'Courier New', monospace;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Introduction to Deep Learning</h1>
+            <p>Discover the fundamentals of neural networks, the building blocks of modern AI, from the humble perceptron to complex architectures.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Deep Learning
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Beginner
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    45 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What is Deep Learning?</h2>
+                <p><b>Deep Learning</b> is a subfield of Machine Learning based on <b>Artificial Neural Networks (ANNs)</b>, which are inspired by the structure of the human brain. While traditional ML models (like SVM or Random Forest) can be powerful, Deep Learning excels at finding complex patterns in massive datasets, especially unstructured data like images, audio, and text.</p>
+                <p>The "deep" in Deep Learning refers to having multiple layers in the network. A shallow network might have one "hidden" layer, while a deep network can have hundreds.</p>
+                
+                <div class="definition-box">
+                    <p><strong>Key Components of a Neural Network</strong></p>
+                    <ul>
+                        <li><strong>Neurons (or Perceptrons):</strong> The basic unit of a network. A neuron receives one or more inputs, applies a mathematical operation (multiplying by "weights"), and passes the result through an "activation function."</li>
+                        <li><strong>Layers:</strong> Neurons are organized into layers.
+                            <ol>
+                                <li><strong>Input Layer:</strong> Receives the raw data (e.g., the 4 features of the Iris dataset).</li>
+                                <li><strong>Hidden Layer(s):</strong> The "deep" part. These layers sit between the input and output. They are responsible for finding patterns and learning internal representations of the data.</li>
+                                <li><strong>Output Layer:</strong> Produces the final result (e.g., the probability for each of the 3 Iris species).</li>
+                            </ol>
+                        </li>
+                    </ul>
+                   <br> <center><img src="{{ url_for('static', filename='dl_diagram_1.png') }}" width="60%" alt="Simple Neural Network Diagram"></center>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 2: The "Learning" Process</h2>
+                <p>How does a network "learn" to map inputs (features) to outputs (predictions)? It's a four-step process repeated many times (called "epochs").</p>
+                
+                <ol>
+                    <li><strong>1. Forward Propagation (Make a Guess):</strong> The input data is fed into the network. Each neuron performs its calculation, and the data "flows" forward through the layers until it reaches the output layer, which makes a prediction. Initially, this prediction is just a random guess.</li>
+                    <li><strong>2. Loss Function (Measure the Error):</strong> The network's guess is compared to the actual, true label using a <b>Loss Function</b> (e.g., 'Mean Squared Error' or 'Categorical Cross-Entropy'). This function outputs a single number representing how "wrong" the guess was.</li>
+                    <li><strong>3. Backpropagation (Find Who to Blame):</strong> This is the "magic" of deep learning. The error is sent *backward* through the network. Calculus (specifically, the chain rule) is used to calculate how much each individual neuron's **weight** contributed to the total error.</li>
+                    <li><strong>4. Optimization (Update the Weights):</strong> An <b>Optimizer</b> (like 'Adam' or 'Gradient Descent') takes the information from backpropagation and "nudges" all the weights in the network in the correct direction to *reduce* the error.</li>
+                </ol>
+                <p>By repeating this process thousands of times, the network's weights are gradually tuned until its predictions become highly accurate.</p>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 3: Key Concepts in Keras</h2>
+                <p>In our code practice, we will use `TensorFlow Keras`, a user-friendly library for building networks. You'll encounter these key terms:</p>
+                
+                <h3>1. The `Sequential` Model</h3>
+                <p>This is the simplest way to build a model in Keras. It's a plain stack of layers, where you add them one by one.
+<pre><code class="language-python">from tensorflow.keras.models import Sequential
+model = Sequential()</code></pre>
+                </p>
+
+                <h3>2. `Dense` Layers</h3>
+                <p>A "Dense" layer is the most basic layer type. It means that every neuron in that layer is connected to *every* neuron in the *previous* layer.</p>
+<pre><code class="language-python">from tensorflow.keras.layers import Dense
+# Adds a hidden layer with 10 neurons
+model.add(Dense(10, activation='relu'))</code></pre>
+                </p>
+
+                <h3>3. Activation Functions</h3>
+                <p>Activation functions introduce non-linearity, allowing the network to learn complex patterns. Without them, a neural network would just be a simple linear model (like Linear Regression).</p>
+                <ul>
+                    <li><strong>`relu` (Rectified Linear Unit):</strong> The most popular choice for hidden layers. It's very simple: `f(x) = max(0, x)`.</li>
+                    <li><strong>`softmax` (Softmax):</strong> Used for the *output layer* in a multi-class classification problem. It converts the model's raw output into probabilities that sum to 1. (e.g., `[0.1, 0.8, 0.1]`, meaning 80% chance it's class 2).</li>
+                    <li><strong>`sigmoid` (Sigmoid):</strong> Used for the *output layer* in a binary (0 or 1) classification problem.</li>
+                </ul>
+
+                <h3>4. `model.compile()`</h3>
+                <p>This step configures the model for training. It's where you define the learning process:</p>
+                <ul>
+                    <li><strong>`optimizer`</strong>: The algorithm to use for updating weights (e.g., `'adam'` is a great default).</li>
+                    <li><strong>`loss`</strong>: The loss function to measure error (e.g., `'categorical_crossentropy'` for multi-class problems).</li>
+                    <li><strong>`metrics`</strong>: What to report during training (e.g., `['accuracy']`).</li>
+                </ul>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: Deep Learning vs. Traditional Machine Learning</h2>
+                
+                <h3>The Main Difference: Feature Engineering</h3>
+                <ul>
+                    <li>In <strong>Traditional ML (like KNN or SVM)</strong>, you must perform <b>manual feature engineering</b>. You have to *tell* the model what's important. The model's success depends heavily on your domain knowledge and scaling.</li>
+                    <li>In <strong>Deep Learning</strong>, the network performs <b>automatic feature representation learning</b>. The hidden layers *learn* the most important features on their own. You can feed it raw pixels, and the first layer might learn edges, the next might learn shapes, and a deeper layer might learn to recognize faces.</li>
+                </ul>
+
+                <h3>Advantages of Deep Learning</h3>
+                <ul>
+                    <li><strong>State-of-the-art performance</strong> on many problems (especially unstructured data).</li>
+                    <li><strong>Learns features automatically</strong> from raw data.</li>
+                    <li><strong>Highly flexible architecture</strong> that can be adapted to many problem types (CNNs for images, RNNs/LSTMs for text).</li>
+                </ul>
+
+                <h3>Disadvantages of Deep Learning</h3>
+                <ul>
+                    <li><strong>Needs *a lot* of data</strong> to perform well.</li>
+                    <li><strong>Computationally expensive:</strong> Requires powerful GPUs for training.</li>
+                    <li><strong>"Black Box" problem:</strong> Can be very difficult to interpret *why* the model made a certain decision.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 13</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Upload your own classification dataset to practice.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`, `X_train`, `X_test`, `y_train`, `y_test`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>
+    let editorSetup, editorMain;
+    let currentQuestion = 1;
+    let practiceTabInitialized = false;
+    let isTopicCompleted = false;
+    let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 13 };
+    let currentUserId = null;
+
+    const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+import tensorflow as tf
+
+# --- Import from TF/Keras ---
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+from tensorflow.keras.utils import to_categorical
+
+# --- Import from Sklearn (for data prep) ---
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+
+# --- Load the Iris Dataset ---
+iris = load_iris()
+df = pd.DataFrame(data=iris.data, columns=iris.feature_names)
+df['target'] = iris.target
+df['species'] = df['target'].map({0: 'setosa', 1: 'versicolor', 2: 'virginica'})
+
+# --- Create Scaled Data ---
+X = df[iris.feature_names].values
+y = df['target'].values
+
+# **CRITICAL**: Neural Networks, like SVMs, require scaled data.
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# --- One-Hot Encode the Target ---
+# Keras needs the target to be categorical for 'categorical_crossentropy'
+# (e.g., 0 -> [1,0,0], 1 -> [0,1,0], 2 -> [0,0,1])
+y_categorical = to_categorical(y)
+
+# --- Create Training and Test Sets ---
+# We use the SCALED features and CATEGORICAL target
+X_train, X_test, y_train, y_test = train_test_split(X_scaled, y_categorical, test_size=0.3, random_state=42)
+`;
+
+    const TOPIC_ID = 'dl_intro';
+    const practiceQuestions = [
+        {
+            title: "Q1: Inspect Feature Shape",
+            description: "Print the `.shape` of `X_train`.",
+            starterCode: "# Print the shape of the X_train data\nprint(X_train.shape)",
+            expectedOutput: "(105, 4)"
+        },
+        {
+            title: "Q2: Inspect Target Shape",
+            description: "Print the `.shape` of `y_train`. Notice it's not (105,) anymore!",
+            starterCode: "# Print the shape of the y_train data\n# This shows the one-hot encoding (3 classes)\nprint(y_train.shape)",
+            expectedOutput: "(105, 3)"
+        },
+        {
+            title: "Q3: Inspect `y_train`",
+            description: "Print the first 3 rows of `y_train` to see the one-hot encoded format.",
+            starterCode: "# Print the first 3 rows of y_train\nprint(y_train[:3])",
+            expectedOutput: "[[0. 1. 0.]\n [1. 0. 0.]\n [0. 0. 1.]]"
+        },
+        {
+            title: "Q4: Initialize a `Sequential` Model",
+            description: "Instantiate a `Sequential` model from Keras.",
+            starterCode: "model = Sequential()\nprint('Model initialized.')",
+            expectedOutput: "Model initialized."
+        },
+        {
+            title: "Q5: Add Input & First Hidden Layer",
+            description: "Add a `Dense` layer to your `model`. It should have 10 neurons, `activation='relu'`, and an `input_shape=(4,)` (for the 4 Iris features).",
+            starterCode: "model = Sequential()\nmodel.add(Dense(10, activation='relu', input_shape=(4,)))\nprint('Input layer added.')",
+            expectedOutput: "Input layer added."
+        },
+        {
+            title: "Q6: Add a Second Hidden Layer",
+            description: "Add another `Dense` layer. This one can have 8 neurons and also use `activation='relu'`. No input_shape is needed this time.",
+            starterCode: "model = Sequential()\nmodel.add(Dense(10, activation='relu', input_shape=(4,)))\nmodel.add(Dense(8, activation='relu'))\nprint('Second layer added.')",
+            expectedOutput: "Second layer added."
+        },
+        {
+            title: "Q7: Add the Output Layer",
+            description: "Add the final `Dense` layer. It must have 3 neurons (one for each class) and `activation='softmax'` to get probabilities.",
+            starterCode: "model = Sequential()\nmodel.add(Dense(10, activation='relu', input_shape=(4,)))\nmodel.add(Dense(8, activation='relu'))\nmodel.add(Dense(3, activation='softmax'))\nprint('Output layer added.')",
+            expectedOutput: "Output layer added."
+        },
+        {
+            title: "Q8: Compile the Model",
+            description: "Compile the model. Use `optimizer='adam'`, `loss='categorical_crossentropy'`, and `metrics=['accuracy']`.",
+            starterCode: "model = Sequential([\n    Dense(10, activation='relu', input_shape=(4,)),\n    Dense(8, activation='relu'),\n    Dense(3, activation='softmax')\n])\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\nprint('Model compiled.')",
+            expectedOutput: "Model compiled."
+        },
+        {
+            title: "Q9: View Model Summary",
+            description: "Use `model.summary()` to see the architecture and number of parameters.",
+            starterCode: "model = Sequential([\n    Dense(10, activation='relu', input_shape=(4,)),\n    Dense(8, activation='relu'),\n    Dense(3, activation='softmax')\n])\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\nmodel.summary()",
+            expectedOutput: "Total params: 151"
+        },
+        {
+            title: "Q10: Train (Fit) the Model",
+            description: "Train the model on `X_train` and `y_train`. Use `epochs=20` and `verbose=0` to keep the output clean.",
+            starterCode: "model = Sequential([\n    Dense(10, activation='relu', input_shape=(4,)),\n    Dense(8, activation='relu'),\n    Dense(3, activation='softmax')\n])\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\n\n# Fit the model here (use verbose=0)\ntf.random.set_seed(42)\nmodel.fit(X_train, y_train, epochs=20, verbose=0)\nprint('Model fitting complete.')",
+            expectedOutput: "Model fitting complete."
+        },
+        {
+            title: "Q11: Evaluate the Model",
+            description: "Use `model.evaluate()` on `X_test` and `y_test`. Store the result in a `loss, accuracy` variable. Use `verbose=0`.",
+            starterCode: "model = Sequential([\n    Dense(10, activation='relu', input_shape=(4,)),\n    Dense(8, activation='relu'),\n    Dense(3, activation='softmax')\n])\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\ntf.random.set_seed(42)\nmodel.fit(X_train, y_train, epochs=20, verbose=0)\n\n# Evaluate the model here (use verbose=0)\nloss, accuracy = model.evaluate(X_test, y_test, verbose=0)\nprint(f\"Test Accuracy: {accuracy:.4f}\")",
+            expectedOutput: "Test Accuracy: 0.9778"
+        },
+        {
+            title: "Q12: Make a Raw Prediction",
+            description: "Use `model.predict()` on the first test sample (`X_test[:1]`). Print the result (rounded to 3 decimals).",
+            starterCode: "model = Sequential([\n    Dense(10, activation='relu', input_shape=(4,)),\n    Dense(8, activation='relu'),\n    Dense(3, activation='softmax')\n])\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\ntf.random.set_seed(42)\nmodel.fit(X_train, y_train, epochs=20, verbose=0)\n\n# Get raw predictions (probabilities)\nraw_pred = model.predict(X_test[:1])\nprint(raw_pred.round(3))",
+            expectedOutput: "[[0.021 0.384 0.594]]"
+        },
+        {
+            title: "Q13: Get the Final Class",
+            description: "Use `np.argmax()` to find the *index* of the highest probability from the prediction in Q12. This is the final predicted class.",
+            starterCode: "model = Sequential([\n    Dense(10, activation='relu', input_shape=(4,)),\n    Dense(8, activation='relu'),\n    Dense(3, activation='softmax')\n])\nmodel.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\ntf.random.set_seed(42)\nmodel.fit(X_train, y_train, epochs=20, verbose=0)\n\nraw_pred = model.predict(X_test[:1])\n# Find the index of the max value\nfinal_class = np.argmax(raw_pred, axis=1)\nprint(f\"Predicted Class: {final_class}\")",
+            expectedOutput: "Predicted Class: [2]"
+        }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) {
+                currentUserId = user.uid;
+                loadUserProgress(user.uid);
+            } else {
+                initializePage();
+            }
+        });
+
+        const fileInput = document.getElementById('csv-upload');
+        fileInput?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const csv = ev.target.result;
+                    const newCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense
+from tensorflow.keras.utils import to_categorical
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+
+# --- User Uploaded CSV ---
+csv_data = """${csv}"""
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    
+    # Clear other vars
+    X_train, X_test, y_train, y_test, scaler = [None]*5
+    iris = {'target_names': ['...']} # Mock iris object
+    scaler = StandardScaler()
+
+    print("CSV loaded successfully. 'df' is ready.")
+    print("NOTE: You must now manually define X, y, split, scale, and one-hot encode.")
+    print(df.head())
+except Exception as e:
+    print(f"Error loading CSV: {e}")
+`;
+                    editorSetup?.setValue(newCode);
+                    showToast("CSV loaded. You must define X/y and splits.", "success");
+                };
+                reader.readAsText(file);
+            } else if (file) {
+                showToast("Please upload a .csv file.", "error");
+            }
+        });
+    });
+
+    function loadUserProgress(uid) {
+        db.collection('users').doc(uid).get().then(doc => {
+            if (doc.exists) {
+                const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                currentUserProgress = prog;
+                currentQuestion = prog.currentQuestion || 1;
+                isTopicCompleted = prog.completed || false;
+                currentUserProgress.totalQuestions = practiceQuestions.length;
+            }
+            initializePage();
+        }).catch(() => initializePage());
+    }
+
+    function initializePage() {
+        showTab('theory');
+        Prism.highlightAll();
+    }
+
+    function showTab(tab) {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+        document.getElementById(`${tab}-tab`).classList.add('active');
+        document.getElementById(`${tab}-content`).style.display = 'block';
+
+        if (tab === 'practice' && !practiceTabInitialized) {
+            editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true
+            });
+            editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                extraKeys: { "Ctrl-Enter": () => runCode() }
+            });
+            editorSetup.setValue(defaultSetupCode);
+            practiceTabInitialized = true;
+            updateQuestion();
+        } else if (tab === 'practice') {
+            setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+        }
+        
+        if (tab === 'theory') {
+            Prism.highlightAll();
+        }
+    }
+
+    function updateQuestion() {
+        if (!practiceTabInitialized) return;
+        const q = practiceQuestions[currentQuestion - 1];
+        if (!q) {
+            console.error("Question not found for index:", currentQuestion - 1);
+            return;
+        }
+        
+        // Reset setup code to default for all questions
+        editorSetup.setValue(defaultSetupCode);
+
+        // Handle CSV upload button state
+        const fileInput = document.getElementById('csv-upload');
+        if (fileInput) {
+            // Disable upload for all questions except the last one (if it's a free practice)
+            // In this case, we don't have a dedicated free practice Q, so we'll enable it for Q13
+            // if (currentQuestion === 13) { 
+            //     fileInput.disabled = false;
+            //     fileInput.parentElement.style.opacity = 1;
+            //     fileInput.parentElement.style.cursor = 'pointer';
+            // } else {
+            //     fileInput.disabled = true;
+            //     fileInput.parentElement.style.opacity = 0.6;
+            //     fileInput.parentElement.style.cursor = 'not-allowed';
+            // }
+            // Let's keep it simple and always enable it, as the handler is smart.
+             fileInput.disabled = false;
+             fileInput.parentElement.style.opacity = 1;
+             fileInput.parentElement.style.cursor = 'pointer';
+        }
+
+        document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+        document.getElementById('question-title').innerHTML = q.title;
+        let desc = q.description;
+        
+        if (q.expectedOutput) {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+        }
+        
+        document.getElementById('question-description').innerHTML = desc;
+        editorMain?.setValue(q.starterCode);
+
+        const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+        document.getElementById('next-button').disabled = !solved;
+        document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+        if (currentQuestion === practiceQuestions.length) {
+            document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+            document.getElementById('next-button').disabled = !isTopicCompleted;
+        } else {
+            document.getElementById('next-button').textContent = "Next Question";
+        }
+
+        document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+        document.getElementById('execution-status').innerHTML = '';
+        Prism.highlightAll();
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < practiceQuestions.length) {
+            currentQuestion++;
+            updateQuestion();
+        } else if (isTopicCompleted) {
+            window.location.href = "/dashboard";
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 1) {
+            currentQuestion--;
+            updateQuestion();
+        }
+    }
+
+    async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+        if (!currentUserId) {
+            console.log("User not logged in. Cannot save progress.");
+            return;
+        }
+        
+        const newProgressData = {
+            currentQuestion: questionNumToSave,
+            completed: isCompletingTopic,
+            totalQuestions: practiceQuestions.length
+        };
+        
+        currentUserProgress = newProgressData;
+        if (isCompletingTopic) isTopicCompleted = true;
+        
+        const userRef = db.collection('users').doc(currentUserId);
+
+        try {
+            let progressUpdate = {};
+            progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+            const doc = await userRef.get();
+            let oldProgress = 0;
+            let currentTotalScore = 0;
+
+            if (doc.exists) {
+                const userData = doc.data();
+                currentTotalScore = userData.totalQuestionsCompleted || 0;
+                
+                const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                if (topicProg && typeof topicProg === 'object') {
+                    oldProgress = topicProg.currentQuestion - 1 || 0;
+                } else if (topicProg === true) {
+                    oldProgress = practiceQuestions.length;
+                }
+            }
+            
+            let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+            if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+            if (newCompletedQuestions > oldProgress) {
+                 let diff = newCompletedQuestions - oldProgress;
+                 progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                 console.log(`Incrementing total score by: ${diff}`);
+            }
+
+            await userRef.update(progressUpdate);
+            console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+            if (isCompletingTopic) {
+                const nextBtn = document.getElementById('next-button');
+                nextBtn.textContent = "Finish & Go to Dashboard";
+                nextBtn.disabled = false;
+                nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+            }
+
+        } catch (error) {
+            if (error.code === 'not-found' && currentUserId) {
+                let newCompletedQs = (newCompletedQuestions > practiceQuestions.length) ? practiceQuestions.length : (newCompletedQuestions - 1);
+                if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                await userRef.set({
+                    name: firebase.auth().currentUser.displayName,
+                    email: firebase.auth().currentUser.email,
+                    photoURL: firebase.auth().currentUser.photoURL,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    progress: { [TOPIC_ID]: newProgressData },
+                    totalQuestionsCompleted: newCompletedQs
+                });
+                console.log("User doc created and progress saved.");
+            } else {
+                console.error("Error saving progress: ", error);
+            }
+        }
+    }
+
+    async function runCode() {
+        if (!editorSetup || !editorMain) return;
+        const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+        const output = document.getElementById('code-output');
+        const status = document.getElementById('execution-status');
+        const btn = document.getElementById('run-button');
+        const nextBtn = document.getElementById('next-button');
+        
+        btn.disabled = true;
+        status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+        output.innerHTML = '';
+
+        try {
+            const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+            if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+            const data = await res.json();
+            const q = practiceQuestions[currentQuestion - 1];
+
+            let isCorrect = false;
+            
+            const cleanStr = (s) => {
+                if (typeof s !== 'string') return '';
+                // Standardize floats (e.g., 0.9778 vs 0.9777777)
+                s = s.replace(/(\d\.\d{3})\d+/g, '$1'); 
+                // Standardize array spacing
+                return s.trim().replace(/\. /g, ' ').replace(/\s+/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']');
+            }
+
+            const expected = cleanStr(q.expectedOutput || '');
+            const received = cleanStr(data.stdout || '');
+
+            if (data.stderr) {
+                status.innerHTML = `<div class="execution-status error">Error</div>`;
+                showToast("Error in code. Check console.", "error");
+            } else if (q.type === 'plot') {
+                if (data.images && data.images.length > 0) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                    showToast("Correct! Plot shown.", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                    showToast("Did you call plt.show()?", "warning");
+                }
+            } else {
+                if (expected && received.includes(expected)) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                    showToast("Correct!", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                    showToast("Output doesn't match. Try again.", "warning");
+                }
+            }
+
+            if (isCorrect) {
+                nextBtn.disabled = false;
+                if (currentQuestion === practiceQuestions.length) {
+                    await saveProgress(currentQuestion, true);
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    if (currentQuestion >= currentUserProgress.currentQuestion) {
+                        await saveProgress(currentQuestion + 1, false);
+                    }
+                }
+            }
+
+            if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+            if (data.stderr) output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+            if (data.images?.length) {
+                output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+            }
+            if (!data.stdout && !data.stderr && !data.images?.length) {
+                output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+            }
+
+        } catch (e) {
+            status.innerHTML = `<div class="execution-status error">Failed</div>`;
+            output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+            showToast("Failed to run code. Check connection.", "error");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function escapeHtml(t) {
+        if (typeof t !== 'string') return t;
+        if (t.includes('<table')) {
+             return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+        }
+        return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+</script>
+{% endblock %}

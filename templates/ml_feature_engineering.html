@@ -1,0 +1,777 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Feature Engineering{% endblock %}
+
+{% block styles %}
+{{ super() }}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-dracula.min.css" rel="stylesheet">
+
+<style>
+    /* Theory Content Styling */
+    #theory-content h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+    #theory-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content p {
+        font-size: 1rem;
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #374151;
+        list-style-position: outside;
+    }
+    #theory-content li {
+        padding-left: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    #theory-content ul li { list-style-type: disc; }
+    #theory-content ol li { list-style-type: decimal; }
+    #theory-content .definition-box {
+        background-color: #f9fafb;
+        border-left: 5px solid #6366f1;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    #theory-content .definition-box p {
+        color: #111827;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb;
+        margin: 2.5rem 0;
+    }
+    #theory-content pre[class*="language-"] {
+        background: #282a36 !important;
+        color: #f8f8f2;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        overflow-x: auto;
+        font-size: 0.95rem;
+    }
+    #theory-content code {
+        font-family: 'Fira Code', 'Courier New', monospace;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Feature Engineering</h1>
+            <p>Learn to clean, transform, and create features to get the most out of your machine learning models.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Machine Learning
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Fundamental
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    75 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What is Feature Engineering?</h2>
+                <p><strong>Feature Engineering</strong> is the process of using domain knowledge to create, transform, or select the most relevant "features" (columns or inputs) for a machine learning model. It is often the most important step in the entire ML pipeline.</p>
+                <p>A model only sees numbers; it has no understanding of "context." Our job is to provide that context by engineering better features.</p>
+                
+                <div class="definition-box">
+                    <p><strong>Analogy: A Model is a Chef</strong></p>
+                     <center><img src="{{ url_for('static', filename='fe.webp') }}" width="40%" height="30%"></center>
+                    <br>
+                    <p>A machine learning model is like a world-class chef. You can give them messy, un-chopped, raw ingredients (<code>start_time</code>, <code>end_time</code>) and they might make an *okay* meal. But if you first clean, chop, and prepare those ingredients (<code>duration = end_time - start_time</code>, <code>day_of_week</code>), the chef can easily create a masterpiece.</p>
+                    <p><strong>"Garbage In, Garbage Out."</strong> If your features are bad, your model will be bad. Better features are more important than a "better" algorithm.</p>
+                </div>
+                
+                <h3>Key Tasks in Feature Engineering:</h3>
+                <ul>
+                    <li><strong>Imputation:</strong> Handling missing data.</li>
+                    <li><strong>Encoding:</strong> Converting categorical data (text) into numbers.</li>
+                    <li><strong>Scaling:</strong> Changing the range of numerical data.</li>
+                    <li><strong>Creation:</strong> Creating new features from existing ones.</li>
+                </ul>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 2: Handling Missing Data (Imputation)</h2>
+                <p>Most <code>sklearn</code> models cannot run if your data contains `NaN` (Not a Number) or "null" values. We must handle them first.</p>
+                
+                <h3>Strategy 1: Dropping</h3>
+                <ul>
+                    <li><strong>Drop Rows:</strong> `df.dropna()`. This is the simplest option, but you lose valuable data. It's only safe if a tiny fraction (< 5%) of your rows have missing data.</li>
+                    <li><strong>Drop Columns:</strong> `df.drop('column_name', axis=1)`. Use this if a column is mostly empty (e.g., > 60% missing) and probably not useful.</li>
+                </ul>
+
+                <h3>Strategy 2: Imputation</h3>
+                <p><strong>Imputation</strong> is the process of "filling in" missing values with a substitute. We use <code>sklearn.impute.SimpleImputer</code>.</p>
+                <ul>
+                    <li><strong>Numerical Data:</strong> Use <code>strategy='mean'</code> or <code>strategy='median'</code>. Median is safer if your data has extreme outliers.</li>
+                    <li><strong>Categorical Data:</strong> Use <code>strategy='most_frequent'</code> (which fills in the "mode," or most common value).</li>
+                </ul>
+                <pre><code class="language-python">from sklearn.impute import SimpleImputer
+
+# For numerical data
+num_imputer = SimpleImputer(strategy='mean')
+X_train['age'] = num_imputer.fit_transform(X_train[['age']])
+
+# For categorical data
+cat_imputer = SimpleImputer(strategy='most_frequent')
+X_train['embarked'] = cat_imputer.fit_transform(X_train[['embarked']])
+</code></pre>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 3: Encoding Categorical Data</h2>
+                <p>Models need numbers, not text. We must convert text-based categories (like "Red", "Green", "Blue") into a numerical format.</p>
+                
+                <h3>Strategy 1: One-Hot Encoding</h3>
+                <p>Used for <strong>nominal</strong> categories, where there is *no inherent order* (e.g., "Country", "Gender", "Color").</p>
+                <p>It creates a new binary (0 or 1) column for each category. This prevents the model from learning a false order (e.g., that "Spain" > "France").</p>
+                <pre><code class="language-python"># The easiest way is with pandas:
+df = pd.get_dummies(df, columns=['embarked'], drop_first=True)
+
+# 'embarked' (with 3 categories S, C, Q) becomes:
+# 'embarked_Q' (0 or 1)
+# 'embarked_S' (0 or 1)
+# (We use drop_first=True to avoid the "dummy variable trap")
+</code></pre>
+
+                <h3>Strategy 2: Ordinal Encoding</h3>
+                <p>Used for <strong>ordinal</strong> categories, where there is a *clear order* (e.g., "Small" < "Medium" < "Large").</p>
+                <p>It converts each category to a single integer (0, 1, 2, 3...).</p>
+                <pre><code class="language-python"># Example:
+class_mapping = {'First': 1, 'Second': 2, 'Third': 3}
+df['class'] = df['class'].map(class_mapping)
+</code></pre>
+                <p><strong>Warning:</strong> Never use Ordinal Encoding on nominal data. You will trick your model into thinking "Spain" (e.g., 2) is twice as "important" as "France" (e.g., 1).</p>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: Feature Scaling & Transformation</h2>
+                <p>Many models (like SVMs, KNNs, Neural Networks, and PCA) are sensitive to the *scale* of your features. If you have `Age` (0-100) and `Salary` (0-1,000,000), the `Salary` feature will dominate the model's calculations.</p>
+                <p><strong>Note:</strong> Tree-based models (Decision Tree, Random Forest, Gradient Boosting) are *not* sensitive to feature scales, so you can skip this step for them.</p>
+
+                <h3>Strategy 1: Standardization (StandardScaler)</h3>
+                <p>This is the most common scaling method. It transforms your data to have a **mean of 0** and a **standard deviation of 1**.</p>
+                <p>It's best to use when your data is (mostly) normally distributed (a "bell curve"). It is not affected by outliers.</p>
+                <pre><code class="language-python">from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+X_train[['age', 'fare']] = scaler.fit_transform(X_train[['age', 'fare']])
+</code></pre>
+
+                <h3>Strategy 2: Normalization (MinMaxScaler)</h3>
+                <p>This method scales all data to be within a specific range, usually **0 to 1**.</p>
+                <p>It's useful for models that expect data in this range (like neural networks) or when your data is clearly *not* normally distributed. It is highly sensitive to outliers.</p>
+                <pre><code class="language-python">from sklearn.preprocessing import MinMaxScaler
+scaler = MinMaxScaler()
+X_train[['age', 'fare']] = scaler.fit_transform(X_train[['age', 'fare']])
+</code></pre>
+                
+                <div class="definition-box">
+                    <p><strong>CRITICAL: `fit_transform` vs. `transform`</strong></p>
+                    <p>This is a vital concept. When you split your data into `X_train` and `X_test`:</p>
+                    <ol>
+                        <li>You <strong>`fit_transform()`</strong> the scaler on `X_train`. This learns the "rules" (the mean, max, etc.) from the training data *and* transforms it.</li>
+                        <li>You <strong>ONLY `transform()`</strong> the scaler on `X_test`. This applies the *exact same rules* it learned from the training data.</li>
+                    </ol>
+                    <p>This prevents **Data Leakage**. Your test data must never influence your training process, and that includes the parameters of your scaler.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Upload your own "messy" dataset to practice cleaning.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>
+    let editorSetup, editorMain;
+    let currentQuestion = 1;
+    let practiceTabInitialized = false;
+    let isTopicCompleted = false;
+    let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+    let currentUserId = null;
+
+    const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Import transformers
+from sklearn.preprocessing import StandardScaler, MinMaxScaler, OneHotEncoder, OrdinalEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.model_selection import train_test_split
+
+# --- Load the Titanic Dataset ---
+# This is a classic dataset for feature engineering
+# We load a fresh copy for each question
+def get_dataset():
+    df = sns.load_dataset('titanic')
+    return df
+
+df = get_dataset()
+`;
+
+    const TOPIC_ID = 'ml_feature_engineering';
+   const practiceQuestions = [
+  {
+    title: "Q1: Inspect the Data",
+    description: "The Titanic dataset is loaded as `df`. Display the first 5 rows to see what we're working with.",
+    starterCode: "Hint: Use the method to view first 5 rows of a DataFrame.",
+    expectedOutput: "survived pclass sex age sibsp"
+  },
+  {
+    title: "Q2: Check for Missing Data",
+    description: "Find out which columns have missing data.",
+    starterCode: "Hint: Use `.isnull().sum()` to find total nulls per column.",
+    expectedOutput: "age 177\ndeck 688\nembark_town 2"
+  },
+  {
+    title: "Q3: Strategy 1 - Drop Rows",
+    description: "Drop all rows that contain any missing data. Compare old and new row counts.",
+    starterCode: "Hint: Use `.dropna()` and `len(df)` before and after.",
+    expectedOutput: "Old length: 891, New length: 182"
+  },
+  {
+    title: "Q4: Strategy 2 - Drop 'deck' Column",
+    description: "The `deck` column has too many missing values. Drop it and check remaining columns.",
+    starterCode: "Hint: Use `.drop('deck', axis=1)` and print `.columns`.",
+    expectedOutput: "Index([...], dtype='object')"
+  },
+  {
+    title: "Q5: Instantiate Numerical Imputer",
+    description: "Fill missing `age` values using `SimpleImputer` with `strategy='mean'`.",
+    starterCode: "Hint: Import from `sklearn.impute` and create an imputer with mean strategy.",
+    expectedOutput: "Imputer created."
+  },
+  {
+    title: "Q6: Apply Numerical Imputer",
+    description: "Apply imputer on the 'age' column and replace it in the DataFrame.",
+    starterCode: "Hint: Use `fit_transform()` on `df[['age']]` (note the double brackets!).",
+    expectedOutput: "0"
+  },
+  {
+    title: "Q7: Apply Categorical Imputer",
+    description: "Fill `embark_town` missing values using the most frequent value.",
+    starterCode: "Hint: Use `SimpleImputer(strategy='most_frequent')` on `df[['embark_town']]`.",
+    expectedOutput: "0"
+  },
+  {
+    title: "Q8: Identify Categorical Features",
+    description: "Find which columns are categorical or object types.",
+    starterCode: "Hint: Use `df.info()` to inspect data types.",
+    expectedOutput: "sex object\nembarked object\nclass category\n..."
+  },
+  {
+    title: "Q9: Ordinal Encoding (Manual)",
+    description: "Convert 'class' ('First', 'Second', 'Third') into numbers using mapping.",
+    starterCode: "Hint: Create a dict and use `.map()` to create new numeric column.",
+    expectedOutput: "class class_num\n0 Third 3\n1 First 1\n..."
+  },
+  {
+    title: "Q10: Nominal Encoding (Manual)",
+    description: "Encode 'sex' column where male=0 and female=1. Check counts.",
+    starterCode: "Hint: Use a dictionary with `.map()` and check `.value_counts()`.",
+    expectedOutput: "0 577\n1 314"
+  },
+  {
+    title: "Q11: One-Hot Encoding (`pd.get_dummies`)",
+    description: "Perform one-hot encoding for 'embark_town'.",
+    starterCode: "Hint: Use `pd.get_dummies(df, columns=['embark_town'])`.",
+    expectedOutput: "embark_town_Queenstown\nembark_town_Southampton"
+  },
+  {
+    title: "Q12: Avoid Dummy Variable Trap",
+    description: "Redo previous one-hot encoding with `drop_first=True`.",
+    starterCode: "Hint: Add `drop_first=True` to `pd.get_dummies()`.",
+    expectedOutput: "embark_town_Queenstown\nembark_town_Southampton"
+  },
+  {
+    title: "Q13: Feature Creation (Family Size)",
+    description: "Create a new `family_size` feature = sibsp + parch + 1.",
+    starterCode: "Hint: Add the three columns directly to form new column.",
+    expectedOutput: "sibsp parch family_size\n0 1 0 2\n..."
+  },
+  {
+    title: "Q14: Feature Creation (Binning)",
+    description: "Create an 'age_group' column by binning 'age' using ranges [0,18,65,100].",
+    starterCode: "Hint: Use `pd.cut()` with `bins` and `labels`.",
+    expectedOutput: "age age_group\n0 22.0 Adult\n..."
+  },
+  {
+    title: "Q15: Inspect Feature Scales",
+    description: "See summary stats for 'age' and 'fare'.",
+    starterCode: "Hint: Use `df[['age', 'fare']].describe()`.",
+    expectedOutput: "age fare\ncount 714 ... max 512.329"
+  },
+  {
+    title: "Q16: StandardScaler",
+    description: "Standardize 'age' and 'fare' using StandardScaler.",
+    starterCode: "Hint: Use `StandardScaler().fit_transform()` on two columns.",
+    expectedOutput: "[[-0.53 -0.5 ] [0.57 0.79] ...]"
+  },
+  {
+    title: "Q17: MinMaxScaler",
+    description: "Normalize 'age' and 'fare' to range 0–1 using MinMaxScaler.",
+    starterCode: "Hint: Use `MinMaxScaler().fit_transform()` and round results.",
+    expectedOutput: "[[0.27 0.14] [0.47 0.28] ...]"
+  },
+  {
+    title: "Q18: `fit_transform` vs. `transform`",
+    description: "Explain why we `fit_transform` on training data and only `transform` on test data.",
+    starterCode: "Hint: It's related to avoiding data leakage.",
+    expectedOutput: "apply those same parameters to the test data."
+  },
+  {
+    title: "Q19: Putting It All Together (Mini Pipeline)",
+    description: "Clean the dataset by imputing 'age' and 'embark_town', then drop 'deck'.",
+    starterCode: "Hint: Combine imputation for numeric and categorical columns, then drop one column.",
+    expectedOutput: "Cleaned. Missing values remaining: 0"
+  },
+  {
+    title: "Q20: Free Practice (Upload)",
+    description: "Upload your own CSV and perform complete preprocessing (imputation, encoding, scaling).",
+    starterCode: "Hint: Follow the same sequence from earlier questions for your own data.",
+    expectedOutput: "Upload CSV and modify column name."
+  }
+];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) {
+                currentUserId = user.uid;
+                loadUserProgress(user.uid);
+            } else {
+                initializePage();
+            }
+        });
+
+        const fileInput = document.getElementById('csv-upload');
+        fileInput?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const csv = ev.target.result;
+                    const newCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler, MinMaxScaler
+from sklearn.impute import SimpleImputer
+
+# --- User Uploaded CSV ---
+csv_data = """${csv}"""
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    
+    # Redefine get_dataset to use the uploaded one
+    def get_dataset():
+        return pd.read_csv(StringIO(csv_data))
+
+    print("CSV loaded successfully. 'df' is ready.")
+    print(df.head())
+except Exception as e:
+    print(f"Error loading CSV: {e}")
+`;
+                    editorSetup?.setValue(newCode);
+                    showToast("CSV loaded into Data Loader!", "success");
+                };
+                reader.readAsText(file);
+            } else if (file) {
+                showToast("Please upload a .csv file.", "error");
+            }
+        });
+    });
+
+    function loadUserProgress(uid) {
+        db.collection('users').doc(uid).get().then(doc => {
+            if (doc.exists) {
+                const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                currentUserProgress = prog;
+                currentQuestion = prog.currentQuestion || 1;
+                isTopicCompleted = prog.completed || false;
+                currentUserProgress.totalQuestions = practiceQuestions.length;
+            }
+            initializePage();
+        }).catch(() => initializePage());
+    }
+
+    function initializePage() {
+        showTab('theory');
+        Prism.highlightAll();
+    }
+
+    function showTab(tab) {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+        document.getElementById(`${tab}-tab`).classList.add('active');
+        document.getElementById(`${tab}-content`).style.display = 'block';
+
+        if (tab === 'practice' && !practiceTabInitialized) {
+            editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true
+            });
+            editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                extraKeys: { "Ctrl-Enter": () => runCode() }
+            });
+            editorSetup.setValue(defaultSetupCode);
+            practiceTabInitialized = true;
+            updateQuestion();
+        } else if (tab === 'practice') {
+            setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+        }
+        
+        if (tab === 'theory') {
+            Prism.highlightAll();
+        }
+    }
+
+    function updateQuestion() {
+        if (!practiceTabInitialized) return;
+        const q = practiceQuestions[currentQuestion - 1];
+        if (!q) {
+            console.error("Question not found for index:", currentQuestion - 1);
+            return;
+        }
+        
+        document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+        document.getElementById('question-title').innerHTML = q.title;
+        let desc = q.description;
+        
+        if (q.expectedOutput && q.expectedOutput === "Upload CSV and modify column name.") {
+             desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+        } else if (q.expectedOutput) {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+        } else if (q.type === 'plot') {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+        }
+        
+        document.getElementById('question-description').innerHTML = desc;
+        editorMain?.setValue(q.starterCode);
+
+        const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+        document.getElementById('next-button').disabled = !solved;
+        document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+        if (currentQuestion === practiceQuestions.length) {
+            document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+            document.getElementById('next-button').disabled = !isTopicCompleted;
+        } else {
+            document.getElementById('next-button').textContent = "Next Question";
+        }
+
+        document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+        document.getElementById('execution-status').innerHTML = '';
+        Prism.highlightAll();
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < practiceQuestions.length) {
+            currentQuestion++;
+            updateQuestion();
+        } else if (isTopicCompleted) {
+            window.location.href = "/dashboard";
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 1) {
+            currentQuestion--;
+            updateQuestion();
+        }
+    }
+
+    async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+        if (!currentUserId) {
+            console.log("User not logged in. Cannot save progress.");
+            return;
+        }
+        
+        const newProgressData = {
+            currentQuestion: questionNumToSave,
+            completed: isCompletingTopic,
+            totalQuestions: practiceQuestions.length
+        };
+        
+        currentUserProgress = newProgressData;
+        if (isCompletingTopic) isTopicCompleted = true;
+        
+        const userRef = db.collection('users').doc(currentUserId);
+
+        try {
+            let progressUpdate = {};
+            progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+            const doc = await userRef.get();
+            let oldProgress = 0;
+            let currentTotalScore = 0;
+
+            if (doc.exists) {
+                const userData = doc.data();
+                currentTotalScore = userData.totalQuestionsCompleted || 0;
+                
+                const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                if (topicProg && typeof topicProg === 'object') {
+                    oldProgress = topicProg.currentQuestion - 1 || 0;
+                } else if (topicProg === true) {
+                    oldProgress = practiceQuestions.length;
+                }
+            }
+            
+            let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+            if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+            if (newCompletedQuestions > oldProgress) {
+                 let diff = newCompletedQuestions - oldProgress;
+                 progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                 console.log(`Incrementing total score by: ${diff}`);
+            }
+
+            await userRef.update(progressUpdate);
+            console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+            if (isCompletingTopic) {
+                const nextBtn = document.getElementById('next-button');
+                nextBtn.textContent = "Finish & Go to Dashboard";
+                nextBtn.disabled = false;
+                nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+            }
+
+        } catch (error) {
+            if (error.code === 'not-found' && currentUserId) {
+                let newCompletedQs = (newProgressData.currentQuestion > practiceQuestions.length) ? practiceQuestions.length : (newProgressData.currentQuestion - 1);
+                if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                await userRef.set({
+                    name: firebase.auth().currentUser.displayName,
+                    email: firebase.auth().currentUser.email,
+                    photoURL: firebase.auth().currentUser.photoURL,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    progress: { [TOPIC_ID]: newProgressData },
+                    totalQuestionsCompleted: newCompletedQs
+                });
+                console.log("User doc created and progress saved.");
+            } else {
+                console.error("Error saving progress: ", error);
+            }
+        }
+    }
+
+    async function runCode() {
+        if (!editorSetup || !editorMain) return;
+        const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+        const output = document.getElementById('code-output');
+        const status = document.getElementById('execution-status');
+        const btn = document.getElementById('run-button');
+        const nextBtn = document.getElementById('next-button');
+        
+        btn.disabled = true;
+        status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+        output.innerHTML = '';
+
+        try {
+            const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+            if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+            const data = await res.json();
+            const q = practiceQuestions[currentQuestion - 1];
+
+            let isCorrect = false;
+            
+            const cleanStr = (s) => {
+                if (typeof s !== 'string') return '';
+                // Standardize floats to 4 decimals for comparison
+                s = s.replace(/(\.\d{4})\d+/g, '$1');
+                return s.trim().replace(/\.0/g, '').replace(/\s+/g, ' ').replace(/\[ /g, '[');
+            }
+
+            const expected = cleanStr(q.expectedOutput || '');
+            const received = cleanStr(data.stdout || '');
+
+            if (data.stderr) {
+                // Ignore common pandas warnings
+                if (data.stderr.includes('SettingWithCopyWarning') || data.stderr.includes('FutureWarning')) {
+                   // This is a warning, not an error. Check output.
+                } else {
+                    status.innerHTML = `<div class="execution-status error">Error</div>`;
+                    showToast("Error in code. Check console.", "error");
+                }
+            }
+            
+            if (q.type === 'plot') {
+                if (data.images && data.images.length > 0) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                    showToast("Correct! Plot shown.", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                    showToast("Did you call plt.show()?", "warning");
+                }
+            } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                isCorrect = true;
+                status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+                showToast("Code ran successfully.", "success");
+            } else {
+                if (expected && received.includes(expected)) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                    showToast("Correct!", "success");
+                } else {
+                    if (!status.innerHTML.includes('error')) { // Don't override an error
+                        status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                        showToast("Output doesn't match. Try again.", "warning");
+                    }
+                }
+            }
+
+            if (isCorrect) {
+                nextBtn.disabled = false;
+                if (currentQuestion === practiceQuestions.length) {
+                    await saveProgress(currentQuestion, true);
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    if (currentQuestion >= currentUserProgress.currentQuestion) {
+                        await saveProgress(currentQuestion + 1, false);
+                    }
+                }
+            }
+
+            if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+            if (data.stderr) output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+            if (data.images?.length) {
+                output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+            }
+            if (!data.stdout && !data.stderr && !data.images?.length) {
+                output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+            }
+
+        } catch (e) {
+            status.innerHTML = `<div class="execution-status error">Failed</div>`;
+            output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+            showToast("Failed to run code. Check connection.", "error");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function escapeHtml(t) {
+        if (typeof t !== 'string') return t;
+        if (t.includes('<table')) {
+             return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+        }
+        return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+</script>
+{% endblock %}

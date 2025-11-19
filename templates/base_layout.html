@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DSPython{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+
+    {% block head_styles %}
+    <style>
+        :root {
+            /* Main Colors */
+            --primary-indigo: #6366f1;
+            --primary-purple: #8A2BE2; /* Original purple */
+            --light-purple: #E6E6FA;
+
+            /* Grays */
+            --dark-gray: #333;
+            --medium-gray: #555;
+            --light-gray: #f8f8ff;
+            --border-color: #e0e0e0;
+
+            /* UI Colors */
+            --button-green: #22c55e;
+            --button-green-hover: #16a34a;
+            --button-blue: #3b82f6;
+            --button-blue-hover: #2563eb;
+            --error-red: #ef4444;
+            --success-green: #22c55e;
+            
+            /* CodeMirror Colors */
+            --dracula-bg: #282a36;
+            --dracula-fg: #f8f8f2;
+            --dracula-border: #44475a;
+        }
+        
+        /* === KOTHA FONT === */
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* === KOTHA SIDEBAR SCROLLBAR === */
+        .sidebar::-webkit-scrollbar { width: 6px; }
+        .sidebar::-webkit-scrollbar-track { background: #1e293b; } /* slate-800 */
+        .sidebar::-webkit-scrollbar-thumb { background: var(--primary-indigo); border-radius: 10px; }
+
+        .container { 
+            width: 95%; 
+            max-width: 1536px;
+            background-color: #fff; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07); 
+            margin: 24px auto; 
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                padding: 30px;
+                margin: 40px auto;
+            }
+        }
+
+        /* [ Lesson page styles anni same, no change ] */
+        .lesson-header { text-align: center; margin-bottom: 30px; }
+        .lesson-header h1 { font-size: 2.5em; color: var(--primary-indigo); margin-bottom: 10px; }
+        .lesson-header p { font-size: 1.1em; color: var(--medium-gray); margin-bottom: 20px; }
+        .lesson-stats { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; }
+        .lesson-stats span { background-color: #eef2ff; color: var(--primary-indigo); padding: 8px 15px; border-radius: 20px; font-size: 0.9em; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+        .lesson-stats span svg { width: 18px; height: 18px; color: var(--primary-indigo); }
+        .tabs { display: flex; justify-content: center; margin-bottom: 30px; border-bottom: 2px solid var(--border-color); }
+        .tab-button { padding: 15px 30px; font-size: 1.1em; font-weight: 600; color: var(--medium-gray); background: none; border: none; cursor: pointer; transition: color 0.3s ease, border-bottom 0.3s ease; position: relative; }
+        .tab-button.active { color: var(--primary-indigo); border-bottom: 3px solid var(--primary-indigo); }
+        .tab-button:hover:not(.active) { color: var(--dark-gray); }
+        .content-section { background-color: #ffffff; padding: 25px; border-radius: 10px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .content-section h2 { font-size: 1.6em; color: var(--dark-gray); margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .content-section h3 { font-size: 1.3em; color: var(--primary-indigo); margin-top: 25px; margin-bottom: 10px; }
+        .content-section p, .content-section ul { font-size: 1.0em; line-height: 1.6; color: var(--medium-gray); }
+        .content-section ul { padding-left: 20px; list-style-type: disc; }
+        .content-section ul li { margin-bottom: 8px; }
+        .content-section ul li strong { color: var(--dark-gray); }
+        pre[class*="language-"] { background: #282c34 !important; color: #abb2bf !important; padding: 16px !important; border-radius: 8px !important; overflow-x: auto; margin: 15px 0 !important; font-size: 0.95em !important; line-height: 1.5 !important; }
+        pre[class*="language-"] code { font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important; }
+        
+        .definition-box {
+            background-color: #eef2ff;
+            border-left: 5px solid var(--primary-indigo);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .definition-box p { color: #4338ca; }
+        .highlight-word { font-weight: 700; color: var(--primary-indigo); }
+        .concept-image {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            white-space: pre;
+            margin: 20px auto;
+            width: 90%;
+        }
+        
+        .CodeMirror { 
+            width: 100%; 
+            padding: 0; 
+            border: 1px solid var(--dracula-border);
+            border-top: none; 
+            border-radius: 0 0 8px 8px; 
+            font-family: 'Consolas', 'Monaco', monospace; 
+            font-size: 11pt; 
+            box-sizing: border-box; 
+        }
+        .CodeMirror-lines { padding: 12px; }
+        .CodeMirror-scroll { resize: vertical; overflow: auto !important; }
+        #code-input-setup, #code-input-main { display: none; } 
+
+        #code-editor-setup + .CodeMirror { height: 250px; }
+        #code-editor-main + .CodeMirror { height: 350px; }
+
+        .run-button { 
+            padding: 6px 14px; 
+            background-color: var(--button-green); 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 0.9em; 
+            font-weight: 600; 
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .run-button:hover { 
+            background-color: var(--button-green-hover); 
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .run-button:disabled { 
+            background-color: #9ca3af; 
+            cursor: not-allowed; 
+            transform: none; 
+            box-shadow: none;
+        }
+
+        .question-nav { display: flex; justify-content: space-between; margin-top: 0; }
+        .nav-button { padding: 10px 20px; background-color: var(--button-blue); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1em; font-weight: 600; transition: background-color 0.3s ease; }
+        .nav-button:hover { background-color: var(--button-blue-hover); }
+        .nav-button:disabled { background-color: #cccccc; cursor: not-allowed; }
+        
+        #code-output { 
+            background-color: var(--dracula-bg); 
+            color: var(--dracula-fg); 
+            border: 1px solid var(--dracula-border);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            min-height: 150px;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin-top: 1.5rem;
+        }
+        
+        #code-output img { max-width: 100%; height: auto; display: block; margin: 15px auto; border: 1px solid var(--border-color); border-radius: 4px; }
+        .output-section-title { font-weight: bold; color: #a991f7; margin-top: 15px; margin-bottom: 8px; border-bottom: 1px dashed var(--dracula-border); padding-bottom: 5px; }
+        .error-text { color: #ff5555; }
+        .stdout-text { color: var(--dracula-fg); }
+        
+        .question-info { background-color: #f3f4f6; border-left: 4px solid var(--button-blue); padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        .question-info h4 { margin-top: 0; color: var(--button-blue); font-size: 1.25rem; }
+        .question-counter { font-weight: 600; color: var(--primary-indigo); margin-bottom: 10px; }
+        
+        .execution-status { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; text-align: left; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+        .execution-status.running { background-color: #fef9c3; color: #ca8a04; border: 1px solid #fde047; }
+        .execution-status.success { background-color: #dcfce7; color: #16a34a; border: 1px solid #86efac; }
+        .execution-status.error { background-color: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+
+        .solution-toggle { background: none; border: none; color: var(--button-blue); cursor: pointer; text-decoration: underline; font-size: 0.9em; margin-top: 10px; }
+        .solution-code { background-color: #f8f9fa; border-left: 4px solid var(--button-blue); padding: 15px; margin-top: 10px; border-radius: 4px; display: none; }
+        
+        .upload-box { background-color: #fefce8; border-left: 4px solid #facc15; padding: 16px; margin-top: 20px; border-radius: 8px; }
+        .upload-box h4 { margin-top: 0; color: #ca8a04; font-weight: 600; }
+        .upload-box p { font-size: 0.9em; color: #a16207; }
+        #csv-upload { 
+            margin-top: 12px; font-size: 0.9em; color: var(--dark-gray);
+        }
+        #csv-upload::file-selector-button {
+            padding: 4px 12px; border-radius: 6px; border: 0; font-weight: 600;
+            background-color: var(--light-purple); color: var(--primary-purple);
+            cursor: pointer; transition: background-color 0.2s;
+        }
+        #csv-upload::file-selector-button:hover { background-color: #dcd0ff; }
+
+        .library-info { background-color: #f0fdf4; border-left: 4px solid var(--button-green); padding: 15px; margin-top: 20px; border-radius: 8px; }
+        .library-info h4 { margin-top: 0; color: var(--button-green); }
+
+        @media (min-width: 1024px) {
+            .practice-grid { height: auto; min-height: 0; }
+            .scrollable-column {
+                height: auto; overflow-y: visible; display: block;
+                padding: 0; margin-bottom: 24px; box-shadow: none; background: transparent;
+            }
+        }
+        
+        #toast-notification {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: white;
+            z-index: 1000;
+            transition: bottom 0.5s ease-in-out;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        #toast-notification.toast-show { bottom: 30px; }
+        #toast-notification.toast-success { background-color: var(--success-green); }
+        #toast-notification.toast-error { background-color: var(--error-red); }
+        #toast-notification.toast-warning { background-color: #f59e0b; }
+    </style>
+    {% endblock %}
+</head>
+<body class="bg-slate-100">
+
+    <aside id="sidebar" class="sidebar w-72 bg-gray-900 shadow-xl fixed top-0 left-0 h-full overflow-y-auto z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <nav class="mt-6 px-3 pb-6">
+            
+            <span class="text-xs font-semibold text-gray-400 uppercase px-4 block">Getting Started</span>
+            <ul class="mt-2 space-y-1">
+                <li><a href="{{ url_for('index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'index' or request.path == '/' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="home" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'index' or request.path == '/' %}text-white{% else %}text-gray-400{% endif %}"></i>
+                    <span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Home</span>
+                </a></li>
+                <li id="dashboard-link" class="hidden"><a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'dashboard' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="layout-dashboard" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'dashboard' %}text-white{% else %}text-gray-400{% endif %}"></i>
+                    <span class="font-medium transition-transform duration-200 group-hover:translate-x-1">My Dashboard</span>
+                </a></li>
+            </ul>
+
+            <span class="text-xs font-semibold text-gray-400 uppercase px-4 mt-6 block">Python Basics</span>
+            <ul class="mt-2 space-y-1">
+                <li><a href="{{ url_for('variables') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'variables' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="equal" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'variables' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Variables</span></a></li>
+                <li><a href="{{ url_for('conditional_statements') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'conditional_statements' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="git-merge" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'conditional_statements' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Conditionals</span></a></li>
+                <li><a href="{{ url_for('functions') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'functions' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="parentheses" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'functions' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Functions</span></a></li>
+                <li><a href="{{ url_for('for_loop') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'for_loop' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="repeat" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'for_loop' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">For Loops</span></a></li>
+                <li><a href="{{ url_for('while_loop') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'while_loop' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="infinity" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'while_loop' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">While Loops</span></a></li>
+                <li><a href="{{ url_for('control_statements') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'control_statements' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="step-forward" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'control_statements' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Control Statements</span></a></li>
+                <li><a href="{{ url_for('exception_handling') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'exception_handling' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="shield-alert" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'exception_handling' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Exception Handling</span></a></li>
+            </ul>
+
+            <span class="text-xs font-semibold text-gray-400 uppercase px-4 mt-6 block">Advanced Python</span>
+            <ul class="mt-2 space-y-1">
+                <li><a href="{{ url_for('data_structures') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'data_structures' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="bracket" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'data_structures' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Data Structures</span></a></li>
+                <li><a href="{{ url_for('file_handling') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'file_handling' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="file-text" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'file_handling' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">File Handling</span></a></li>
+                <li><a href="{{ url_for('oop') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'oop' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="construction" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'oop' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">OOP</span></a></li>
+                <li><a href="{{ url_for('modules_and_packages') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'modules_and_packages' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="package-search" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'modules_and_packages' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Modules & Packages</span></a></li>
+            </ul>
+
+            <span class="text-xs font-semibold text-gray-400 uppercase px-4 mt-6 block">Data Science</span>
+            <ul class="mt-2 space-y-1">
+                <li><a href="{{ url_for('data_cleaning_intro') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'data_cleaning_intro' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="database" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'data_cleaning_intro' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Data Cleaning Intro</span></a></li>
+                <li><a href="{{ url_for('get_started_with_pandas_and_numpy') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'get_started_with_pandas_and_numpy' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="table" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'get_started_with_pandas_and_numpy' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Getting Started (Pandas/NumPy)</span></a></li>
+                <li><a href="{{ url_for('handling_missing_values') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'handling_missing_values' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="eraser" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'handling_missing_values' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Handling Missing Data</span></a></li>
+                <li><a href="{{ url_for('handling_duplicates_and_inconsistency') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'handling_duplicates_and_inconsistency' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="copy-x" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'handling_duplicates_and_inconsistency' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Handling Duplicates</span></a></li>
+                <li><a href="{{ url_for('datatype_conversion') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'datatype_conversion' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="pilcrow" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'datatype_conversion' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Data Type Conversion</span></a></li>
+                <li><a href="{{ url_for('handling_outliers') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'handling_outliers' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="zoom-out" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'handling_outliers' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Handling Outliers</span></a></li>
+                <li><a href="{{ url_for('data_transformation') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'data_transformation' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="orbit" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'data_transformation' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Data Transformation</span></a></li>
+                <li><a href="{{ url_for('merging_and_joining_dataframes') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'merging_and_joining_dataframes' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}">
+                    <i data-lucide="merge" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'merging_and_joining_dataframes' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Merging & Joining</span></a></li>
+            </ul>
+
+            <span class="text-xs font-semibold text-gray-400 uppercase px-4 mt-6 block">SQL Database</span>
+            <ul class="mt-2 space-y-1">
+                <li><a href="{{ url_for('sql_intro') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'sql_intro' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="database" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'sql_intro' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">SQL Introduction</span></a></li>
+                <li><a href="{{ url_for('sql_basic_queries') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'sql_basic_queries' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="search" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'sql_basic_queries' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Basic SQL Queries</span></a></li>
+                <li><a href="{{ url_for('sql_aggregate_functions') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'sql_aggregate_functions' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="calculator" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'sql_aggregate_functions' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Aggregate Functions</span></a></li>
+                <li><a href="{{ url_for('sql_joins') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'sql_joins' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="link" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'sql_joins' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">SQL JOINs</span></a></li>
+                <li><a href="{{ url_for('sql_data_manipulation') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'sql_data_manipulation' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="file-wrench" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'sql_data_manipulation' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Data Manipulation (DML)</span></a></li>
+                <li><a href="{{ url_for('sql_subqueries') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'sql_subqueries' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="layers" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'sql_subqueries' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Subqueries</span></a></li>
+                <li><a href="{{ url_for('sql_window_functions') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'sql_window_functions' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="move-up-down" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'sql_window_functions' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Window Functions</span></a></li>
+            </ul>
+
+            <span class="text-xs font-semibold text-gray-400 uppercase px-4 mt-6 block">Machine Learning</span>
+            <ul class="mt-2 space-y-1">
+                <li><a href="{{ url_for('ml_supervised_intro') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_supervised_intro' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="users" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_supervised_intro' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Supervised Intro</span></a></li>
+                <li><a href="{{ url_for('ml_linear_regression') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_linear_regression' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="trending-up" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_linear_regression' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Linear Regression</span></a></li>
+                <li><a href="{{ url_for('ml_logistic_regression') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_logistic_regression' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="binary" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_logistic_regression' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Logistic Regression</span></a></li>
+                <li><a href="{{ url_for('ml_decision_tree') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_decision_tree' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="network" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_decision_tree' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Decision Trees</span></a></li>
+                <li><a href="{{ url_for('ml_random_forest') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_random_forest' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="trees" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_random_forest' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Random Forest</span></a></li>
+                <li><a href="{{ url_for('ml_svm') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_svm' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="maximize" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_svm' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Support Vector Machines</span></a></li>
+                <li><a href="{{ url_for('ml_knn') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_knn' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="scan-search" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_knn' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">K-Nearest Neighbors</span></a></li>
+                <li><a href="{{ url_for('ml_naive_bayes') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_naive_bayes' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="mail-check" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_naive_bayes' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Naive Bayes</span></a></li>
+                <li><a href="{{ url_for('ml_model_evaluation') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_model_evaluation' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="check-check" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_model_evaluation' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Model Evaluation</span></a></li>
+                <li><a href="{{ url_for('ml_clustering') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_clustering' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="layout-grid" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_clustering' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Clustering (K-Means)</span></a></li>
+                <li><a href="{{ url_for('ml_dimensionality_reduction') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_dimensionality_reduction' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="minimize-2" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_dimensionality_reduction' %}text-white{% else %}text-gray-4D00{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Dimensionality Reduction (PCA)</span></a></li>
+                <li><a href="{{ url_for('ml_ensemble_methods') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_ensemble_methods' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="cubes" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_ensemble_methods' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Ensemble Methods</span></a></li>
+                <li><a href="{{ url_for('ml_feature_engineering') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_feature_engineering' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="wrench" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_feature_engineering' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Feature Engineering</span></a></li>
+                <li><a href="{{ url_for('ml_anomaly_detection') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_anomaly_detection' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="alert-triangle" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_anomaly_detection' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Anomaly Detection</span></a></li>
+                <li><a href="{{ url_for('ml_time_series') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_time_series' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="line-chart" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_time_series' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Time Series (ARIMA)</span></a></li>
+                <li><a href="{{ url_for('ml_recommendation_systems') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_recommendation_systems' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="thumbs-up" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_recommendation_systems' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Recommendation Systems</span></a></li>
+                <li><a href="{{ url_for('ml_nlp_basics') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_nlp_basics' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="text" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_nlp_basics' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">NLP Basics (TF-IDF)</span></a></li>
+                <li><a href="{{ url_for('ml_neural_networks') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_neural_networks' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="brain-circuit" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_neural_networks' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Neural Networks Intro</span></a></li>
+                <li><a href="{{ url_for('ml_deep_learning') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'ml_deep_learning' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="layers-3" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'ml_deep_learning' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Deep Learning (Keras)</span></a></li>
+                <li><a href="{{ url_for('ml_deployment') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-2Options.ShowDialogs = False
+                <li><a href="{{ url_for('challenge_pro') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'challenge_pro' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="award" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'challenge_pro' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Pro Challenges</span></a></li>
+                <li><a href="{{ url_for('challenge_epic') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'challenge_epic' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="star" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'challenge_epic' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Epic Challenges</span></a></li>
+                <li><a href="{{ url_for('challenge_legendary') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-200 group {% if request.endpoint == 'challenge_legendary' %}bg-indigo-600 text-white font-medium shadow-lg border-l-4 border-indigo-300{% endif %}"><i data-lucide="trophy" class="h-5 w-5 transition-transform duration-200 group-hover:scale-110 {% if request.endpoint == 'challenge_legendary' %}text-white{% else %}text-gray-400{% endif %}"></i><span class="font-medium transition-transform duration-200 group-hover:translate-x-1">Legendary Challenges</span></a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <header class="w-full bg-white p-4 shadow-md flex items-center justify-between sticky top-0 z-40">
+        
+        <div class="w-1/3 flex justify-start">
+            <button id="menu-open-btn" class="text-gray-700 p-2 rounded-lg hover:bg-gray-100">
+                <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+        </div>
+    
+        <div class="w-1/3 flex justify-center">
+            <a href="{{ url_for('index') }}" class="flex items-center gap-2">
+                <img src="{{ url_for('static', filename='favicon.png') }}" 
+                     class="h-7 w-7 object-contain" 
+                     alt="DSPython Logo">
+                <span class="text-lg font-bold text-gray-800">DSPython</span>
+            </a>
+        </div>
+    
+        <div class="w-1/3 flex justify-end">
+            <div class="flex items-center gap-4">
+                <div id="user-profile" class="hidden items-center gap-3">
+                    <img id="user-pic" class="h-10 w-10 rounded-full object-cover border-2 border-indigo-200" src="httpsPlayer-Initial" alt="User Profile">
+                    <div>
+                        <p id="user-name" class="text-sm font-semibold text-gray-800">Loading...</p>
+                        <a href="#" id="logout-btn" class="text-xs text-red-500 hover:underline">Logout</a>
+                    </div>
+                </div>
+    
+                <button id="login-btn" class="flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-indigo-600 border-2 border-indigo-500 hover:bg-indigo-600 hover:text-white transition-all duration-200">
+                    <i data-lucide="log-in" class="h-4 w-4"></i>
+                    <span>Login with Google</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 transition-all duration-300">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="toast-notification" class="flex items-center gap-3">
+        <span id="toast-icon"></span>
+        <span id="toast-message">This is a toast message!</span>
+    </div>
+
+    {% block scripts %}
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyC9X5FbF6ZQu6M5KCo4569BqwT1TXtHDHk",
+            authDomain: "dspython-4a075.firebaseapp.com",
+            projectId: "dspython-4a075",
+            storageBucket: "dspython-4a075.appspot.com",
+            messagingSenderId: "239939284753",
+            appId: "1:239939284753:web:dd2b529188f9145916a6b0",
+            measurementId: "G-KQ7WDEHKTF"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        const loginBtn = document.getElementById('login-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userProfile = document.getElementById('user-profile');
+        const userNameEl = document.getElementById('user-name');
+        const userPicEl = document.getElementById('user-pic');
+        const dashboardLink = document.getElementById('dashboard-link');
+
+        if (loginBtn) {
+            loginBtn.addEventListener('click', () => {
+                auth.signInWithPopup(provider)
+                    .then(() => showToast("Login Successful!", "success"))
+                    .catch((error) => {
+                        console.error("Login Error:", error.message);
+                        showToast("Login Failed. Please try again.", "error");
+                    });
+            });
+        }
+
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                auth.signOut().then(() => {
+                    showToast("Logout Successful!", "success");
+                    setTimeout(() => window.location.href = "/", 1000);
+                });
+            });
+        }
+
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                if (userProfile) { userProfile.classList.remove('hidden'); userProfile.classList.add('flex'); }
+                if (loginBtn) loginBtn.classList.add('hidden');
+                if (dashboardLink) dashboardLink.classList.remove('hidden');
+                if (userNameEl) userNameEl.textContent = user.displayName;
+                if (userPicEl) userPicEl.src = user.photoURL;
+
+                const userRef = db.collection('users').doc(user.uid);
+                userRef.get().then(doc => {
+                    if (!doc.exists) {
+                        userRef.set({
+                            name: user.displayName,
+                            email: user.email,
+                            photoURL: user.photoURL,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            progress: {},
+                            totalQuestionsCompleted: 0
+                        });
+                    }
+                });
+            } else {
+                if (userProfile) { userProfile.classList.add('hidden'); userProfile.classList.remove('flex'); }
+                if (loginBtn) loginBtn.classList.remove('hidden');
+                if (dashboardLink) dashboardLink.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const openBtn = document.getElementById('menu-open-btn');
+            if (sidebar && openBtn) {
+                openBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    sidebar.classList.toggle('-translate-x-full');
+                });
+                document.addEventListener('click', (e) => {
+                    if (!sidebar.contains(e.target) && !openBtn.contains(e.target) && e.target !== openBtn) {
+                        if (!sidebar.classList.contains('-translate-x-full')) {
+                            sidebar.classList.add('-translate-x-full');
+                        }
+                    }
+                });
+            }
+        });
+
+        let toastTimer;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast-notification');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            toast.textContent = message;
+            toast.classList.remove('toast-success', 'toast-error', 'toast-warning');
+            
+            if (type === 'success') {
+                toast.classList.add('toast-success');
+                toastIcon.innerHTML = '<i data-lucide="check-circle" class="w-5 h-5"></i>';
+            } else if (type === 'error') {
+                toast.classList.add('toast-error');
+                toastIcon.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5"></i>';
+            } else {
+                toast.classList.add('toast-warning');
+                toastIcon.innerHTML = '<i data-lucide="alert-triangle" class="w-5 h-5"></i>';
+            }
+            
+            if (toast.firstChild.id !== 'toast-icon') {
+                toast.prepend(toastIcon);
+            }
+            
+            lucide.createIcons(); // Kotha icons ni render cheyadaniki
+            toast.classList.add('toast-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('toast-show'), 3000);
+        }
+
+        // === KOTHA ICON SCRIPT ===
+        // Ee script page load ayinappudu icons ni render chesthundhi
+        lucide.createIcons();
+    </script>
+    {% endblock %}
+</body>
+</html>

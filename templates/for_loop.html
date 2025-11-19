@@ -1,0 +1,872 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - For Loops{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-10">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>For Loops</h1>
+            <p>Automate repetitive tasks by iterating over sequences.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>Python Basics</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Beginner</span>
+                <span><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>30 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+       <div id="theory-content" class="tab-content" style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 0px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    
+    <!-- Topic 1: What is a for Loop? -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #4CAF50; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #2E7D32; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E8F5E8; padding-bottom: 10px;">🔄 Topic 1: What is a <code style="background: #E8F5E8; padding: 2px 8px; border-radius: 4px; color: #2E7D32;">for</code> Loop?</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">A <code>for</code> loop is used for <strong>iterating</strong> over a sequence (that is either a list, a tuple, a dictionary, a set, or a string). It executes a block of code repeatedly for each item in the sequence.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E8F5E8, #C8E6C9); padding: 20px; border-radius: 10px; border: 2px dashed #4CAF50; margin: 20px 0;">
+            <h4 style="color: #2E7D32; margin-bottom: 15px; font-size: 18px;">📝 for Loop Syntax:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">variable_name</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">sequence</span>:<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# do something with variable_name</span>
+            </div>
+        </div>
+        
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555; background: #FFF3E0; padding: 15px; border-radius: 8px; border-left: 4px solid #FF9800;">
+            💡 <strong>Think of it like this:</strong> "For each item in this list, do this action."
+        </p>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Loop through a list</h4>
+            <div style="color: #6a9955;"># Example: Loop through a list</div>
+            <div>
+                <span style="color: #9cdcfe;">fruits</span> = [<span style="color: #ce9178;">"apple"</span>, <span style="color: #ce9178;">"banana"</span>, <span style="color: #ce9178;">"cherry"</span>]
+            </div>
+            <br>
+            <div style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">fruit</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">fruits</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">fruit</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># apple</div>
+            <div style="color: #6a9955;"># banana</div>
+            <div style="color: #6a9955;"># cherry</div>
+        </div>
+
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">💡 Key Points:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li>The loop variable (<code>fruit</code>) takes each value from the sequence</li>
+                <li>The code block under <code>for</code> must be <strong>indented</strong></li>
+                <li>Works with any <strong>iterable</strong> object (lists, strings, tuples, etc.)</li>
+                <li>Automatically stops when all items are processed</li>
+            </ul>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Loop through a list of numbers and print their squares:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">numbers</span> = [<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">3</span>, <span style="color: #b5cea8;">4</span>, <span style="color: #b5cea8;">5</span>]<br>
+                <br>
+                <span style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">num</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">numbers</span>:<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">square</span> = <span style="color: #9cdcfe;">num</span> * <span style="color: #9cdcfe;">num</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{num} squared is {square}"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 2: The range() Function -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #2196F3; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #1976D2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E3F2FD; padding-bottom: 10px;">🔢 Topic 2: The <code style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; color: #1976D2;">range()</code> Function</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">To loop through a set of code a specific number of times, we can use the <code class="highlight-word" style="background: #E3F2FD; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #1976D2;">range()</code> function. It generates a sequence of numbers that we can iterate over.</p>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #BBDEFB;">
+            <h4 style="color: #1565C0; margin-bottom: 15px;">📊 range() Function Variations:</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <code style="background: #1976D2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">range(5)</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Generates: 0, 1, 2, 3, 4<br><em>(0 up to but not including 5)</em></p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <code style="background: #1976D2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">range(1, 5)</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Generates: 1, 2, 3, 4<br><em>(1 up to but not including 5)</em></p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <code style="background: #1976D2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">range(1, 10, 2)</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Generates: 1, 3, 5, 7, 9<br><em>(start, stop, step)</em></p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <code style="background: #1976D2; color: white; padding: 5px 10px; border-radius: 4px; font-size: 16px;">range(5, 0, -1)</code>
+                    <p style="margin: 8px 0 0 0; color: #555;">Generates: 5, 4, 3, 2, 1<br><em>(counting backwards)</em></p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Basic range() usage</h4>
+            <div style="color: #6a9955;"># Example: Print numbers from 0 to 4</div>
+            <div style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">i</span> <span style="color: #569cd6;">in</span> <span style="color: #569cd6;">range</span>(<span style="color: #b5cea8;">5</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">i</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># 0</div>
+            <div style="color: #6a9955;"># 1</div>
+            <div style="color: #6a9955;"># 2</div>
+            <div style="color: #6a9955;"># 3</div>
+            <div style="color: #6a9955;"># 4</div>
+            <br>
+            <div style="color: #6a9955;"># Example: range with start and stop</div>
+            <div style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">i</span> <span style="color: #569cd6;">in</span> <span style="color: #569cd6;">range</span>(<span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">6</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">i</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># 2</div>
+            <div style="color: #6a9955;"># 3</div>
+            <div style="color: #6a9955;"># 4</div>
+            <div style="color: #6a9955;"># 5</div>
+        </div>
+        
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">💡 Advanced range() Examples:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #6a9955;"># Count even numbers from 2 to 10</div>
+                <div style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">i</span> <span style="color: #569cd6;">in</span> <span style="color: #569cd6;">range</span>(<span style="color: #b5cea8;">2</span>, <span style="color: #b5cea8;">11</span>, <span style="color: #b5cea8;">2</span>):
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">i</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Count backwards from 5 to 1</div>
+                <div style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">i</span> <span style="color: #569cd6;">in</span> <span style="color: #569cd6;">range</span>(<span style="color: #b5cea8;">5</span>, <span style="color: #b5cea8;">0</span>, <span style="color: #b5cea8;">-1</span>):
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">i</span>)
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Print multiplication table using range():</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">number</span> = <span style="color: #b5cea8;">7</span><br>
+                <br>
+                <span style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">i</span> <span style="color: #569cd6;">in</span> <span style="color: #569cd6;">range</span>(<span style="color: #b5cea8;">1</span>, <span style="color: #b5cea8;">11</span>):<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">result</span> = <span style="color: #9cdcfe;">number</span> * <span style="color: #9cdcfe;">i</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{number} × {i} = {result}"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 3: Looping through a String -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #FF9800; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #F57C00; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #FFF3E0; padding-bottom: 10px;">🔤 Topic 3: Looping through a String</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">A string is also a sequence of characters, so you can loop through it directly. Each character in the string becomes an item in the sequence that the <code>for</code> loop iterates over.</p>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #FFF3E0, #FFCC80); padding: 20px; border-radius: 10px; border: 2px dashed #FF9800; margin: 20px 0;">
+            <h4 style="color: #E65100; margin-bottom: 15px; font-size: 18px;">📝 String Iteration:</h4>
+            <p style="color: #555; margin: 0;">When you loop through a string, the loop variable takes each <strong>character</strong> one by one, from left to right.</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Basic string iteration</h4>
+            <div style="color: #6a9955;"># Example: Loop through each character in a string</div>
+            <div>
+                <span style="color: #9cdcfe;">word</span> = <span style="color: #ce9178;">"PYTHON"</span>
+            </div>
+            <br>
+            <div style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">letter</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">word</span>:
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #9cdcfe;">letter</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># P</div>
+            <div style="color: #6a9955;"># Y</div>
+            <div style="color: #6a9955;"># T</div>
+            <div style="color: #6a9955;"># H</div>
+            <div style="color: #6a9955;"># O</div>
+            <div style="color: #6a9955;"># N</div>
+        </div>
+
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">💡 Practical String Loop Examples:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <div style="color: #6a9955;"># Count vowels in a string</div>
+                <div>
+                    <span style="color: #9cdcfe;">text</span> = <span style="color: #ce9178;">"Hello World"</span>
+                </div>
+                <div>
+                    <span style="color: #9cdcfe;">vowel_count</span> = <span style="color: #b5cea8;">0</span>
+                </div>
+                <div style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">char</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">text</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">char</span>.<span style="color: #dcdcaa;">lower</span>() <span style="color: #569cd6;">in</span> <span style="color: #ce9178;">"aeiou"</span>:
+                </div>
+                <div style="margin-left: 40px;">
+                    <span style="color: #9cdcfe;">vowel_count</span> += <span style="color: #b5cea8;">1</span>
+                </div>
+                <div>
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Number of vowels: {vowel_count}"</span>)
+                </div>
+                <br>
+                <div style="color: #6a9955;"># Reverse a string using loop</div>
+                <div>
+                    <span style="color: #9cdcfe;">original</span> = <span style="color: #ce9178;">"python"</span>
+                </div>
+                <div>
+                    <span style="color: #9cdcfe;">reversed_str</span> = <span style="color: #ce9178;">""</span>
+                </div>
+                <div style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">char</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">original</span>:
+                </div>
+                <div style="margin-left: 20px;">
+                    <span style="color: #9cdcfe;">reversed_str</span> = <span style="color: #9cdcfe;">char</span> + <span style="color: #9cdcfe;">reversed_str</span>
+                </div>
+                <div>
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Original: {original}"</span>)
+                </div>
+                <div>
+                    <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Reversed: {reversed_str}"</span>)
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Count how many times a specific letter appears in a string:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #9cdcfe;">sentence</span> = <span style="color: #ce9178;">"programming is fun and challenging"</span><br>
+                <span style="color: #9cdcfe;">target_letter</span> = <span style="color: #ce9178;">"a"</span><br>
+                <span style="color: #9cdcfe;">count</span> = <span style="color: #b5cea8;">0</span><br>
+                <br>
+                <span style="color: #569cd6;">for</span> <span style="color: #9cdcfe;">char</span> <span style="color: #569cd6;">in</span> <span style="color: #9cdcfe;">sentence</span>:<br>
+                <span style="margin-left: 20px; color: #569cd6;">if</span> <span style="color: #9cdcfe;">char</span> == <span style="color: #9cdcfe;">target_letter</span>:<br>
+                <span style="margin-left: 40px; color: #9cdcfe;">count</span> += <span style="color: #b5cea8;">1</span><br>
+                <br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"The letter '{target_letter}' appears {count} times"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Summary -->
+    <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 30px; border-radius: 12px; margin: 25px 0; box-shadow: 0 8px 25px rgba(0,0,0,0.15);">
+        <h2 style="text-align: center; font-size: 32px; margin-bottom: 25px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">📚 Quick Summary</h2>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px; backdrop-filter: blur(10px);">
+            <table style="width: 100%; border-collapse: collapse; color: white; font-size: 16px;">
+                <thead>
+                    <tr style="background: rgba(255,255,255,0.2);">
+                        <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(255,255,255,0.3); font-size: 18px;">Loop Type</th>
+                        <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(255,255,255,0.3); font-size: 18px;">Use Case</th>
+                        <th style="padding: 15px; text-align: left; border-bottom: 2px solid rgba(255,255,255,0.3); font-size: 18px;">Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <td style="padding: 15px;">List Iteration</td>
+                        <td style="padding: 15px;">Process each item in a list</td>
+                        <td style="padding: 15px;"><code style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 4px;">for item in list</code></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <td style="padding: 15px;">range() Loop</td>
+                        <td style="padding: 15px;">Repeat code specific times</td>
+                        <td style="padding: 15px;"><code style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 4px;">for i in range(5)</code></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px;">String Iteration</td>
+                        <td style="padding: 15px;">Process each character</td>
+                        <td style="padding: 15px;"><code style="background: rgba(255,255,255,0.2); padding: 4px 8px; border-radius: 4px;">for char in string</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="text-align: center; margin-top: 25px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+            <h3 style="color: #81C784; margin-bottom: 15px; font-size: 24px;">🎉 For Loops Mastered!</h3>
+            <p style="font-size: 18px; opacity: 0.9;">You now know how to iterate through sequences, use range(), and loop through strings!</p>
+            <p style="margin-top: 10px; font-size: 16px; opacity: 0.8;"><strong>Next:</strong> Practice combining for loops with lists, ranges, and strings!</p>
+        </div>
+    </div>
+</div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <!-- MARPU: Okka editor matrame -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">Practice Editor</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorMain;
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'for_loop'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (STARTER CODE CORRECTED) ----------
+            {
+                title: "Question 1: Loop through a List",
+                description: "A list <code>fruits = [\"apple\", \"banana\", \"cherry\"]</code> is given. Use a <code>for</code> loop to print each item in the list.",
+                starterCode: "fruits = [\"apple\", \"banana\", \"cherry\"]\n\n# Loop through the 'fruits' list\nfor \n    ",
+                expectedOutput: "apple\nbanana\ncherry"
+            },
+            {
+                title: "Question 2: Loop using <code>range()</code>",
+                description: "Use the <code>range(5)</code> function to print the numbers 0, 1, 2, 3, and 4.",
+                starterCode: "# Print numbers from 0 to 4\nfor i in \n    print(i)",
+                expectedOutput: "0\n1\n2\n3\n4"
+            },
+            {
+                title: "Question 3: Loop through a String",
+                description: "<code>word = \"HELLO\"</code> is given. Use a <code>for</code> loop to print each character of the string on a new line.",
+                starterCode: "word = \"HELLO\"\n\n# Loop through the 'word'\nfor \n    ",
+                expectedOutput: "H\nE\nL\nL\nO"
+            },
+            {
+                title: "Question 4: Loop from 1 to 5",
+                description: "Use <code>range()</code> to print numbers from 1 up to and including 5.",
+                starterCode: "# Print numbers from 1 to 5 (Hint: range(1, 6))\nfor num in \n    print(num)",
+                expectedOutput: "1\n2\n3\n4\n5"
+            },
+            {
+                title: "Question 5: Loop and Calculation",
+                description: "<code>numbers = [1, 2, 3, 4, 5]</code>. Loop through this list, multiply each number by 2 (<code>* 2</code>), and print the result.",
+                starterCode: "numbers = [1, 2, 3, 4, 5]\n\nfor num in numbers:\n    # Multiply num by 2 and print it\n    ",
+                expectedOutput: "2\n4\n6\n8\n10"
+            },
+            {
+                title: "Question 6: <code>if</code> inside <code>for</code>",
+                description: "<code>numbers = [10, 25, 30, 45]</code>. Loop through this list and use an <code>if</code> statement to print *only* the numbers that are greater than 30.",
+                starterCode: "numbers = [10, 25, 30, 45]\n\nfor n in numbers:\n    # Print 'n' only if it's greater than 30\n    if \n        ",
+                expectedOutput: "45"
+            },
+            {
+                title: "Question 7: Summing numbers in a list",
+                description: "Start with <code>total = 0</code>. Loop through <code>numbers = [10, 20, 30]</code> and add each number to <code>total</code>. After the loop, print the final <code>total</code>.",
+                starterCode: "total = 0\nnumbers = [10, 20, 30]\n\nfor num in numbers:\n    # Add 'num' to 'total'\n    \n\n# Print the final total after the loop\n",
+                expectedOutput: "60"
+            },
+            {
+                title: "Question 8: Loop through Dictionary Keys",
+                description: "<code>person = {\"name\": \"Vinay\", \"age\": 28}</code>. Loop through the dictionary (this loops through keys by default) and print each key.",
+                starterCode: "person = {\"name\": \"Vinay\", \"age\": 28}\n\n# Loop through the dictionary keys\nfor key in \n    print(key)",
+                expectedOutput: "name\nage"
+            },
+            {
+                title: "Question 9: Loop through Dictionary Values",
+                description: "Use the <code>.values()</code> method to loop through the values of the <code>person</code> dictionary and print each value.",
+                starterCode: "person = {\"name\": \"Vinay\", \"age\": 28}\n\n# Loop through the values using .values()\nfor value in \n    print(value)",
+                expectedOutput: "Vinay\n28"
+            },
+            {
+                title: "Question 10: Loop through Dictionary Items",
+                description: "Use the <code>.items()</code> method to loop through both the key and value. Print them using an f-string like 'Key: [key], Value: [value]'.",
+                starterCode: "person = {\"name\": \"Vinay\", \"age\": 28}\n\n# Loop using .items()\nfor key, value in \n    print(f\"Key: {key}, Value: {value}\")",
+                expectedOutput: "Key: name, Value: Vinay\nKey: age, Value: 28"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: Using <code>break</code>",
+                description: "Loop through <code>numbers = [1, 5, 9, 12, 15]</code>. If you find a number greater than 10, print 'Number found!' and immediately **stop** the loop using <code>break</code>.",
+                starterCode: "numbers = [1, 5, 9, 12, 15]\n\nfor num in numbers:\n    if num > 10:\n        print(\"Number found!\")\n        # Stop the loop here\n        ",
+                expectedOutput: "Number found!"
+            },
+            {
+                title: "Question 12: Using <code>continue</code>",
+                description: "Loop through <code>numbers = [1, 2, 3, 4, 5]</code>. Print every number *except* 3. (Hint: If the number is 3, use <code>continue</code> to skip to the next iteration).",
+                starterCode: "numbers = [1, 2, 3, 4, 5]\n\nfor num in numbers:\n    if num == 3:\n        # Skip this iteration\n        \n    print(num)",
+                expectedOutput: "1\n2\n4\n5"
+            },
+            {
+                title: "Question 13: <code>range()</code> with Start, Stop, Step",
+                description: "Use <code>range()</code> to print all even numbers from 2 up to 10 (inclusive). (Hint: <code>range(start, stop, step)</code>. The 'stop' value must be 11).",
+                starterCode: "# Print even numbers from 2 to 10\nfor i in range(2, 11, 2):\n    print(i)",
+                expectedOutput: "2\n4\n6\n8\n10"
+            },
+            {
+                title: "Question 14: Nested Loops",
+                description: "Given <code>list1 = [1, 2]</code> and <code>list2 = ['a', 'b']</code>. Use a nested loop to print all possible pairs (e.g., 1,a; 1,b; 2,a; 2,b).",
+                starterCode: "list1 = [1, 2]\nlist2 = ['a', 'b']\n\n# Loop through list1\nfor x in list1:\n    # Loop through list2 inside\n    for y in list2:\n        print(x, y)",
+                expectedOutput: "1 a\n1 b\n2 a\n2 b"
+            },
+            {
+                title: "Question 15: Looping with <code>enumerate()</code>",
+                description: "<code>enumerate()</code> gives you both the index and the item. Loop through <code>fruits = ['apple', 'banana']</code> and print 'Index 0: apple', 'Index 1: banana'.",
+                starterCode: "fruits = ['apple', 'banana']\n\n# Use enumerate() in the for loop\nfor index, fruit in \n    print(f\"Index {index}: {fruit}\")",
+                expectedOutput: "Index 0: apple\nIndex 1: banana"
+            },
+            {
+                title: "Question 16: Building a List in a Loop",
+                description: "Create an empty list <code>squares = []</code>. Loop using <code>range(1, 6)</code> and append the square of each number (<code>num * num</code>) to the list. Print <code>squares</code> after the loop.",
+                starterCode: "squares = []\n\nfor num in range(1, 6):\n    # Append the square of num\n    \n\nprint(squares)",
+                expectedOutput: "[1, 4, 9, 16, 25]"
+            },
+            {
+                title: "Question 17: List Comprehension (Simple)",
+                description: "Convert the code from Q16 (building the <code>squares</code> list) into a single-line **List Comprehension**.",
+                starterCode: "# Use a List Comprehension\nsquares = [num * num for num in range(1, 6)]\n\nprint(squares)",
+                expectedOutput: "[1, 4, 9, 16, 25]"
+            },
+            {
+                title: "Question 18: List Comprehension with <code>if</code>",
+                description: "<code>numbers = [1, 2, 3, 4, 5, 6]</code>. Use a list comprehension to create a *new list* containing only the even numbers from the <code>numbers</code> list. Print the new list.",
+                starterCode: "numbers = [1, 2, 3, 4, 5, 6]\n\n# Use a list comprehension with an if condition\nevens = \n\nprint(evens)",
+                expectedOutput: "[2, 4, 6]"
+            },
+            {
+                title: "Question 19: Find Max Value in a List",
+                description: "<code>scores = [77, 92, 85, 95, 68]</code>. Loop through the list to find the highest score. (Do *not* use the built-in <code>max()</code> function).",
+                starterCode: "scores = [77, 92, 85, 95, 68]\nhighest_score = 0 # Start with a low number\n\nfor score in scores:\n    # if current score is higher, update highest_score\n    \n\nprint(highest_score)",
+                expectedOutput: "95"
+            },
+            {
+                title: "Question 20: <code>pass</code> statement",
+                description: "Sometimes you need a loop for structural reasons, but don't want to write code yet. Use the <code>pass</code> statement to avoid an error. This code should print 'Loop finished'.",
+                starterCode: "for i in range(3):\n    # Do nothing, but avoid an error\n    \n\nprint(\"Loop finished\")",
+                expectedOutput: "Loop finished"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    matchBrackets: true,
+                    autoCloseBrackets: true,
+                    keyMap: "sublime",
+                    extraKeys: {
+                        "Ctrl-Enter": function(cm) { runCode(); }
+                    }
+                });
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                // Ee call ippudu loadUserProgress nunchi vastundi.
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            // User progress lo unna highest question kanna ee question number takkuva ayithe,
+            // "Next" button ni enable chey (ante, ee question already solve chesaru)
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.for_loop = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            if (!editorMain) { return; }
+            
+            const code = editorMain.getValue(); 
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const expected = practiceQuestions[questionIndex].expectedOutput.trim();
+                const received = data.stdout ? data.stdout.trim() : "";
+                
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                        <span>Execution completed with errors</span>
+                    </div>`;
+                    showToast("Error! Check the console output.", "error"); // KOTTA: Toast
+                
+                } else if (expected && received.endsWith(expected)) { // MARPU: .endsWith() tho check
+                    // KOTTA: Correct Answer
+                    statusDiv.innerHTML = `<div class="execution-status success">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>Correct Answer! Output matches.</span>
+                    </div>`;
+                    
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    showToast("Correct! Progress saved.", "success"); // KOTTA: Toast
+                    
+                    // KOTTA: Progress ni save chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+
+                } else {
+                    // KOTTA: Output doesn't match
+                    statusDiv.innerHTML = `<div class="execution-status running"> <!-- Yellow color -->
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15h.506a1.75 1.75 0 001.74-1.13l-.46-2.065a.25.25 0 01.244-.304H13a.75.75 0 000-1.5H9z" clip-rule="evenodd" /></svg>
+                        <span>Execution successful, but output does not match expected answer.</span>
+                    </div>`;
+                    showToast("Output does not match. Try again!", "warning"); // KOTTA: Toast
+                }
+                
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                    <span>Failed to execute code</span>
+                </div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (typeof text === 'string' && (text.startsWith('<table') || text.includes('...'))) {
+                return text;
+            }
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+

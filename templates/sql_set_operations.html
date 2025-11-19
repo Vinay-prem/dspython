@@ -1,0 +1,761 @@
+<!-- KOTTA: Master template use -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title -->
+{% block title %}DSPython - SQL Set Operations{% endblock %}
+
+{% block head_styles %}
+    {{ super() }}
+    <style>
+        /* SQL Output Table Styling */
+        .sql-output-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: #fff;
+            color: #333;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--dracula-border);
+        }
+        .sql-output-table th,
+        .sql-output-table td {
+            padding: 10px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .sql-output-table th {
+            background-color: #f0f0f0;
+            color: #333;
+            font-weight: 600;
+        }
+        .sql-output-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>SQL Set Operations</h1>
+            <p>Learn how to combine results of multiple queries using <code>UNION</code>, <code>UNION ALL</code>, <code>INTERSECT</code>, and <code>EXCEPT</code>.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span" style="background-color:#fce7f3;color:#db2777;">
+                    <svg class="h-5 w-5" fill="#db2777" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42..." /></svg>
+                    SQL
+                </span>
+                <span class="lesson-stats span">Intermediate</span>
+                <span class="lesson-stats span">45 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- ******** THEORY ******** -->
+        <div id="theory-content" class="tab-content">
+
+            <div class="content-section">
+                <h2>1) UNION</h2>
+                <p>Combines results of two queries and removes duplicates.</p>
+<pre><code class="language-sql">
+SELECT FirstName FROM Employees
+UNION
+SELECT FirstName FROM Contractors;
+</code></pre>
+            </div>
+
+            <div class="content-section">
+                <h2>2) UNION ALL</h2>
+                <p>Same as UNION, but keeps duplicates.</p>
+<pre><code class="language-sql">
+SELECT FirstName FROM Employees
+UNION ALL
+SELECT FirstName FROM Contractors;
+</code></pre>
+            </div>
+
+            <div class="content-section">
+                <h2>3) INTERSECT</h2>
+                <p>Returns rows that appear in both result sets.</p>
+<pre><code class="language-sql">
+SELECT FirstName FROM Employees
+INTERSECT
+SELECT FirstName FROM Contractors;
+</code></pre>
+            </div>
+
+            <div class="content-section">
+                <h2>4) EXCEPT (MINUS)</h2>
+                <p>Returns rows from the first query that are not in the second.</p>
+<pre><code class="language-sql">
+SELECT FirstName FROM Employees
+EXCEPT
+SELECT FirstName FROM Contractors;
+</code></pre>
+            </div>
+
+        </div>
+        <!-- end theory -->
+
+        <!-- ******** PRACTICE ******** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+
+                <!-- question header -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">
+                        Question <span id="current-question">1</span> of 20
+                    </div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <!-- code editors -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+
+                    <!-- Top: read-only -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg"
+                        style="background-color:#282a36;border:1px solid #44475a;border-bottom:none;border-radius:6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">
+                            1. Data Reference (Read-Only)
+                        </span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+
+                    <!-- Bottom: main input -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4"
+                        style="background-color:#282a36;border:1px solid #44475a;border-bottom:none;border-radius:6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">
+                            2. SQL Editor (Your answer here)
+                        </span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            Run SQL Query
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+
+                    <div id="execution-status" class="mt-4 px-4"></div>
+
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your query result will appear here…
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>
+                            Previous
+                        </button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end practice -->
+
+    </div>
+</main>
+{% endblock %}
+{% block scripts %}
+    {{ super() }}
+
+    <!-- CodeMirror (SQL) + Prism -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/sql/sql.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <script>
+        // === Editors & State ===
+        let editorSetup;
+        let editorMain;
+        let currentQuestion = 1;
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false;
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+        let currentUserId = null;
+
+        // === TOPIC ID ===
+        const TOPIC_ID = 'sql_set_operations';
+
+        // === Read-only reference text (same tables you have in backend) ===
+        const defaultSetupCode = `/* Data Reference:
+  We are using the same SQLite in-memory data:
+
+  Employees:
+  - EmployeeID (INTEGER)
+  - FirstName (TEXT)
+  - LastName (TEXT)
+  - Department (TEXT)   -- IT, HR, Finance
+  - Salary (REAL)       -- 60000..75000
+
+  Projects:
+  - ProjectID (INTEGER)
+  - ProjectName (TEXT)
+  - Department (TEXT)   -- IT, HR, Finance
+  - Budget (REAL)       -- 10000..80000
+
+  NOTE:
+  SQLite supports: UNION, UNION ALL, INTERSECT, EXCEPT.
+  ORDER BY must be at the END of a compound query to sort final result.
+*/
+-- Quick peek:
+SELECT * FROM Employees;`;
+
+        // === Practice Questions (20) — Set Operations ===
+        const practiceQuestions = [
+            {
+                title: "Q1: UNION (Distinct Departments across Employees & Projects)",
+                description: "Return unique department names from both Employees and Projects combined.",
+                starterCode:
+`SELECT Department FROM Employees
+UNION
+SELECT Department FROM Projects
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"Finance\"],[\"HR\"],[\"IT\"]]`
+            },
+            {
+                title: "Q2: UNION ALL (Names from IT & HR, keep duplicates if any)",
+                description: "Return all first names from IT and HR using UNION ALL (no de-dup). Sort by name.",
+                starterCode:
+`SELECT FirstName FROM Employees WHERE Department='IT'
+UNION ALL
+SELECT FirstName FROM Employees WHERE Department='HR'
+ORDER BY FirstName ASC;`,
+                expectedOutput: `[[\"Anjali\"],[\"Deepak\"],[\"Priya\"],[\"Ravi\"]]`
+            },
+            {
+                title: "Q3: INTERSECT (Departments common to Employees and Projects)",
+                description: "Find shared department names between Employees and Projects.",
+                starterCode:
+`SELECT Department FROM Employees
+INTERSECT
+SELECT Department FROM Projects
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"Finance\"],[\"HR\"],[\"IT\"]]`
+            },
+            {
+                title: "Q4: EXCEPT (Projects departments not in high-salary Employees)",
+                description: "Find departments present in Projects but NOT among Employees with salary > 60000.",
+                starterCode:
+`SELECT Department FROM Projects
+EXCEPT
+SELECT Department FROM Employees WHERE Salary > 60000
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"HR\"]]`
+            },
+            {
+                title: "Q5: UNION (IT names ∪ names with Salary>60000)",
+                description: "Combine names in IT with names having salary > 60000 (distinct).",
+                starterCode:
+`SELECT FirstName FROM Employees WHERE Department='IT'
+UNION
+SELECT FirstName FROM Employees WHERE Salary>60000
+ORDER BY FirstName ASC;`,
+                expectedOutput: `[[\"Anjali\"],[\"Ravi\"],[\"Suresh\"]]`
+            },
+            {
+                title: "Q6: UNION ALL (All 'IT' occurrences from both tables)",
+                description: "Return 'IT' rows from Employees and Projects using UNION ALL. This shows duplicates remain.",
+                starterCode:
+`SELECT Department FROM Employees WHERE Department='IT'
+UNION ALL
+SELECT Department FROM Projects WHERE Department='IT'
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"IT\"],[\"IT\"],[\"IT\"],[\"IT\"]]`
+            },
+            {
+                title: "Q7: INTERSECT (Names in IT ∩ Salary>61000)",
+                description: "List first names that are both in IT and have salary > 61000.",
+                starterCode:
+`SELECT FirstName FROM Employees WHERE Department='IT'
+INTERSECT
+SELECT FirstName FROM Employees WHERE Salary>61000
+ORDER BY FirstName ASC;`,
+                expectedOutput: `[[\"Anjali\"]]`
+            },
+            {
+                title: "Q8: EXCEPT (All names except HR)",
+                description: "Return first names of Employees EXCEPT those in HR.",
+                starterCode:
+`SELECT FirstName FROM Employees
+EXCEPT
+SELECT FirstName FROM Employees WHERE Department='HR'
+ORDER BY FirstName ASC;`,
+                expectedOutput: `[[\"Anjali\"],[\"Ravi\"],[\"Suresh\"]]`
+            },
+            {
+                title: "Q9: UNION (Departments de-duplicated + ordered)",
+                description: "Show that UNION de-duplicates departments by combining Employees with itself.",
+                starterCode:
+`SELECT Department FROM Employees
+UNION
+SELECT Department FROM Employees
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"Finance\"],[\"HR\"],[\"IT\"]]`
+            },
+            {
+                title: "Q10: UNION ALL (Departments with duplicates preserved)",
+                description: "Combine Employees departments with itself using UNION ALL. Expect 5 rows.",
+                starterCode:
+`SELECT Department FROM Employees
+UNION ALL
+SELECT Department FROM Employees
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"Finance\"],[\"HR\"],[\"HR\"],[\"IT\"],[\"IT\"]]`
+            },
+            {
+                title: "Q11: UNION + LIMIT",
+                description: "Return the first 2 departments alphabetically across both tables (distinct).",
+                starterCode:
+`SELECT Department FROM Employees
+UNION
+SELECT Department FROM Projects
+ORDER BY Department ASC
+LIMIT 2;`,
+                expectedOutput: `[[\"Finance\"],[\"HR\"]]`
+            },
+            {
+                title: "Q12: UNION (2 columns) — Distinct HR names",
+                description: "Return distinct (FirstName, Department) for HR, combining HR and salary<60000 sets.",
+                starterCode:
+`SELECT FirstName, Department FROM Employees WHERE Department='HR'
+UNION
+SELECT FirstName, Department FROM Employees WHERE Salary<60000
+ORDER BY FirstName ASC;`,
+                expectedOutput: `[[\"Deepak\",\"HR\"],[\"Priya\",\"HR\"]]`
+            },
+            {
+                title: "Q13: INTERSECT (2 columns) — IT rows",
+                description: "Get the exact rows (FirstName, Department) that are in IT by intersecting with all Employees.",
+                starterCode:
+`SELECT FirstName, Department FROM Employees
+INTERSECT
+SELECT FirstName, Department FROM Employees WHERE Department='IT'
+ORDER BY FirstName ASC;`,
+                expectedOutput: `[[\"Anjali\",\"IT\"],[\"Ravi\",\"IT\"]]`
+            },
+            {
+                title: "Q14: EXCEPT (2 columns) — Exclude IT rows",
+                description: "Return all (FirstName, Department) except the IT rows.",
+                starterCode:
+`SELECT FirstName, Department FROM Employees
+EXCEPT
+SELECT FirstName, Department FROM Employees WHERE Department='IT'
+ORDER BY FirstName ASC;`,
+                expectedOutput: `[[\"Deepak\",\"HR\"],[\"Priya\",\"HR\"],[\"Suresh\",\"Finance\"]]`
+            },
+            {
+                title: "Q15: UNION with literal compatibility",
+                description: "Union of a literal value with an empty set (same column count/type).",
+                starterCode:
+`SELECT 'IT' AS Dept
+UNION
+SELECT Department FROM Employees WHERE 1=0
+ORDER BY Dept ASC;`,
+                expectedOutput: `[[\"IT\"]]`
+            },
+            {
+                title: "Q16: UNION ALL + ORDER + LIMIT (names from HR, then IT)",
+                description: "Combine HR and IT names (keep all), order alphabetically, limit to 3.",
+                starterCode:
+`SELECT FirstName FROM Employees WHERE Department='HR'
+UNION ALL
+SELECT FirstName FROM Employees WHERE Department='IT'
+ORDER BY FirstName ASC
+LIMIT 3;`,
+                expectedOutput: `[[\"Anjali\"],[\"Deepak\"],[\"Priya\"]]`
+            },
+            {
+                title: "Q17: DISTINCT vs UNION",
+                description: "Write a UNION query equivalent to SELECT DISTINCT Department FROM Employees.",
+                starterCode:
+`SELECT Department FROM Employees
+UNION
+SELECT Department FROM Employees
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"Finance\"],[\"HR\"],[\"IT\"]]`
+            },
+            {
+                title: "Q18: UNION ALL with empty left side",
+                description: "Left side returns no rows; right side returns IT names. Keep all.",
+                starterCode:
+`SELECT FirstName FROM Employees WHERE Department='Sales'
+UNION ALL
+SELECT FirstName FROM Employees WHERE Department='IT'
+ORDER BY FirstName ASC;`,
+                expectedOutput: `[[\"Anjali\"],[\"Ravi\"]]`
+            },
+            {
+                title: "Q19: INTERSECT with Projects — high budget depts",
+                description: "Departments in Employees that also appear in Projects with Budget > 60000.",
+                starterCode:
+`SELECT Department FROM Employees
+INTERSECT
+SELECT Department FROM Projects WHERE Budget>60000
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"IT\"]]`
+            },
+            {
+                title: "Q20: EXCEPT with Projects — remove low-salary depts",
+                description: "Return departments in Projects EXCEPT those in Employees with Salary < 60000.",
+                starterCode:
+`SELECT Department FROM Projects
+EXCEPT
+SELECT Department FROM Employees WHERE Salary<60000
+ORDER BY Department ASC;`,
+                expectedOutput: `[[\"Finance\"],[\"IT\"]]`
+            }
+        ];
+
+        // --- Auth gate & init ---
+        document.addEventListener('DOMContentLoaded', () => {
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+                } else {
+                    currentQuestion = 1;
+                }
+                initializePage();
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage();
+            });
+        }
+
+        function initializePage() {
+            showTab('theory');
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                    mode: "text/x-sqlite",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    readOnly: true
+                });
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "text/x-sqlite",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    matchBrackets: true,
+                    autoCloseBrackets: true,
+                    keyMap: "sublime",
+                    extraKeys: { "Ctrl-Enter": function(cm) { runCode(); } }
+                });
+
+                editorSetup.setValue(defaultSetupCode);
+                updateQuestion();
+                practiceTabInitialized = true;
+                Prism.highlightAll();
+            } else if (tabName === 'practice') {
+                if (editorSetup) setTimeout(() => editorSetup.refresh(), 1);
+                if (editorMain) setTimeout(() => editorMain.refresh(), 1);
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) return;
+
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            if (!question) return;
+
+            document.querySelector('.question-counter').innerHTML =
+                `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+
+            if (question.expectedOutput) {
+                try {
+                    const outputJson = JSON.parse(question.expectedOutput);
+                    let tableHtml = '<h5 class="font-semibold text-gray-700">Expected Output:</h5><div class="sql-table-container" style="max-height: 150px;"><table class="sql-output-table"><tbody>';
+                    outputJson.forEach(row => {
+                        tableHtml += '<tr>';
+                        row.forEach(cell => {
+                            tableHtml += `<td>${cell}</td>`;
+                        });
+                        tableHtml += '</tr>';
+                    });
+                    tableHtml += '</tbody></table></div>';
+                    document.getElementById('question-description').innerHTML += `<br><br>${tableHtml}`;
+                } catch (e) {
+                    document.getElementById('question-description').innerHTML +=
+                        `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+                }
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true;
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+            document.getElementById('code-output').innerHTML = 'Your query result will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard";
+                } else {
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return;
+            }
+            const userRef = db.collection('users').doc(currentUserId);
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length
+            };
+
+            currentUserProgress = newProgressData;
+            if (isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                const doc = await userRef.get();
+                let oldProgress = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length)
+                    ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                if (newCompletedQuestions > oldProgress) {
+                    const diff = newCompletedQuestions - oldProgress;
+                    progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                }
+
+                await userRef.update(progressUpdate);
+
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                } else {
+                    console.error("Error saving progress: ", error);
+                }
+            }
+        }
+
+        function renderSqlTable(columns, rows, outputDiv) {
+            let tableHtml = '<table class="sql-output-table"><thead><tr>';
+            columns.forEach(col => {
+                tableHtml += `<th>${col}</th>`;
+            });
+            tableHtml += '</tr></thead><tbody>';
+            rows.forEach(row => {
+                tableHtml += '<tr>';
+                row.forEach(cell => {
+                    tableHtml += `<td>${cell === null ? 'NULL' : escapeHtml(cell)}</td>`;
+                });
+                tableHtml += '</tr>';
+            });
+            tableHtml += '</tbody></table>';
+            outputDiv.innerHTML = tableHtml;
+        }
+
+        async function runCode() {
+            if (!editorMain) return;
+
+            const code = editorMain.getValue();
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing SQL Query...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code, language: 'sql' })
+                });
+
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+
+                const data = await response.json();
+                let isCorrect = false;
+
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">
+                        <span>Execution completed with SQL errors.</span>
+                    </div>`;
+                    outputDiv.innerHTML = `<div class="output-section-title">=== SQL ERROR ===</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+                    showToast("SQL Error! Check the console output.", "error");
+
+                } else if (data.rows) {
+                    renderSqlTable(data.columns, data.rows, outputDiv);
+
+                    const expected = question.expectedOutput.trim();
+                    const received = JSON.stringify(data.rows);
+
+                    if (expected && received === expected) {
+                        statusDiv.innerHTML = `<div class="execution-status success">
+                            <span>Correct Answer! Output matches.</span>
+                        </div>`;
+                        showToast("Correct! Progress saved.", "success");
+                        isCorrect = true;
+                    } else {
+                        statusDiv.innerHTML = `<div class="execution-status running">
+                            <span>Query ran, but output does not match.</span>
+                        </div>`;
+                        showToast("Output does not match. Try again!", "warning");
+                    }
+
+                } else {
+                    statusDiv.innerHTML = `<div class="execution-status success">
+                        <span>Command executed successfully!</span>
+                    </div>`;
+                    outputDiv.innerHTML = `<div class="output-section-title">=== STATUS ===</div><pre>${escapeHtml(data.stdout)}</pre>`;
+                }
+
+                if (isCorrect) {
+                    document.getElementById('next-button').disabled = false;
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true);
+                    } else {
+                        await saveProgress(currentQuestion + 1, false);
+                    }
+                }
+
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">
+                    <span>Failed to execute code</span>
+                </div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error");
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (typeof text === 'string' && text.includes('<table')) {
+                return text;
+            }
+            if (typeof text === 'string') {
+                return text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+            return String(text);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // base_layout handles Firebase bootstrap; we only manage UI switching here.
+        });
+    </script>
+{% endblock %}

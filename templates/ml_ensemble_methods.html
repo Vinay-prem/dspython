@@ -1,0 +1,777 @@
+{% extends "base_layout.html" %}
+
+{% block title %}DSPython - Ensemble Learning{% endblock %}
+
+{% block styles %}
+{{ super() }}
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-dracula.min.css" rel="stylesheet">
+
+<style>
+    /* Theory Content Styling */
+    #theory-content h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e5e7eb;
+    }
+    #theory-content h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content p {
+        font-size: 1rem;
+        color: #374151;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+    }
+    #theory-content ul, #theory-content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.25rem;
+        color: #374151;
+        list-style-position: outside;
+    }
+    #theory-content li {
+        padding-left: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    #theory-content ul li { list-style-type: disc; }
+    #theory-content ol li { list-style-type: decimal; }
+    #theory-content .definition-box {
+        background-color: #f9fafb;
+        border-left: 5px solid #6366f1;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    #theory-content .definition-box p {
+        color: #111827;
+        margin-bottom: 0.75rem;
+    }
+    #theory-content .definition-box > :last-child {
+        margin-bottom: 0;
+    }
+    #theory-content hr {
+        border-top: 1px solid #e5e7eb;
+        margin: 2.5rem 0;
+    }
+    #theory-content pre[class*="language-"] {
+        background: #282a36 !important;
+        color: #f8f8f2;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        overflow-x: auto;
+        font-size: 0.95rem;
+    }
+    #theory-content code {
+        font-family: 'Fira Code', 'Courier New', monospace;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <div class="lesson-header">
+            <h1>Ensemble Learning</h1>
+            <p>Combine multiple simple models to build powerful and robust algorithms like Random Forest and Gradient Boosting.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.48.02.96.02 1.44.02M12 3c.48.02.96.02 1.44.02M3 9h18M3 15h18" />
+                    </svg>
+                    Machine Learning
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Intermediate
+                </span>
+                <span class="lesson-stats span">
+                    <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                    75 min
+                </span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <div id="theory-content" class="tab-content">
+            <div class="content-section">
+                <h2>Topic 1: What is Ensemble Learning?</h2>
+                
+                <p><strong>Ensemble Learning</strong> is based on the "wisdom of the crowd" principle. Instead of relying on a single, complex model, an ensemble combines the predictions from several "weaker" (simpler) models to make a final, more accurate and robust prediction.</p>
+                <br> <center><img src="{{ url_for('static', filename='el.jpg') }}" width="90%" height="30%"></center>
+                    <br>
+                <p>A single model (like a deep Decision Tree) might be a brilliant expert who overfits. An ensemble is like a committee of diverse experts. Even if some are wrong, the majority vote (for classification) or their average opinion (for regression) is usually correct.</p>
+                
+                <div class="definition-box">
+                    <p><strong>Why use an Ensemble?</strong></p>
+                    
+                    <ul>
+                        <li><strong>Higher Accuracy:</strong> Ensembles almost always outperform any single model.</li>
+                        <li><strong>More Robust:</strong> They are less sensitive to noise and outliers in the data.</li>
+                        <li><strong>Reduces Overfitting:</strong> By combining many models, they "average out" the individual models' tendencies to overfit.</li>
+                    </ul>
+                </div>
+                
+                <h3>The Two Main Strategies:</h3>
+                <ol>
+                    <li><strong>Bagging (Parallel):</strong> Build many models independently on different subsets of data. (e.g., Random Forest)</li>
+                    <li><strong>Boosting (Sequential):</strong> Build models one after another, where each new model learns from the *mistakes* of the previous one. (e.g., Gradient Boosting)</li>
+                </ol>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 2: Bagging & Random Forest</h2>
+                <p><strong>Bagging</strong> stands for <strong>B</strong>ootstrap <strong>Agg</strong>regat<strong>ing</strong>.</p>
+                <ol>
+                    <li><strong>Bootstrap:</strong> Create many random samples (e.g., 100) of your training data. These samples are drawn *with replacement*, so one row of data might appear 3 times in one sample and 0 times in another.</li>
+                    <li><strong>Aggregate:</strong> Train one model (e.g., a Decision Tree) on each of the 100 samples.</li>
+                    <li><strong>Vote:</strong> To make a new prediction, you ask all 100 trees for their opinion. The final answer is the one that gets the most "votes."</li>
+                </ol>
+                
+                <h3>Random Forest: Bagging + Feature Randomness</h3>
+                <p>A **Random Forest** is the most popular Bagging model. It's an ensemble of Decision Trees with one extra trick:</p>
+                <p>When each tree is being built, at every split-point, it is only allowed to consider a *random subset of features*. For example, instead of checking all 4 Iris features, it might be forced to choose the best split from only 2 random features.</p>
+                <p>This "double randomness" (random samples + random features) makes the trees in the forest very different from each other. This **diversity** is the key to reducing overfitting and making the ensemble powerful.</p>
+                
+                <div class="definition-box">
+                    <p><strong>Key Concept: Reduces Variance</strong></p>
+                    <p>Bagging and Random Forests are fantastic at reducing **variance** (overfitting). A single Decision Tree will change wildly if you change a few data points. A Random Forest of 500 trees will barely change at all, making it very stable.</p>
+                </div>
+            </div>
+            
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 3: Boosting (AdaBoost & Gradient Boosting)</h2>
+                <p><strong>Boosting</strong> is a sequential process. Instead of models working in parallel, they work in a chain, with each model learning from the last one's failures.</p>
+                
+                <p><strong>Analogy: A Team of Specialists</strong></p>
+                <p>Imagine you're training for a test.
+                <ol>
+                    <li>You build a "weak" model (Model 1). It gets 70% of the questions right, but struggles with a specific topic.</li>
+                    <li>You build Model 2, but you tell it: "Pay *extra attention* to the questions Model 1 got wrong."</li>
+                    <li>Model 2 becomes a specialist in that topic.</li>
+                    <li>You build Model 3, telling it to focus on the questions that *both* Model 1 and Model 2 *still* get wrong.</li>
+                </ol>
+                <p>The final prediction is a "weighted vote" that gives more power to the models that performed best.</p>
+
+                <h3>Key Types of Boosting:</h3>
+                <ul>
+                    <li><strong>AdaBoost (Adaptive Boosting):</strong> The classic example. It re-weights the data points at each step, making the "hard" (misclassified) points "heavier" so the next model has to focus on them.</li>
+                    <li><strong>Gradient Boosting (GBM, XGBoost):</strong> A more modern and powerful version. Instead of re-weighting data, it trains the next model to predict the "residual error" (the amount by which the previous model was wrong). This is the foundation for state-of-the-art models like XGBoost and LightGBM.</li>
+                </ul>
+
+                <div class="definition-box">
+                    <p><strong>Key Concept: Reduces Bias</strong></p>
+                    <p>Boosting is fantastic at reducing **bias** (underfitting). By sequentially focusing on errors, it can build an incredibly strong, accurate "super-model" even from very simple "weak learners" (like trees with a depth of 1!).</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="content-section">
+                <h2>Topic 4: Key Parameters in `sklearn`</h2>
+                <p>When you use ensemble models, you'll see these parameters most often:</p>
+                
+                <pre><code class="language-python"># For Random Forest (Bagging)
+model = RandomForestClassifier(
+    # The number of trees in the forest.
+    # More is usually better, but takes longer. 100 is a good start.
+    n_estimators=100,
+    
+    # Pruning parameters to control the individual trees (like max_depth).
+    # This helps prevent overfitting of the *ensemble* itself.
+    max_depth=10,
+
+    # Sets the random_state for reproducible results.
+    random_state=42
+)
+
+# For Gradient Boosting (Boosting)
+model = GradientBoostingClassifier(
+    # The number of sequential models to build.
+    n_estimators=100,
+
+    # This is the most important tuning parameter!
+    # It controls how much each new model *corrects* the previous one.
+    # A small value (e.t., 0.01-0.1) requires more estimators but is more robust.
+    learning_rate=0.1,
+
+    # Controls the depth of the weak learners.
+    max_depth=3,
+    
+    random_state=42
+)
+</code></pre>
+            </div>
+        </div>
+
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <div class="practice-container max-w-7xl mx-auto">
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                    </div>
+                </div>
+
+                <div class="content-section bg-yellow-50 border border-yellow-300 p-4 rounded-lg mb-6 shadow-lg">
+                    <h3 class="text-lg font-semibold text-yellow-800">Upload Your Own CSV</h3>
+                    <p class="text-sm text-yellow-700 mt-1">Upload your own classification dataset to practice.</p>
+                    <input type="file" id="csv-upload" accept=".csv" class="mt-3 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                </div>
+
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">1. Data Loader (This defines `df`, `X_train`, `X_test`, `y_train`, `y_test`)</span>
+                    </div>
+                    <textarea id="code-input-setup"></textarea>
+                    
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg mt-4" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">2. Challenge Editor (Write your answer here)</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>
+    let editorSetup, editorMain;
+    let currentQuestion = 1;
+    let practiceTabInitialized = false;
+    let isTopicCompleted = false;
+    let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 };
+    let currentUserId = null;
+
+    const defaultSetupCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# Import individual model
+from sklearn.tree import DecisionTreeClassifier
+
+# Import Ensemble models
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import AdaBoostClassifier
+from sklearn.ensemble import GradientBoostingClassifier
+
+# --- Load and Prepare the Iris Dataset ---
+# Tree-based ensembles do not require scaling
+iris = load_iris()
+df = pd.DataFrame(data=iris.data, columns=iris.feature_names)
+df['target'] = iris.target
+df['species'] = df['target'].map({0: 'setosa', 1: 'versicolor', 2: 'virginica'})
+
+# --- Create Data Splits ---
+X = df[iris.feature_names].values
+y = df['target'].values
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+`;
+
+    const TOPIC_ID = 'ml_ensemble_learning';
+  const practiceQuestions = [
+    {
+        title: "Q1: Inspect the Full Dataset",
+        description: "The Iris dataset is loaded as `df`. Display the first 5 rows.",
+        starterCode: "# Hint: Use .head() on the 'df' DataFrame\nprint(df.head())",
+        expectedOutput: "sepal length (cm) sepal width (cm) petal length (cm) petal width (cm) target species\n0 5.1 3.5 1.4 0.2 0 setosa\n1 4.9 3.0 1.4 0.2 0 setosa\n2 4.7 3.2 1.3 0.2 0 setosa\n3 4.6 3.1 1.5 0.2 0 setosa\n4 5.0 3.6 1.4 0.2 0 setosa"
+    },
+    {
+        title: "Q2: Inspect Training Features",
+        description: "The unscaled training features are loaded as `X_train`. Display the first 5 rows.",
+        starterCode: "# Hint: Use array slicing to see the first few samples\nprint(X_train[:5])",
+        expectedOutput: "[[5.5 2.4 3.7 1. ]\n [6.3 2.8 5.1 1.5]\n [6.4 3.1 5.5 1.8]\n [6.6 3. 0. 4.4 1.4]\n [7.2 3.6 6.1 2.5]]"
+    },
+    {
+        title: "Q3: Check Data Shapes",
+        description: "Print the `.shape` of `X_train` and `y_train`.",
+        starterCode: "# Hint: Use .shape attribute on both arrays\nprint(f\"X_train shape: {X_train.shape}\")\nprint(f\"y_train shape: {y_train.shape}\")",
+        expectedOutput: "X_train shape: (105, 4)\ny_train shape: (105,)"
+    },
+    {
+        title: "Q4: Baseline: Pruned Decision Tree",
+        description: "Train a single `DecisionTreeClassifier` with `max_depth=3` and `random_state=42`. Check its accuracy on `X_test`.",
+        starterCode: "# Hint: Import DecisionTreeClassifier and accuracy_score first\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score\n\ntree_model = DecisionTreeClassifier(max_depth=3, random_state=42)\ntree_model.fit(X_train, y_train)\npreds = tree_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"Single Tree Accuracy: {acc:.4f}\")",
+        expectedOutput: "Single Tree Accuracy: 1.0000"
+    },
+    {
+        title: "Q5: Baseline: Overfit Decision Tree",
+        description: "Train a default (unpruned) `DecisionTreeClassifier` (`random_state=42`). This will overfit, but let's see its test accuracy.",
+        starterCode: "# Hint: Use DecisionTreeClassifier with default settings\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score\n\ntree_model = DecisionTreeClassifier(random_state=42)\ntree_model.fit(X_train, y_train)\npreds = tree_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"Overfit Tree Accuracy: {acc:.4f}\")",
+        expectedOutput: "Overfit Tree Accuracy: 1.0000"
+    },
+    {
+        title: "Q6: Random Forest (Small)",
+        description: "Train a `RandomForestClassifier` with `n_estimators=10` and `random_state=42`. Check its accuracy.",
+        starterCode: "# Hint: Try smaller number of trees to compare\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.metrics import accuracy_score\n\nrf_model = RandomForestClassifier(n_estimators=10, random_state=42)\nrf_model.fit(X_train, y_train)\npreds = rf_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"Random Forest (10) Accuracy: {acc:.4f}\")",
+        expectedOutput: "Random Forest (10) Accuracy: 1.0000"
+    },
+    {
+        title: "Q7: Random Forest (Large)",
+        description: "Train a `RandomForestClassifier` with `n_estimators=100` and `random_state=42`. Check its accuracy.",
+        starterCode: "# Hint: Use 100 trees to stabilize results\nrf_model = RandomForestClassifier(n_estimators=100, random_state=42)\nrf_model.fit(X_train, y_train)\npreds = rf_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"Random Forest (100) Accuracy: {acc:.4f}\")",
+        expectedOutput: "Random Forest (100) Accuracy: 1.0000"
+    },
+    {
+        title: "Q8: Random Forest Feature Importance",
+        description: "Get the `feature_importances_` from the 100-estimator Random Forest model you just trained.",
+        starterCode: "# Hint: Access feature_importances_ attribute\nrf_model = RandomForestClassifier(n_estimators=100, random_state=42)\nrf_model.fit(X_train, y_train)\nimportances = rf_model.feature_importances_\nprint(importances.round(4))",
+        expectedOutput: "[0.1119 0.0247 0.4353 0.4281]"
+    },
+    {
+        title: "Q9: Plot Feature Importances",
+        description: "Plot the feature importances from Q8 as a horizontal bar chart.",
+        starterCode: "# Hint: Use seaborn barplot for visualization\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\nrf_model = RandomForestClassifier(n_estimators=100, random_state=42)\nrf_model.fit(X_train, y_train)\nimportances = rf_model.feature_importances_\n\nsns.barplot(x=importances, y=iris.feature_names)\nplt.title('Random Forest Feature Importances')\nplt.show()",
+        type: "plot"
+    },
+    {
+        title: "Q10: Tune Random Forest (max_features)",
+        description: "Train a Random Forest with `n_estimators=100`, `max_features=2`, and `random_state=42`. Check accuracy.",
+        starterCode: "# Hint: Try limiting features used at each split\nrf_model = RandomForestClassifier(n_estimators=100, max_features=2, random_state=42)\nrf_model.fit(X_train, y_train)\npreds = rf_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"RF (max_features=2) Accuracy: {acc:.4f}\")",
+        expectedOutput: "RF (max_features=2) Accuracy: 1.0000"
+    },
+    {
+        title: "Q11: Tune Random Forest (max_depth)",
+        description: "Train a Random Forest with `n_estimators=100`, `max_depth=3`, and `random_state=42`. Check accuracy.",
+        starterCode: "# Hint: Limit the depth to avoid overfitting\nrf_model = RandomForestClassifier(n_estimators=100, max_depth=3, random_state=42)\nrf_model.fit(X_train, y_train)\npreds = rf_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"RF (max_depth=3) Accuracy: {acc:.4f}\")",
+        expectedOutput: "RF (max_depth=3) Accuracy: 1.0000"
+    },
+    {
+        title: "Q12: Import AdaBoost",
+        description: "Import the `AdaBoostClassifier` from `sklearn.ensemble`.",
+        starterCode: "# Hint: Import from sklearn.ensemble\nfrom sklearn.ensemble import AdaBoostClassifier\nprint(\"AdaBoost imported.\")",
+        expectedOutput: "AdaBoost imported."
+    },
+    {
+        title: "Q13: Train AdaBoost (50 estimators)",
+        description: "Train an `AdaBoostClassifier` with `n_estimators=50` and `random_state=42`. Check its accuracy.",
+        starterCode: "# Hint: Increase n_estimators for boosting\nada_model = AdaBoostClassifier(n_estimators=50, random_state=42)\nada_model.fit(X_train, y_train)\npreds = ada_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"AdaBoost (50) Accuracy: {acc:.4f}\")",
+        expectedOutput: "AdaBoost (50) Accuracy: 1.0000"
+    },
+    {
+        title: "Q14: Train AdaBoost (100 estimators)",
+        description: "Train an `AdaBoostClassifier` with `n_estimators=100` and `random_state=42`. Check its accuracy.",
+        starterCode: "# Hint: Try 100 weak learners for better stability\nada_model = AdaBoostClassifier(n_estimators=100, random_state=42)\nada_model.fit(X_train, y_train)\npreds = ada_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"AdaBoost (100) Accuracy: {acc:.4f}\")",
+        expectedOutput: "AdaBoost (100) Accuracy: 1.0000"
+    },
+    {
+        title: "Q15: Import Gradient Boosting",
+        description: "Import the `GradientBoostingClassifier` from `sklearn.ensemble`.",
+        starterCode: "# Hint: Import GradientBoostingClassifier\nfrom sklearn.ensemble import GradientBoostingClassifier\nprint(\"GradientBoosting imported.\")",
+        expectedOutput: "GradientBoosting imported."
+    },
+    {
+        title: "Q16: Train Gradient Boosting",
+        description: "Train a `GradientBoostingClassifier` with `n_estimators=100` and `random_state=42`. Check its accuracy.",
+        starterCode: "# Hint: Default learning_rate=0.1 usually works well\ngb_model = GradientBoostingClassifier(n_estimators=100, random_state=42)\ngb_model.fit(X_train, y_train)\npreds = gb_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"Gradient Boosting (100) Accuracy: {acc:.4f}\")",
+        expectedOutput: "Gradient Boosting (100) Accuracy: 1.0000"
+    },
+    {
+        title: "Q17: Tune Gradient Boosting (learning_rate)",
+        description: "Train a `GradientBoostingClassifier` with `learning_rate=0.01`, `n_estimators=100`, and `random_state=42`. Check accuracy.",
+        starterCode: "# Hint: Lower learning_rate makes model learn slower but steadier\ngb_model = GradientBoostingClassifier(learning_rate=0.01, n_estimators=100, random_state=42)\ngb_model.fit(X_train, y_train)\npreds = gb_model.predict(X_test)\nacc = accuracy_score(y_test, preds)\nprint(f\"GB (lr=0.01) Accuracy: {acc:.4f}\")",
+        expectedOutput: "GB (lr=0.01) Accuracy: 1.0000"
+    },
+    {
+        title: "Q18: Predict on New Data (Setosa)",
+        description: "Use the `RandomForestClassifier` from Q7 to predict the class for a new flower: `[[5.1, 3.5, 1.4, 0.2]]`.",
+        starterCode: "# Hint: Make sure model is trained before predicting\nrf_model = RandomForestClassifier(n_estimators=100, random_state=42)\nrf_model.fit(X_train, y_train)\n\nnew_flower = [[5.1, 3.5, 1.4, 0.2]]\npred = rf_model.predict(new_flower)\nprint(f\"Prediction: {pred}\")",
+        expectedOutput: "Prediction: [0]"
+    },
+    {
+        title: "Q19: Predict on New Data (Virginica)",
+        description: "Use the same Q7 model to predict the class for: `[[6.7, 3.0, 5.2, 2.3]]`.",
+        starterCode: "# Hint: Use the trained RandomForest model\nrf_model = RandomForestClassifier(n_estimators=100, random_state=42)\nrf_model.fit(X_train, y_train)\n\nnew_flower = [[6.7, 3.0, 5.2, 2.3]]\npred = rf_model.predict(new_flower)\nprint(f\"Prediction: {pred}\")",
+        expectedOutput: "Prediction: [2]"
+    },
+    {
+        title: "Q20: Free Practice (Upload)",
+        description: "Upload your own CSV. Then, train a Random Forest and a Gradient Boosting model. Tune parameters to get best accuracy.",
+        starterCode: "# Hint:\n# 1. Upload your dataset (df)\n# 2. Split into X (features) and y (target)\n# 3. Train-test split using random_state=42\n# 4. Train RandomForestClassifier and GradientBoostingClassifier\n# 5. Compare accuracies\n\n# Example structure:\n# rf_model = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)\n# gb_model = GradientBoostingClassifier(n_estimators=100, learning_rate=0.05, random_state=42)\n\nprint('Upload CSV and modify column name.')",
+        expectedOutput: "Upload CSV and modify column name."
+    }
+];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) {
+                currentUserId = user.uid;
+                loadUserProgress(user.uid);
+            } else {
+                initializePage();
+            }
+        });
+
+        const fileInput = document.getElementById('csv-upload');
+        fileInput?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && (file.type === "text/csv" || file.name.endsWith('.csv'))) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const csv = ev.target.result;
+                    const newCode = `import pandas as pd
+import numpy as np
+from io import StringIO
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier, GradientBoostingClassifier
+
+# --- User Uploaded CSV ---
+csv_data = """${csv}"""
+try:
+    df = pd.read_csv(StringIO(csv_data))
+    # Clear the other DataFrames
+    X_train, X_test, y_train, y_test = None, None, None, None
+    print("CSV loaded successfully. 'df' is ready.")
+    print(df.head())
+except Exception as e:
+    print(f"Error loading CSV: {e}")
+`;
+                    editorSetup?.setValue(newCode);
+                    showToast("CSV loaded into Data Loader!", "success");
+                };
+                reader.readAsText(file);
+            } else if (file) {
+                showToast("Please upload a .csv file.", "error");
+            }
+        });
+    });
+
+    function loadUserProgress(uid) {
+        db.collection('users').doc(uid).get().then(doc => {
+            if (doc.exists) {
+                const prog = doc.data().progress?.[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                currentUserProgress = prog;
+                currentQuestion = prog.currentQuestion || 1;
+                isTopicCompleted = prog.completed || false;
+                currentUserProgress.totalQuestions = practiceQuestions.length;
+            }
+            initializePage();
+        }).catch(() => initializePage());
+    }
+
+    function initializePage() {
+        showTab('theory');
+        Prism.highlightAll();
+    }
+
+    function showTab(tab) {
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
+        document.getElementById(`${tab}-tab`).classList.add('active');
+        document.getElementById(`${tab}-content`).style.display = 'block';
+
+        if (tab === 'practice' && !practiceTabInitialized) {
+            editorSetup = CodeMirror.fromTextArea(document.getElementById('code-input-setup'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true
+            });
+            editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                mode: "python", theme: "dracula", lineNumbers: true, indentUnit: 4,
+                matchBrackets: true, autoCloseBrackets: true, keyMap: "sublime",
+                extraKeys: { "Ctrl-Enter": () => runCode() }
+            });
+            editorSetup.setValue(defaultSetupCode);
+            practiceTabInitialized = true;
+            updateQuestion();
+        } else if (tab === 'practice') {
+            setTimeout(() => { editorSetup?.refresh(); editorMain?.refresh(); }, 1);
+        }
+        
+        if (tab === 'theory') {
+            Prism.highlightAll();
+        }
+    }
+
+    function updateQuestion() {
+        if (!practiceTabInitialized) return;
+        const q = practiceQuestions[currentQuestion - 1];
+        if (!q) {
+            console.error("Question not found for index:", currentQuestion - 1);
+            return;
+        }
+        
+        document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+        document.getElementById('question-title').innerHTML = q.title;
+        let desc = q.description;
+        
+        if (q.expectedOutput && q.expectedOutput === "Upload CSV and modify column name.") {
+             desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">The output will depend on your CSV file.</p>`;
+        } else if (q.expectedOutput) {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${q.expectedOutput}</code></pre>`;
+        } else if (q.type === 'plot') {
+            desc += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><p class="text-gray-600">A plot should appear in the output console.</p>`;
+        }
+        
+        document.getElementById('question-description').innerHTML = desc;
+        editorMain?.setValue(q.starterCode);
+
+        const solved = (currentQuestion < currentUserProgress.currentQuestion) || isTopicCompleted;
+        document.getElementById('next-button').disabled = !solved;
+        document.getElementById('prev-button').disabled = currentQuestion === 1;
+
+        if (currentQuestion === practiceQuestions.length) {
+            document.getElementById('next-button').textContent = isTopicCompleted ? "Finish & Go to Dashboard" : "Finish";
+            document.getElementById('next-button').disabled = !isTopicCompleted;
+        } else {
+            document.getElementById('next-button').textContent = "Next Question";
+        }
+
+        document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+        document.getElementById('execution-status').innerHTML = '';
+        Prism.highlightAll();
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < practiceQuestions.length) {
+            currentQuestion++;
+            updateQuestion();
+        } else if (isTopicCompleted) {
+            window.location.href = "/dashboard";
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 1) {
+            currentQuestion--;
+            updateQuestion();
+        }
+    }
+
+    async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+        if (!currentUserId) {
+            console.log("User not logged in. Cannot save progress.");
+            return;
+        }
+        
+        const newProgressData = {
+            currentQuestion: questionNumToSave,
+            completed: isCompletingTopic,
+            totalQuestions: practiceQuestions.length
+        };
+        
+        currentUserProgress = newProgressData;
+        if (isCompletingTopic) isTopicCompleted = true;
+        
+        const userRef = db.collection('users').doc(currentUserId);
+
+        try {
+            let progressUpdate = {};
+            progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+            const doc = await userRef.get();
+            let oldProgress = 0;
+            let currentTotalScore = 0;
+
+            if (doc.exists) {
+                const userData = doc.data();
+                currentTotalScore = userData.totalQuestionsCompleted || 0;
+                
+                const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                if (topicProg && typeof topicProg === 'object') {
+                    oldProgress = topicProg.currentQuestion - 1 || 0;
+                } else if (topicProg === true) {
+                    oldProgress = practiceQuestions.length;
+                }
+            }
+            
+            let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+            if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+            if (newCompletedQuestions > oldProgress) {
+                 let diff = newCompletedQuestions - oldProgress;
+                 progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                 console.log(`Incrementing total score by: ${diff}`);
+            }
+
+            await userRef.update(progressUpdate);
+            console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+            if (isCompletingTopic) {
+                const nextBtn = document.getElementById('next-button');
+                nextBtn.textContent = "Finish & Go to Dashboard";
+                nextBtn.disabled = false;
+                nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+            }
+
+        } catch (error) {
+            if (error.code === 'not-found' && currentUserId) {
+                let newCompletedQs = (newProgressData.currentQuestion > practiceQuestions.length) ? practiceQuestions.length : (newProgressData.currentQuestion - 1);
+                if (isCompletingTopic) newCompletedQs = practiceQuestions.length;
+
+                await userRef.set({
+                    name: firebase.auth().currentUser.displayName,
+                    email: firebase.auth().currentUser.email,
+                    photoURL: firebase.auth().currentUser.photoURL,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    progress: { [TOPIC_ID]: newProgressData },
+                    totalQuestionsCompleted: newCompletedQs
+                });
+                console.log("User doc created and progress saved.");
+            } else {
+                console.error("Error saving progress: ", error);
+            }
+        }
+    }
+
+    async function runCode() {
+        if (!editorSetup || !editorMain) return;
+        const code = editorSetup.getValue() + "\n\n# --- Your Code ---\n" + editorMain.getValue();
+        const output = document.getElementById('code-output');
+        const status = document.getElementById('execution-status');
+        const btn = document.getElementById('run-button');
+        const nextBtn = document.getElementById('next-button');
+        
+        btn.disabled = true;
+        status.innerHTML = `<div class="execution-status running"><svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Executing...</span></div>`;
+        output.innerHTML = '';
+
+        try {
+            const res = await fetch('/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+            if (!res.ok) throw new Error(`Server error: ${res.statusText}`);
+            const data = await res.json();
+            const q = practiceQuestions[currentQuestion - 1];
+
+            let isCorrect = false;
+            
+            const cleanStr = (s) => {
+                if (typeof s !== 'string') return '';
+                // Standardize floats to 4 decimals for comparison
+                s = s.replace(/(\.\d{4})\d+/g, '$1');
+                return s.trim().replace(/\.0/g, '').replace(/\s+/g, ' ').replace(/\[ /g, '[');
+            }
+
+            const expected = cleanStr(q.expectedOutput || '');
+            const received = cleanStr(data.stdout || '');
+
+            if (data.stderr) {
+                status.innerHTML = `<div class="execution-status error">Error</div>`;
+                showToast("Error in code. Check console.", "error");
+            } else if (q.type === 'plot') {
+                if (data.images && data.images.length > 0) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Plot generated!</div>`;
+                    showToast("Correct! Plot shown.", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">No plot found.</div>`;
+                    showToast("Did you call plt.show()?", "warning");
+                }
+            } else if (q.expectedOutput === "Upload CSV and modify column name.") {
+                isCorrect = true;
+                status.innerHTML = `<div class="execution-status success">Code executed.</div>`;
+                showToast("Code ran successfully.", "success");
+            } else {
+                if (expected && received.includes(expected)) {
+                    isCorrect = true;
+                    status.innerHTML = `<div class="execution-status success">Correct!</div>`;
+                    showToast("Correct!", "success");
+                } else {
+                    status.innerHTML = `<div class="execution-status running">Output mismatch.</div>`;
+                    showToast("Output doesn't match. Try again.", "warning");
+                }
+            }
+
+            if (isCorrect) {
+                nextBtn.disabled = false;
+                if (currentQuestion === practiceQuestions.length) {
+                    await saveProgress(currentQuestion, true);
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    if (currentQuestion >= currentUserProgress.currentQuestion) {
+                        await saveProgress(currentQuestion + 1, false);
+                    }
+                }
+            }
+
+            if (data.stdout) output.innerHTML += `<div class="output-section-title">STDOUT</div><pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+            if (data.stderr) output.innerHTML += `<div class="output-section-title">STDERR</div><pre class="error-text">${escapeHtml(data.stderr)}</pre>`;
+            if (data.images?.length) {
+                output.innerHTML += `<div class="output-section-title">PLOTS</div>`;
+                data.images.forEach(img => output.innerHTML += `<img src="data:image/png;base64,${img}" class="plot-output">`);
+            }
+            if (!data.stdout && !data.stderr && !data.images?.length) {
+                output.innerHTML = '<div class="output-section-title">No output produced.</div>';
+            }
+
+        } catch (e) {
+            status.innerHTML = `<div class="execution-status error">Failed</div>`;
+            output.innerHTML = `<pre class="error-text">Network or Server Error: ${e.message}</pre>`;
+            showToast("Failed to run code. Check connection.", "error");
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    function escapeHtml(t) {
+        if (typeof t !== 'string') return t;
+        if (t.includes('<table')) {
+             return t.replace(/<(?!\/?(table|tr|th|td|thead|tbody|p|b|i|strong|em|div|span|br)\b)[^>]+>/gi, '');
+        }
+        return t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+</script>
+{% endblock %}

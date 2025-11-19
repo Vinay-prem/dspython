@@ -1,0 +1,899 @@
+<!-- KOTTA: Master template ni vaadukondi -->
+{% extends "base_layout.html" %}
+
+<!-- KOTTA: Page Title ni set cheyandi -->
+{% block title %}DSPython - Functions{% endblock %}
+
+<!-- KOTTA: Lesson content ni ee block lo pettandi -->
+{% block content %}
+<main class="flex-1 transition-all duration-300 p-6 md:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Lesson Header -->
+        <div class="lesson-header">
+            <h1>Functions</h1>
+            <p>Master the art of reusable code by creating and calling functions.</p>
+            <div class="flex justify-center gap-4 flex-wrap"> <!-- Responsive flex-wrap -->
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>Python Basics</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Beginner</span>
+                <span class="lesson-stats span"><svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>40 min</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" id="theory-tab" onclick="showTab('theory')">Theory & Concepts</button>
+            <button class="tab-button" id="practice-tab" onclick="showTab('practice')">Code Practice</button>
+        </div>
+
+        <!-- **** START THEORY CONTENT **** -->
+    <div id="theory-content" class="tab-content" style="font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 0px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    
+    <!-- Topic 1: What is a Function? -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #4CAF50; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #2E7D32; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E8F5E8; padding-bottom: 10px;">🎯 Topic 1: What is a Function?</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">A function is a <strong>reusable block of code</strong> that performs a specific task. You define a function once and then "call" it (use it) as many times as you need. Functions help organize code, reduce repetition, and make programs easier to understand.</p>
+        
+        <div style="text-align: center; margin: 25px 0;">
+        </div>
+        
+        <div class="definition-box" style="background: linear-gradient(135deg, #E8F5E8, #C8E6C9); padding: 20px; border-radius: 10px; border: 2px dashed #4CAF50; margin: 20px 0;">
+            <h4 style="color: #2E7D32; margin-bottom: 15px; font-size: 18px;">📝 Function Syntax:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">function_name</span>():<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code to run</span>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Basic Function</h4>
+            <div style="color: #6a9955;"># 1. Define the function</div>
+            <div>
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">greet_user</span>():
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Hello, Vinay!"</span>)
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">"Welcome to DSPython."</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># 2. Call the function to make it run</div>
+            <div>
+                <span style="color: #dcdcaa;">greet_user</span>()
+            </div>
+            <div>
+                <span style="color: #dcdcaa;">greet_user</span>() <span style="color: #6a9955;"># You can call it multiple times</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># Hello, Vinay!</div>
+            <div style="color: #6a9955;"># Welcome to DSPython.</div>
+            <div style="color: #6a9955;"># Hello, Vinay!</div>
+            <div style="color: #6a9955;"># Welcome to DSPython.</div>
+        </div>
+        
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #FF9800;">
+            <h4 style="color: #E65100; margin-bottom: 10px;">💡 Key Points:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li>Functions are defined using the <code style="background: #FFECB3; padding: 2px 6px; border-radius: 3px; color: #E65100;">def</code> keyword</li>
+                <li>Function names should be descriptive and follow snake_case</li>
+                <li>Functions must be called using parentheses: <code>function_name()</code></li>
+                <li>Code inside function must be indented (4 spaces)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Topic 2: Parameters and Arguments -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #2196F3; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #1976D2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #E3F2FD; padding-bottom: 10px;">🔧 Topic 2: Parameters and Arguments</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">You can pass data into functions to make them more flexible. This data is called a <strong>parameter</strong> (when defining the function) or an <strong>argument</strong> (when calling the function). Parameters act as placeholders for the actual values.</p>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #BBDEFB;">
+            <h4 style="color: #1565C0; margin-bottom: 15px;">📖 Definitions:</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">Parameter:</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Variable in the function definition (placeholder)</p>
+                </div>
+                <div style="background: #BBDEFB; padding: 15px; border-radius: 8px;">
+                    <strong style="color: #0D47A1;">Argument:</strong>
+                    <p style="margin: 8px 0 0 0; color: #555;">Actual value passed when calling the function</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Parameters in Action</h4>
+            <div style="color: #6a9955;"># 'name' is a parameter (placeholder)</div>
+            <div>
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">greet</span>(<span style="color: #9cdcfe;">name</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Hello, {name}!"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># "Vinay" and "Priya" are arguments (actual values)</div>
+            <div>
+                <span style="color: #dcdcaa;">greet</span>(<span style="color: #ce9178;">"Vinay"</span>)
+            </div>
+            <div>
+                <span style="color: #dcdcaa;">greet</span>(<span style="color: #ce9178;">"Priya"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Multiple parameters</div>
+            <div>
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">introduce</span>(<span style="color: #9cdcfe;">name</span>, <span style="color: #9cdcfe;">age</span>, <span style="color: #9cdcfe;">city</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Hi, I'm {name}, {age} years old from {city}."</span>)
+            </div>
+            <br>
+            <div>
+                <span style="color: #dcdcaa;">introduce</span>(<span style="color: #ce9178;">"Vinay"</span>, <span style="color: #b5cea8;">25</span>, <span style="color: #ce9178;">"Hyderabad"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># Hello, Vinay!</div>
+            <div style="color: #6a9955;"># Hello, Priya!</div>
+            <div style="color: #6a9955;"># Hi, I'm Vinay, 25 years old from Hyderabad.</div>
+        </div>
+        
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #9C27B0;">
+            <h4 style="color: #7B1FA2; margin-bottom: 10px;">🎯 Try It Yourself:</h4>
+            <p style="color: #555;">Create a function that takes two numbers and prints their calculation:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">calculate_numbers</span>(<span style="color: #9cdcfe;">a</span>, <span style="color: #9cdcfe;">b</span>):<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{a} + {b} = {a + b}"</span>)<br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{a} * {b} = {a * b}"</span>)<br>
+                <br>
+                <span style="color: #dcdcaa;">calculate_numbers</span>(<span style="color: #b5cea8;">8</span>, <span style="color: #b5cea8;">3</span>)<br>
+                <span style="color: #dcdcaa;">calculate_numbers</span>(<span style="color: #b5cea8;">12</span>, <span style="color: #b5cea8;">4</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 3: The return Statement -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #FF9800; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #F57C00; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #FFF3E0; padding-bottom: 10px;">🔄 Topic 3: The <code style="background: #FFE0B2; padding: 2px 8px; border-radius: 4px; color: #E65100;">return</code> Statement</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">Functions can also send data <em>back</em> to you. The <code class="highlight-word" style="background: #FFE0B2; padding: 2px 8px; border-radius: 4px; font-weight: bold; color: #E65100;">return</code> keyword is used to send a value back from the function. When <code>return</code> is executed, the function stops immediately.</p>
+        
+        <div style="background: #FFF3E0; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #FFCC80;">
+            <h4 style="color: #E65100; margin-bottom: 15px;">⚡ Important Rules:</h4>
+            <ul style="color: #555; margin-left: 20px;">
+                <li><code>return</code> sends data back to where the function was called</li>
+                <li>Function execution stops immediately after <code>return</code></li>
+                <li>You can store return values in variables for later use</li>
+                <li>Functions without <code>return</code> automatically return <code>None</code></li>
+            </ul>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Return Values</h4>
+            <div style="color: #6a9955;"># Function that calculates and returns a value</div>
+            <div>
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">add_numbers</span>(<span style="color: #9cdcfe;">num1</span>, <span style="color: #9cdcfe;">num2</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #9cdcfe;">total</span> = <span style="color: #9cdcfe;">num1</span> + <span style="color: #9cdcfe;">num2</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">return</span> <span style="color: #9cdcfe;">total</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Function with direct return</div>
+            <div>
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">multiply_numbers</span>(<span style="color: #9cdcfe;">num1</span>, <span style="color: #9cdcfe;">num2</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">return</span> <span style="color: #9cdcfe;">num1</span> * <span style="color: #9cdcfe;">num2</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Function with conditional return</div>
+            <div>
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">check_even</span>(<span style="color: #9cdcfe;">number</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">number</span> % <span style="color: #b5cea8;">2</span> == <span style="color: #b5cea8;">0</span>:
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">return</span> <span style="color: #569cd6;">True</span>
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">else</span>:
+            </div>
+            <div style="margin-left: 40px;">
+                <span style="color: #569cd6;">return</span> <span style="color: #569cd6;">False</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Using return values</div>
+            <div>
+                <span style="color: #9cdcfe;">sum_result</span> = <span style="color: #dcdcaa;">add_numbers</span>(<span style="color: #b5cea8;">5</span>, <span style="color: #b5cea8;">3</span>)
+            </div>
+            <div>
+                <span style="color: #9cdcfe;">product_result</span> = <span style="color: #dcdcaa;">multiply_numbers</span>(<span style="color: #b5cea8;">4</span>, <span style="color: #b5cea8;">7</span>)
+            </div>
+            <div>
+                <span style="color: #9cdcfe;">is_even</span> = <span style="color: #dcdcaa;">check_even</span>(<span style="color: #b5cea8;">10</span>)
+            </div>
+            <br>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Sum: {sum_result}"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Product: {product_result}"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Is 10 even? {is_even}"</span>)
+            </div>
+            <div>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Direct usage: {add_numbers(10, 20)}"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># Sum: 8</div>
+            <div style="color: #6a9955;"># Product: 28</div>
+            <div style="color: #6a9955;"># Is 10 even? True</div>
+            <div style="color: #6a9955;"># Direct usage: 30</div>
+        </div>
+        
+        <div style="background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4CAF50;">
+            <h4 style="color: #2E7D32; margin-bottom: 10px;">💪 Practice Exercise:</h4>
+            <p style="color: #555;">Create a function that calculates area and perimeter of rectangle:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">rectangle_info</span>(<span style="color: #9cdcfe;">length</span>, <span style="color: #9cdcfe;">width</span>):<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">area</span> = <span style="color: #9cdcfe;">length</span> * <span style="color: #9cdcfe;">width</span><br>
+                <span style="margin-left: 20px; color: #9cdcfe;">perimeter</span> = <span style="color: #b5cea8;">2</span> * (<span style="color: #9cdcfe;">length</span> + <span style="color: #9cdcfe;">width</span>)<br>
+                <span style="margin-left: 20px; color: #569cd6;">return</span> <span style="color: #9cdcfe;">area</span>, <span style="color: #9cdcfe;">perimeter</span>  <span style="color: #6a9955;"># Returns multiple values</span><br>
+                <br>
+                <span style="color: #6a9955;"># Test your function</span><br>
+                <span style="color: #9cdcfe;">area</span>, <span style="color: #9cdcfe;">perimeter</span> = <span style="color: #dcdcaa;">rectangle_info</span>(<span style="color: #b5cea8;">5</span>, <span style="color: #b5cea8;">3</span>)<br>
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Area: {area}, Perimeter: {perimeter}"</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic 4: Default Parameters -->
+    <div class="content-section" style="background: white; padding: 30px; margin: 25px 0; border-radius: 12px; border-left: 6px solid #9C27B0; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+        <h2 style="color: #7B1FA2; font-size: 28px; margin-bottom: 20px; border-bottom: 2px solid #F3E5F5; padding-bottom: 10px;">⚡ Topic 4: Default Parameters</h2>
+        <p style="font-size: 17px; margin-bottom: 20px; color: #555;">You can provide a <strong>default value</strong> for a parameter, making it optional when the function is called. If no argument is provided for that parameter, the default value is used automatically.</p>
+        
+        <div style="background: #F3E5F5; padding: 20px; border-radius: 10px; margin: 20px 0; border: 2px solid #E1BEE7;">
+            <h4 style="color: #7B1FA2; margin-bottom: 15px;">📋 Syntax Rule:</h4>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">function_name</span>(<span style="color: #9cdcfe;">parameter</span>=<span style="color: #9cdcfe;">default_value</span>):<br>
+                <span style="color: #6a9955;">&nbsp;&nbsp;&nbsp;&nbsp;# code to run</span>
+            </div>
+            <p style="color: #555; margin-top: 10px;"><strong>Important:</strong> Required parameters must come before default parameters in function definition.</p>
+        </div>
+        
+        <div style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 10px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); font-family: 'Consolas', monospace;">
+            <h4 style="color: #569cd6; margin-bottom: 15px; font-size: 18px; border-bottom: 1px solid #444; padding-bottom: 8px;">💻 Example: Default Parameters in Action</h4>
+            <div style="color: #6a9955;"># 'name' has default value "User"</div>
+            <div>
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">greet</span>(<span style="color: #9cdcfe;">name</span>=<span style="color: #ce9178;">"User"</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Hello, {name}!"</span>)
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Different calling methods</div>
+            <div>
+                <span style="color: #dcdcaa;">greet</span>(<span style="color: #ce9178;">"Vinay"</span>)        <span style="color: #6a9955;"># Uses provided argument</span>
+            </div>
+            <div>
+                <span style="color: #dcdcaa;">greet</span>()               <span style="color: #6a9955;"># Uses default value</span>
+            </div>
+            <div>
+                <span style="color: #dcdcaa;">greet</span>(<span style="color: #9cdcfe;">name</span>=<span style="color: #ce9178;">"Priya"</span>)   <span style="color: #6a9955;"># Explicit parameter naming</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Multiple default parameters</div>
+            <div>
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">create_profile</span>(<span style="color: #9cdcfe;">name</span>=<span style="color: #ce9178;">"Unknown"</span>, <span style="color: #9cdcfe;">age</span>=<span style="color: #b5cea8;">0</span>, <span style="color: #9cdcfe;">city</span>=<span style="color: #ce9178;">"Unknown"</span>):
+            </div>
+            <div style="margin-left: 20px;">
+                <span style="color: #569cd6;">print</span>(<span style="color: #ce9178;">f"Name: {name}, Age: {age}, City: {city}"</span>)
+            </div>
+            <br>
+            <div>
+                <span style="color: #dcdcaa;">create_profile</span>()                           <span style="color: #6a9955;"># All defaults</span>
+            </div>
+            <div>
+                <span style="color: #dcdcaa;">create_profile</span>(<span style="color: #ce9178;">"Amit"</span>)                     <span style="color: #6a9955;"># Only name provided</span>
+            </div>
+            <div>
+                <span style="color: #dcdcaa;">create_profile</span>(<span style="color: #ce9178;">"Priya"</span>, <span style="color: #b5cea8;">25</span>)                <span style="color: #6a9955;"># Name and age</span>
+            </div>
+            <div>
+                <span style="color: #dcdcaa;">create_profile</span>(<span style="color: #9cdcfe;">city</span>=<span style="color: #ce9178;">"Mumbai"</span>, <span style="color: #9cdcfe;">name</span>=<span style="color: #ce9178;">"Raj"</span>)  <span style="color: #6a9955;"># Named arguments</span>
+            </div>
+            <br>
+            <div style="color: #6a9955;"># Output:</div>
+            <div style="color: #6a9955;"># Hello, Vinay!</div>
+            <div style="color: #6a9955;"># Hello, User!</div>
+            <div style="color: #6a9955;"># Hello, Priya!</div>
+            <div style="color: #6a9955;"># Name: Unknown, Age: 0, City: Unknown</div>
+            <div style="color: #6a9955;"># Name: Amit, Age: 0, City: Unknown</div>
+            <div style="color: #6a9955;"># Name: Priya, Age: 25, City: Unknown</div>
+            <div style="color: #6a9955;"># Name: Raj, Age: 0, City: Mumbai</div>
+        </div>
+        
+        <div style="background: #E3F2FD; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196F3;">
+            <h4 style="color: #1565C0; margin-bottom: 10px;">🚀 Advanced Example:</h4>
+            <p style="color: #555;">Create a student grading system with defaults:</p>
+            <div style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace;">
+                <span style="color: #569cd6;">def</span> <span style="color: #dcdcaa;">student_report</span>(<span style="color: #9cdcfe;">name</span>=<span style="color: #ce9178;">"Student"</span>, <span style="color: #9cdcfe;">marks</span>=<span style="color: #b5cea8;">0</span>, <span style="color: #9cdcfe;">subject</span>=<span style="color: #ce9178;">"Python"</span>):<br>
+                <span style="margin-left: 20px; color: #9cdcfe;">grade</span> = <span style="color: #ce9178;">"A"</span> <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">marks</span> >= <span style="color: #b5cea8;">90</span> <span style="color: #569cd6;">else</span> <span style="color: #ce9178;">"B"</span> <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">marks</span> >= <span style="color: #b5cea8;">75</span> <span style="color: #569cd6;">else</span> <span style="color: #ce9178;">"C"</span> <span style="color: #569cd6;">if</span> <span style="color: #9cdcfe;">marks</span> >= <span style="color: #b5cea8;">50</span> <span style="color: #569cd6;">else</span> <span style="color: #ce9178;">"F"</span><br>
+                <span style="margin-left: 20px; color: #569cd6;">print</span>(<span style="color: #ce9178;">f"{name} scored {marks} in {subject} - Grade: {grade}"</span>)<br>
+                <br>
+                <span style="color: #6a9955;"># Test different scenarios</span><br>
+                <span style="color: #dcdcaa;">student_report</span>(<span style="color: #ce9178;">"Vinay"</span>, <span style="color: #b5cea8;">95</span>, <span style="color: #ce9178;">"Math"</span>)<br>
+                <span style="color: #dcdcaa;">student_report</span>(<span style="color: #ce9178;">"Priya"</span>, <span style="color: #b5cea8;">82</span>)<br>
+                <span style="color: #dcdcaa;">student_report</span>()<br>
+                <span style="color: #dcdcaa;">student_report</span>(<span style="color: #9cdcfe;">marks</span>=<span style="color: #b5cea8;">45</span>, <span style="color: #9cdcfe;">name</span>=<span style="color: #ce9178;">"Amit"</span>)
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- **** END THEORY CONTENT **** -->
+
+
+        <!-- **** START PRACTICE CONTENT **** -->
+        <div id="practice-content" class="tab-content" style="display:none;">
+            <!-- KOTTA: Top-to-Bottom Layout -->
+            <div class="practice-container max-w-7xl mx-auto">
+                
+                <!-- KOTTA: QUESTION AND INFO BLOCK -->
+                <div class="content-section bg-white shadow-xl rounded-lg mb-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Practice Question</h2>
+                    <div class="question-counter">Question <span id="current-question">1</span> of 20</div>
+                    <div class="question-info">
+                        <h4 id="question-title">Loading Question...</h4>
+                        <p id="question-description">Please wait while we load your progress...</p>
+                        <!-- MARPU: Solution button teesivesanu -->
+                    </div>
+                </div>
+
+                <!-- KOTTA: EDITOR AND OUTPUT BLOCKS (Full Width) -->
+                <div class="content-section bg-white shadow-xl rounded-lg flex flex-col p-0">
+                    <!-- MARPU: Okka editor matrame -->
+                    <div class="flex justify-between items-center bg-gray-700 p-2 rounded-t-lg" style="background-color: #282a36; border: 1px solid #44475a; border-bottom: none; border-radius: 6px 6px 0 0;">
+                        <span class="text-sm font-medium text-gray-300 ml-3">Practice Editor</span>
+                        <button class="run-button" onclick="runCode()" id="run-button">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                            <span>Run Code</span>
+                        </button>
+                    </div>
+                    <textarea id="code-input-main"></textarea>
+                    
+                    <div id="execution-status" class="mt-4 px-4"></div>
+                    
+                    <h2 class="text-xl font-semibold text-gray-700 mt-6 px-4">Output Console</h2>
+                    <div id="code-output" class="flex-grow mx-4 mb-4">
+                        Your code output will appear here after execution.
+                    </div>
+
+                    <!-- Nav buttons kinda, full-width -->
+                    <div class="question-nav content-section mt-6">
+                        <button class="nav-button" id="prev-button" onclick="prevQuestion()" disabled>Previous</button>
+                        <button class="nav-button" id="next-button" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- **** END PRACTICE CONTENT **** -->
+    </div>
+</main>
+{% endblock %}
+
+<!-- KOTTA: Page-specific scripts -->
+{% block scripts %}
+    <!-- Base layout scripts (Login/Logout) ni include cheyandi -->
+    {{ super() }}
+
+    <!-- KOTTA: Ee page ki matrame CodeMirror scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/comment/comment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/keymap/sublime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+    <!-- KOTTA: Ee page yokka practice logic (Gating & Persistence) -->
+    <script>
+        let editorMain;
+        let currentQuestion = 1; // Default gā 1 daggara start
+        let practiceTabInitialized = false;
+        let isTopicCompleted = false; // Ee topic poorthi ayyinda?
+        let currentUserProgress = { currentQuestion: 1, completed: false, totalQuestions: 20 }; // KOTTA: Default object
+        let currentUserId = null; // User ID
+
+        // Ee page ki unna questions
+        const TOPIC_ID = 'functions'; // Ee topic ID ni Firebase lo save chestam
+        const practiceQuestions = [
+            // ---------- 10 MEDIUM QUESTIONS (KOTTA STARTER CODE) ----------
+            {
+                title: "Question 1: Define a Simple Function",
+                description: "Define a function named <code>say_hello</code> that prints 'Hello, DSPython!'. After defining it, *call* the function to run it.",
+                starterCode: "# 1. Define the function\ndef \n    \n\n# 2. Call the function\n",
+                expectedOutput: "Hello, DSPython!"
+            },
+            {
+                title: "Question 2: Function with one Parameter",
+                description: "Define a function <code>greet_user(name)</code> that takes one parameter <code>name</code> and prints 'Welcome, [name]!'. Call it with the argument 'Vinay'.",
+                starterCode: "# Define the function with 'name' parameter\ndef greet_user(name):\n    \n\n# Call the function with 'Vinay'\n",
+                expectedOutput: "Welcome, Vinay!"
+            },
+            {
+                title: "Question 3: The <code>return</code> Statement",
+                description: "Define a function <code>add(a, b)</code> that takes two numbers and **returns** their sum. Call it with 10 and 5, and print the returned result.",
+                starterCode: "def add(a, b):\n    # Return the sum\n    \n\n# Call the function and print the result\nresult = \nprint(result)",
+                expectedOutput: "15"
+            },
+            {
+                title: "Question 4: Default Parameter Value",
+                description: "Define a function <code>greet(name, greeting=\"Hello\")</code>. It should print '[greeting], [name]!'. Call it once with 'Ravi' (using the default) and once with 'Priya' and 'Hi'.",
+                starterCode: "def greet(name, greeting=\"Hello\"):\n    print(f\"{greeting}, {name}!\")\n\n# Call with default value\n\n# Call with new value\n",
+                expectedOutput: "Hello, Ravi!\nHi, Priya!"
+            },
+            {
+                title: "Question 5: Return a Boolean",
+                description: "Define a function <code>is_even(number)</code> that returns <code>True</code> if a number is even (divisible by 2) and <code>False</code> otherwise. Print the result of calling <code>is_even(6)</code>.",
+                starterCode: "def is_even(number):\n    # Check if number is even\n    \n\nprint(is_even(6))",
+                expectedOutput: "True"
+            },
+            {
+                title: "Question 6: Return Boolean (Odd number)",
+                description: "Using the same <code>is_even(number)</code> function from Q5, print the result of calling <code>is_even(7)</code>.",
+                starterCode: "def is_even(number):\n    if number % 2 == 0:\n        return True\n    else:\n        return False\n\n# Call for 7\nprint(is_even(7))",
+                expectedOutput: "False"
+            },
+            {
+                title: "Question 7: Function with <code>if/else</code>",
+                description: "Define a function <code>check_age(age)</code>. If age is 18 or over, it should return 'Adult'. Otherwise, it should return 'Minor'. Print the result of <code>check_age(25)</code>.",
+                starterCode: "def check_age(age):\n    # Write if/else logic\n    \n\nprint(check_age(25))",
+                expectedOutput: "Adult"
+            },
+            {
+                title: "Question 8: Keyword Arguments",
+                description: "<code>def describe_pet(animal_type, pet_name)</code> is defined. Call this function for a 'dog' named 'Max', but use **keyword arguments** in reverse order (pet_name first, then animal_type).",
+                starterCode: "def describe_pet(animal_type, pet_name):\n    print(f\"I have a {animal_type} named {pet_name}.\")\n\n# Call using keyword arguments in reverse order\n",
+                expectedOutput: "I have a dog named Max."
+            },
+            {
+                title: "Question 9: Return vs. Print",
+                description: "<code>add(a, b)</code> function <code>return</code>s a value. <code>greet()</code> just <code>print</code>s. What is stored in <code>result</code> when you call <code>add(5, 5)</code>? Print <code>result</code>.",
+                starterCode: "def add(a, b):\n    return a + b\n\ndef greet():\n    print(\"Hello\")\n\nresult = add(5, 5)\nprint(result)",
+                expectedOutput: "10"
+            },
+            {
+                title: "Question 10: Calculate Area",
+                description: "Define a function <code>calculate_rectangle_area(length, width)</code> that returns the area (length * width). Call it with length=10 and width=5, and print the result.",
+                starterCode: "def calculate_rectangle_area(length, width):\n    \n\nprint(calculate_rectangle_area(10, 5))",
+                expectedOutput: "50"
+            },
+            // ---------- 10 HARD QUESTIONS ----------
+            {
+                title: "Question 11: <code>*args</code> (Arbitrary Arguments)",
+                description: "Define a function <code>sum_all(*numbers)</code> that can take any number of arguments and returns their sum. (Hint: Use <code>sum()</code> on <code>numbers</code>).",
+                starterCode: "def sum_all(*numbers):\n    # 'numbers' is a tuple. Sum its contents.\n    \n\nprint(sum_all(1, 2, 3))\nprint(sum_all(10, 20, 30, 40))",
+                expectedOutput: "6\n100"
+            },
+            {
+                title: "Question 12: <code>**kwargs</code> (Keyword Arguments)",
+                description: "Define a function <code>print_user(**user)</code> that accepts any keyword arguments. Inside, loop through <code>user.items()</code> and print each key-value pair.",
+                starterCode: "def print_user(**user):\n    # Loop through the items\n    \n\nprint_user(name=\"Vinay\", id=101, city=\"Hyderabad\")",
+                expectedOutput: "name: Vinay\nid: 101\ncity: Hyderabad"
+            },
+            {
+                title: "Question 13: Scope (Local Variable)",
+                description: "Why does this code cause an error? <code>my_var</code> is defined *inside* the function (local scope). Catch the <code>NameError</code> using <code>try...except</code>.",
+                starterCode: "def my_func():\n    my_var = 100\n\ntry:\n    my_func()\n    print(my_var)\nexcept NameError:\n    print(\"my_var is not defined outside the function\")",
+                expectedOutput: "my_var is not defined outside the function"
+            },
+            {
+                title: "Question 14: Scope (Global Variable)",
+                description: "<code>count = 0</code>. Define a function <code>increment()</code>. Inside, use the <code>global</code> keyword to modify the <code>count</code> variable and add 1 to it. Call the function, then print <code>count</code>.",
+                starterCode: "count = 0\n\ndef increment():\n    # Use the 'global' keyword to access the outer 'count'\n    \n    count += 1\n\nincrement()\nprint(count)",
+                expectedOutput: "1"
+            },
+            {
+                title: "Question 15: Function returning a List",
+                description: "Define a function <code>get_evens(numbers)</code> that takes a list and returns a *new list* containing only the even numbers.",
+                starterCode: "def get_evens(numbers):\n    evens = []\n    for num in numbers:\n        if num % 2 == 0:\n            evens.append(num)\n    return evens\n\nprint(get_evens([1, 2, 3, 4, 5, 6]))",
+                expectedOutput: "[2, 4, 6]"
+            },
+            {
+                title: "Question 16: Function returning a Dictionary",
+                description: "Define a function <code>build_profile(first, last)</code> that returns a dictionary with 'first_name' and 'last_name' keys. Print the result.",
+                starterCode: "def build_profile(first, last):\n    profile = {\n        \n    }\n    return profile\n\nprint(build_profile(\"Pawan\", \"Kalyan\"))",
+                expectedOutput: "{'first_name': 'Pawan', 'last_name': 'Kalyan'}"
+            },
+            {
+                title: "Question 17: Lambda Function (Simple)",
+                description: "Use <code>lambda</code> syntax to create a function that takes <code>x</code> and returns <code>x * 2</code>. Assign it to a variable named <code>double</code> and print <code>double(5)</code>.",
+                starterCode: "# Create a lambda function\ndouble = \n\nprint(double(5))",
+                expectedOutput: "10"
+            },
+            {
+                title: "Question 18: Lambda Function (Complex)",
+                description: "Create a <code>lambda</code> function named <code>add_lambda</code> that takes two arguments (a, b) and returns their sum. Print <code>add_lambda(10, 20)</code>.",
+                starterCode: "# A lambda function with two arguments\nadd_lambda = \n\nprint(add_lambda(10, 20))",
+                expectedOutput: "30"
+            },
+            {
+                title: "Question 19: Function with Type Hinting",
+                description: "Python 3.5+ allows type hints. Define <code>get_greeting(name: str) -> str</code> (takes a string, returns a string). The function should return \"Hello, [name]\".",
+                starterCode: "# Add type hints to the function parameters and return value\ndef get_greeting(name: str) -> str:\n    return \"Hello, \" + name\n\nprint(get_greeting(\"World\"))",
+                expectedOutput: "Hello, World"
+            },
+            {
+                title: "Question 20: <code>pass</code> statement",
+                description: "If you define a function but don't write any code, it causes an error. Use the <code>pass</code> keyword to create an empty function that does nothing (but doesn't error).",
+                starterCode: "def empty_function():\n    pass # This function does nothing, but it's valid\n\n# Calling it will produce no output\nempty_function()\nprint(\"Code executed without error\")",
+                expectedOutput: "Code executed without error"
+            }
+        ];
+
+        
+        // --- KOTTA LOGIC START (GATING & PERSISTENCE) ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ee event listener base_layout.html nunchi Firebase auth ni load cheyadaniki wait chestundi
+            // Appudu matrame, manam 'auth' object ni vaadagalam.
+            
+            // Firebase Auth state ni check cheyali
+            firebase.auth().onAuthStateChanged(user => {
+                if (user) {
+                    // User login ayyaru
+                    currentUserId = user.uid;
+                    loadUserProgress(user.uid);
+                } else {
+                    // User login avvaledu.
+                    console.log("User not logged in. Practice will not be saved.");
+                    initializePage();
+                }
+            });
+        });
+
+        function loadUserProgress(userId) {
+            const userRef = db.collection('users').doc(userId);
+            
+            userRef.get().then(doc => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    const progress = userData.progress || {};
+                    
+                    // Ee topic kosam progress ni load cheddam
+                    // KOTTA: totalQuestions ni kooda save/load cheddam
+                    currentUserProgress = progress[TOPIC_ID] || { currentQuestion: 1, completed: false, totalQuestions: practiceQuestions.length };
+                    currentQuestion = currentUserProgress.currentQuestion || 1;
+                    isTopicCompleted = currentUserProgress.completed || false;
+                    
+                    // Total questions ni update cheddam (oka vela manam questions add cheste)
+                    currentUserProgress.totalQuestions = practiceQuestions.length;
+
+                    console.log(`Loaded progress: User is on question ${currentQuestion}`);
+                } else {
+                    // User document ledu (idi mamuluga base_layout lo create avutundi, but just in case)
+                    console.log("No progress found, starting from 1.");
+                    currentQuestion = 1;
+                }
+                initializePage(); // Progress load ayyaka page ni setup chey
+                
+            }).catch(error => {
+                console.error("Error loading progress:", error);
+                initializePage(); // Error vachina, page ni modalupettu
+            });
+        }
+
+        function initializePage() {
+            // Page load ayyaka, Theory tab ni chupinchu
+            showTab('theory'); 
+            Prism.highlightAll();
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            document.getElementById(`${tabName}-content`).style.display = 'block';
+
+            if (tabName === 'practice' && !practiceTabInitialized) {
+                editorMain = CodeMirror.fromTextArea(document.getElementById('code-input-main'), {
+                    mode: "python",
+                    theme: "dracula",
+                    lineNumbers: true,
+                    indentUnit: 4,
+                    matchBrackets: true,
+                    autoCloseBrackets: true,
+                    keyMap: "sublime",
+                    extraKeys: {
+                        "Ctrl-Enter": function(cm) { runCode(); }
+                    }
+                });
+                
+                // KOTTA: Progress load ayyaka matrame updateQuestion call cheyali
+                // Ee call ippudu loadUserProgress nunchi vastundi.
+                updateQuestion(); // Load ayina correct question ni chupinchu
+                
+                practiceTabInitialized = true;
+                Prism.highlightAll(); 
+            } else if (tabName === 'practice') {
+                if (editorMain) setTimeout(() => { editorMain.refresh(); }, 1); 
+            }
+        }
+
+        function updateQuestion() {
+            const currentQEl = document.getElementById('current-question');
+            if (!currentQEl) { return; }
+            
+            // Array 0-indexed kabatti
+            const questionIndex = currentQuestion - 1;
+            const question = practiceQuestions[questionIndex];
+            
+            if (!question) {
+                console.error("Question data ledu!");
+                return;
+            }
+
+            document.querySelector('.question-counter').innerHTML = `Question <span id="current-question">${currentQuestion}</span> of ${practiceQuestions.length}`;
+            
+            document.getElementById('question-title').innerHTML = question.title;
+            document.getElementById('question-description').innerHTML = question.description;
+            
+            // KOTTA: Expected Output ni chupinchadaniki
+            if (question.expectedOutput) {
+                document.getElementById('question-description').innerHTML += `<br><br><h5 class="font-semibold text-gray-700">Expected Output:</h5><pre class="bg-gray-200 text-gray-800 p-2 rounded text-sm"><code>${question.expectedOutput}</code></pre>`;
+            }
+
+            if (editorMain) {
+                editorMain.setValue(question.starterCode);
+            }
+            
+            // KOTTA: Gating Logic
+            // User progress lo unna highest question kanna ee question number takkuva ayithe,
+            // "Next" button ni enable chey (ante, ee question already solve chesaru)
+            const isQuestionAlreadySolved = (currentQuestion < currentUserProgress.currentQuestion);
+            const nextBtn = document.getElementById('next-button');
+            nextBtn.disabled = !isQuestionAlreadySolved;
+            
+            // Last question ayithe, text ni marchu
+            if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                } else {
+                    nextBtn.textContent = "Finish";
+                    nextBtn.disabled = true; // Last question solve cheste gani enable avvadu
+                }
+            } else {
+                nextBtn.textContent = "Next Question";
+            }
+            
+            document.getElementById('prev-button').disabled = currentQuestion === 1;
+            
+            document.getElementById('code-output').innerHTML = 'Your code output will appear here after execution.';
+            document.getElementById('execution-status').innerHTML = '';
+            Prism.highlightAll();
+        }
+
+        async function nextQuestion() {
+            if (currentQuestion < practiceQuestions.length) {
+                currentQuestion++;
+                updateQuestion();
+            } else if (currentQuestion === practiceQuestions.length) {
+                if (isTopicCompleted) {
+                    window.location.href = "/dashboard"; // Dashboard ki vellu
+                } else {
+                    // Ee button disabled lo untundi, kani safety check
+                    showToast("Please run the final question code successfully!", "warning");
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 1) {
+                currentQuestion--;
+                updateQuestion();
+            }
+        }
+        
+        // KOTTA: Firebase Progress Saving Function
+        async function saveProgress(questionNumToSave, isCompletingTopic = false) {
+            if (!currentUserId) {
+                console.log("User not logged in. Cannot save progress.");
+                return; // User login avvakapothe, save cheyodu
+            }
+            
+            const userRef = db.collection('users').doc(currentUserId);
+            
+            // KOTTA Data Structure
+            const newProgressData = {
+                currentQuestion: questionNumToSave,
+                completed: isCompletingTopic,
+                totalQuestions: practiceQuestions.length // Ee topic lo total enni unnayo save chey
+            };
+            
+            // Local state ni update chey
+            currentUserProgress = newProgressData;
+            if(isCompletingTopic) isTopicCompleted = true;
+
+            try {
+                let progressUpdate = {};
+                // progress.functions = { currentQuestion: 12, completed: false, totalQuestions: 20 }
+                progressUpdate[`progress.${TOPIC_ID}`] = newProgressData;
+
+                // User ee question ni first time solve chestunnara?
+                const doc = await userRef.get();
+                let oldProgress = 0;
+                let currentTotalScore = 0;
+
+                if (doc.exists) {
+                    const userData = doc.data();
+                    currentTotalScore = userData.totalQuestionsCompleted || 0;
+                    
+                    const topicProg = userData.progress ? userData.progress[TOPIC_ID] : null;
+                    if (topicProg && typeof topicProg === 'object') {
+                        oldProgress = topicProg.currentQuestion - 1 || 0;
+                    } else if (topicProg === true) {
+                        // Paatha system (boolean true) nunchi kotta system ki marustunnam
+                        oldProgress = practiceQuestions.length;
+                    }
+                }
+                
+                let newCompletedQuestions = (questionNumToSave > practiceQuestions.length) ? practiceQuestions.length : (questionNumToSave - 1);
+                if (isCompletingTopic) newCompletedQuestions = practiceQuestions.length;
+
+                // Kotta question complete cheste matrame total score penchu
+                if (newCompletedQuestions > oldProgress) {
+                     let diff = newCompletedQuestions - oldProgress;
+                     progressUpdate.totalQuestionsCompleted = firebase.firestore.FieldValue.increment(diff);
+                     console.log(`Incrementing total score by: ${diff}`);
+                }
+
+                await userRef.update(progressUpdate);
+                console.log(`Progress saved: ${TOPIC_ID} - Q:${questionNumToSave}`);
+
+                // Last question ayithe, button ni update chey
+                if (isCompletingTopic) {
+                    const nextBtn = document.getElementById('next-button');
+                    nextBtn.textContent = "Finish & Go to Dashboard";
+                    nextBtn.disabled = false;
+                    nextBtn.onclick = () => { window.location.href = "/dashboard"; };
+                }
+
+            } catch (error) {
+                 // Doc lekapothe, create cheddam
+                 if (error.code === 'not-found' && currentUserId) {
+                    await userRef.set({
+                        name: firebase.auth().currentUser.displayName,
+                        email: firebase.auth().currentUser.email,
+                        photoURL: firebase.auth().currentUser.photoURL,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        progress: { [TOPIC_ID]: newProgressData },
+                        totalQuestionsCompleted: 1
+                    });
+                    console.log("User doc created and progress saved.");
+                 } else {
+                     console.error("Error saving progress: ", error);
+                 }
+            }
+        }
+
+        async function runCode() {
+            if (!editorMain) { return; }
+            
+            const code = editorMain.getValue(); 
+            
+            const outputDiv = document.getElementById('code-output');
+            const statusDiv = document.getElementById('execution-status');
+            const runButton = document.getElementById('run-button');
+            
+            runButton.disabled = true;
+            statusDiv.innerHTML = `<div class="execution-status running">
+                <svg class="w-5 h-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Executing code on Python backend...</span>
+            </div>`;
+            outputDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                if (!response.ok) { throw new Error(`HTTP error! status: ${response.status}`); }
+                
+                const data = await response.json();
+                
+                const questionIndex = currentQuestion - 1;
+                const expected = practiceQuestions[questionIndex].expectedOutput.trim();
+                const received = data.stdout ? data.stdout.trim() : "";
+                
+                if (data.stderr) {
+                    statusDiv.innerHTML = `<div class="execution-status error">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                        <span>Execution completed with errors</span>
+                    </div>`;
+                    showToast("Error! Check the console output.", "error"); // KOTTA: Toast
+                
+                } else if (expected && received.endsWith(expected)) { // MARPU: .endsWith() tho check
+                    // KOTTA: Correct Answer
+                    statusDiv.innerHTML = `<div class="execution-status success">
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>Correct Answer! Output matches.</span>
+                    </div>`;
+                    
+                    document.getElementById('next-button').disabled = false; // Next button ni enable chey
+                    showToast("Correct! Progress saved.", "success"); // KOTTA: Toast
+                    
+                    // KOTTA: Progress ni save chey
+                    if (currentQuestion === practiceQuestions.length) {
+                        await saveProgress(currentQuestion, true); // Topic complete ayyindi
+                    } else {
+                        await saveProgress(currentQuestion + 1, false); // Next question ki progress save chey
+                    }
+
+                } else {
+                    // KOTTA: Output doesn't match
+                    statusDiv.innerHTML = `<div class="execution-status running"> <!-- Yellow color -->
+                        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15h.506a1.75 1.75 0 001.74-1.13l-.46-2.065a.25.25 0 01.244-.304H13a.75.75 0 000-1.5H9z" clip-rule="evenodd" /></svg>
+                        <span>Execution successful, but output does not match expected answer.</span>
+                    </div>`;
+                    showToast("Output does not match. Try again!", "warning"); // KOTTA: Toast
+                }
+                
+                if (data.stdout) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== STDOUT ===</div>`;
+                    if (data.stdout.includes('<table')) {
+                         outputDiv.innerHTML += `<div class="stdout-text text-white p-2">${data.stdout}</div>`;
+                    } else {
+                        outputDiv.innerHTML += `<pre class="stdout-text">${escapeHtml(data.stdout)}</pre>`;
+                    }
+                }
+                
+                if (data.images && data.images.length > 0) {
+                    outputDiv.innerHTML += `<div class="output-section-title">=== PLOTS ===</div>`;
+                    data.images.forEach(img => {
+                        outputDiv.innerHTML += `<img src="data:image/png;base64,${img}" alt="Plot">`;
+                    });
+                }
+                
+                if (!data.stdout && !data.stderr && (!data.images || data.images.length === 0)) {
+                    outputDiv.innerHTML = '<div class="output-section-title">No output produced.</div>';
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="execution-status error">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd" /></svg>
+                    <span>Failed to execute code</span>
+                </div>`;
+                outputDiv.innerHTML = `<div class="output-section-title error-text">Network Error:</div><pre class="error-text">${escapeHtml(error.message)}</pre>`;
+                console.error('Execution error:', error);
+                showToast("Network Error or Code failed. Please try again.", "error"); // KOTTA: Toast
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (typeof text === 'string' && (text.startsWith('<table') || text.includes('...'))) {
+                return text;
+            }
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+         document.addEventListener('DOMContentLoaded', () => {
+             // Ee script `base_layout` lo Firebase load ayyaka run avutundi,
+             // kani `showTab` ni DOM load ayyaka call cheyali.
+             // Manam Auth listener (painundi) lo `initializePage()` ki move chesam.
+         });
+    </script>
+{% endblock %}
+
